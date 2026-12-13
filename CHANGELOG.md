@@ -1,5 +1,10 @@
 # Changelog — RAM Guard & Kick Flow
 
+## v14.5.80 (2026-12-14)
+- **Nižší zátěž CPU/DOM v Tauri UI:** přidána hlavička `ETag` / `304 Not Modified` pro `GET /api/state` (UI nepřekresluje DOM beze změny) a samostatný lehký endpoint `GET /api/updater` pro 200ms sledování stahování aktualizace.
+- **Kick build brána:** přidána automatická kontrola parity v `devtools/build-kick.py`, aby se složené soubory a jejich `part-*.js` nemohly rozejít; srovnán 1bajtový drift v `kick_more.js`.
+- **Modulární Rust struktura:** rozděleny velké moduly `ipc` (`ipc/mod.rs` + `ipc/http.rs`) a `updater` (`updater/mod.rs` + `updater/crypto.rs`) při zachování 64/64 testů a 0 Clippy varování.
+
 ## v14.5.79 (2026-12-14)
 - **Tauri UI:** opravena automatická tichá kontrola aktualizací při otevření/aktivaci okna (`send_action`).
 - **Tauri UI:** při výpadku spojení s daemonem UI uchovává poslední známý stav a jasně zobrazí *„Daemon neodpovídá“* místo tichého přepnutí na ukázková data.
