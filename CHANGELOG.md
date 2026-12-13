@@ -1,5 +1,9 @@
 # Changelog — RAM Guard & Kick Flow
 
+## v14.5.82 (2026-12-14)
+- **Oprava scrollování v Tauri UI:** doplněno `min-height: 0` a `grid-template-rows: minmax(0, 1fr)` na `.glass-shell` / `.main-area` / `.content-scroll`, takže dlouhé seznamy (např. všech 36+ zjištěných doplňků, procesy, tweaky) jdou plynule srolovat až dolů.
+- **Seznam doplňků:** zvýšen IPC limit zobrazených doplňků ze 40 na 200.
+
 ## v14.5.81 (2026-12-14)
 - **Stabilita reclaim jádra:** odstraněn poslední `.expect()` v `policy.rs` (náhrada za bezpečný jednoduchý lookup bez rizika pádu daemona).
 - **Plynulost Tauri UI:** doplněna `renderSig` diff-cache i pro mřížku inventáře doplňků (`ext-inventory-grid`), aby se při pollingu nic nepřepisovalo beze změny.
