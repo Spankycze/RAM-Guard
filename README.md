@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/Spankycze/RAM-Guard/releases/latest">
-    <img src="https://img.shields.io/badge/St%C3%A1hnout-v14.5.68%20(Releases)-22C55E?style=for-the-badge&logo=github&logoColor=white" alt="Stáhnout v14.5.68" />
+    <img src="https://img.shields.io/badge/St%C3%A1hnout-v14.5.69%20(Releases)-22C55E?style=for-the-badge&logo=github&logoColor=white" alt="Stáhnout v14.5.69" />
   </a>
   <img src="https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows 10/11" />
   <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge%20%7C%20Brave-MV3-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Chrome MV3" />
