@@ -1,5 +1,10 @@
 # Changelog — RAM Guard & Kick Flow
 
+## v14.5.81 (2026-12-14)
+- **Stabilita reclaim jádra:** odstraněn poslední `.expect()` v `policy.rs` (náhrada za bezpečný jednoduchý lookup bez rizika pádu daemona).
+- **Plynulost Tauri UI:** doplněna `renderSig` diff-cache i pro mřížku inventáře doplňků (`ext-inventory-grid`), aby se při pollingu nic nepřepisovalo beze změny.
+- **Release automatizace:** `devtools/release-github.ps1` nově automaticky synchronizuje `README.md` a `CHANGELOG.md` přes GitHub Contents API (bez pushování zdrojového kódu).
+
 ## v14.5.80 (2026-12-14)
 - **Nižší zátěž CPU/DOM v Tauri UI:** přidána hlavička `ETag` / `304 Not Modified` pro `GET /api/state` (UI nepřekresluje DOM beze změny) a samostatný lehký endpoint `GET /api/updater` pro 200ms sledování stahování aktualizace.
 - **Kick build brána:** přidána automatická kontrola parity v `devtools/build-kick.py`, aby se složené soubory a jejich `part-*.js` nemohly rozejít; srovnán 1bajtový drift v `kick_more.js`.
