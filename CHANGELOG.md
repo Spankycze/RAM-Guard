@@ -1,5 +1,12 @@
 # Changelog — RAM Guard & Kick Flow
 
+## v14.5.83 (2026-12-14)
+- **Zásadní posílení sekce Ochrana:**
+  - Nové štíty: detekce únosu **Proxy / PAC skriptu**, detekce **IFEO Debugger únosu prohlížečů** (Chrome/Firefox/Edge/Opera/Brave), detekce podezřelých **LOLBin skriptů** (`mshta`, `wscript`, `cscript`, `regsvr32`) a read-only kontrola stavu **Windows Defender (reálný čas)**.
+  - Zesílené stávající štíty: **Vzdálené ladění (DevTools)** nově hlídá Chrome, Edge, Brave i Opera; kontrola **Stažených souborů** nově chytá i rizikové skripty (`.vbs`, `.js`, `.hta`, `.ps1`, `.bat`, `.cmd`, `.lnk`, `.iso`), **dvojité přípony** (např. `.pdf.exe`) a prověřuje až 24 souborů (limit nálezů zvýšen ze 6 na 12).
+  - Nové **Skóre štítu (0–100 %)**, 6 přehledných dlaždic stavu a okamžité akce **„Hloubková kontrola“** a **„Potvrdit baseline doplňků“**.
+- **Oprava běhu po instalaci:** po aktualizaci se RAM Guard spouští odpojeně mimo Job Object shellu (`Shell.Application`), takže nová verze zůstává běžet v oznamovací oblasti bez nutnosti ručního spouštění.
+
 ## v14.5.82 (2026-12-14)
 - **Oprava scrollování v Tauri UI:** doplněno `min-height: 0` a `grid-template-rows: minmax(0, 1fr)` na `.glass-shell` / `.main-area` / `.content-scroll`, takže dlouhé seznamy (např. všech 36+ zjištěných doplňků, procesy, tweaky) jdou plynule srolovat až dolů.
 - **Seznam doplňků:** zvýšen IPC limit zobrazených doplňků ze 40 na 200.
