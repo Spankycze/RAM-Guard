@@ -1,0 +1,14 @@
+# Changelog — RAM Guard & Kick Flow
+
+## v14.5.79 (2026-12-14)
+- **Tauri UI:** opravena automatická tichá kontrola aktualizací při otevření/aktivaci okna (`send_action`).
+- **Tauri UI:** při výpadku spojení s daemonem UI uchovává poslední známý stav a jasně zobrazí *„Daemon neodpovídá“* místo tichého přepnutí na ukázková data.
+- **Výkon UI:** IPC příkazy `get_state` a `send_action` běží asynchronně (`spawn_blocking`), takže neblokují vykreslování okna.
+- **Bezpečnost IPC:** token generovaný přes kryptografický generátor Windows (`BCryptGenRandom`), konstantní porovnání tokenu a kompletní čtení HTTP těla podle `Content-Length` (limit 64 KiB).
+- **Bezpečnost updateru:** přepnuto ověření `SHA256SUMS.txt` do režimu fail-closed — bez platného kontrolního součtu z GitHubu se instalátor nespustí.
+- **Kvalita kódu:** nulová varování `cargo clippy --all-targets -- -D warnings` v `rust-runtime` i `ui-tauri`.
+
+## v14.5.77 (2026-12-13)
+- Nové Tauri UI (Obsidian / Liquid / Frosted Glass) s 0 MB WebView2 na pozadí po zavření.
+- Integrovaný GitHub Releases updater s ověřením SHA256 a nativním Win11 tray popupem.
+- Vyčištění kódu a ověřené vydání instalátoru i doplňků pro Chrome a Firefox.
