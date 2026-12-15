@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.125 (2026-12-15)
+- **RAM Guard EXE – komprimovaný payload:** RCDATA zdroje se před vložením do Setupu komprimují LZMS (Cabinet) s hlavičkou RGC1, velikostí a CRC32; instalační WriteRes je při zápisu transparentně rozbalí a ověří. Malé soubory bez zisku a raw instalační orb 2020 zůstávají nekomprimované; payload se zmenšil z 6 292 947 B na 3 048 646 B (12 z 28 zdrojů) a Setup z 6 859 776 B na 3 593 728 B (o 3 266 048 B).
+- **RAM Guard – úklid embedu:** z resources-current.rc byly odstraněny nepoužívané scény 201–203; --verify-payload, Test-InstallerEmbeddedPayload i verify-installer-runtime ověřují aktuální sadu 28 RCDATA včetně rozbalení a CRC32.
+- **Ověřeno:** py -3.14 test-firefox-runtime-safety.py --native, kontrakty release retention a popup source, Assert-ReleaseVersion a build-current s embedded payload gate.
 ## v14.5.124 (2026-12-15)
 - **RAM Guard EXE – menší instalačka:** Firefox rozšíření už v RCDATA neukládá duplicitní kopie sdílených souborů a přebírá stejné resource ID jako Chrome; ikona icon256 sdílí resource s instalačním orbem a nepoužívaná Doomsday grafika byla z embedu odstraněna (31 RCDATA místo 48). Překladač a linker nově používají /Gw /Gy /GL /LTCG /OPT:REF /OPT:ICF /INCREMENTAL:NO; Setup se zmenšil z 8 248 320 B na 6 859 776 B (o 1 388 544 B).
 - **Kick Flow – ovládání:** tlačítko sbalení sidebaru ([data-testid='sidebar-collapse']) dostává stejný motivový hover, podbarvení a active stisk jako ostatní ikonová tlačítka.
@@ -53,8 +57,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 - **Kick Flow – další drobnosti:** zaškrtávací pole, přepínače a posuvníky přebírají akcentní barvu motivu; záložky (role=tab) mají motivový hover a zvýraznění vybrané záložky.
 - **Ověřeno:** Chrome/Playwright na reálném CSS dialogu a kartách (animace, hover, reduced-motion) a na živém DOM Kicku (accent-color u 21 inputů; na stránce kanálu nejsou role=tab).
 
-## v14.5.115 (2026-12-15)
-- **Kick Flow – ghost a textová tlačítka podle motivu:** průhledná tlačítka navigace (Browse, vyhledávání, přihlášení, sbalení sidebaru apod.) mají při hoveru motivový text, jemné podbarvení, prstenec a glow; textová tlačítka (název kanálu) dostávají motivovou barvu a jemný textový glow.
-- **Kick Flow – postranní panel a karty streamů:** položky sidebaru při hoveru zvýrazní motivovou barvu, podbarvení a levý akcentní pruh; náhledy streamů dostanou motivový prstenec a glow.
-- **Kick Flow – chat, tooltipy a progress:** zprávy v chatu mají jemný motivový hover; tooltipy, poppery a vyskakovací menu mají akcentní orámování a stín; progress bary přebírají barvu motivu.
-- **Ověřeno na živém DOM Kicku:** hover styly ghost tlačítek, textových tlačítek, sidebaru, media karet, tooltipů a progressu ověřeny Playwrightem (headless, dočasný profil).
