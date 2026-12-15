@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.112 (2026-12-15)
+- **Kick Flow – oprava chat inputu:** focus-visible rámeček už se nevkresluje dovnitř textového pole a contenteditable oblastí chatu; obnoveno nativní chování vstupu, zachován motivový caret a jemné zvýraznění formuláře při psaní.
+- **Kick Flow – Nastavení podle motivu:** panel i dialog Nastavení přebírají barvu zvoleného motivu (Karmín, Aurora, Smaragd, Fialová) přímo přes host CSS proměnné – akcent hlavičky, aktivní karty, focus, orámování a jemné podbarvení skla; při přepnutí motivu se okamžitě aktualizují a po vypnutí se vrátí výchozí vzhled.
+
 ## v14.5.111 (2026-12-15)
 - **Kick Flow – tlačítka a chat podle motivu:** tlačítka Subscribe/Odebírat, karta Chat, odesílací tlačítko i vstup chatu nyní přebírají barvu a gradient zvoleného motivu (Karmín, Aurora, Smaragd, Fialová), včetně brand tokenů, hover/active animací, focus-visible a čitelného kontrastu textu.
 - **Kick Flow – dolazení Settings UI:** karty motivů mají plynulý hover/active pohyb, výraznější focus-visible a sladěné glow zvýraznění vybrané karty.
