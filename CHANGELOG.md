@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.132 (2026-12-15)
+- **Kick Flow – glass polish:** hlavní panel Kick Flow Plus má sjednocené glass scrollbary, jemnější hover položek a mod feedu, průsvitné chipy a odkazy v barvě motivu; Nastavení a moduly Kick More mají čitelnější popisky, průsvitné vstupy, akcentní zvýraznění hodnot a výraznější tlačítko Uložit. Select v řádku nastavení se už nezmenšuje a zobrazí celý text.
+- **Ověřeno:** node --check, build-kick.py, Kick testy 44/44, kontrakty release retention a popup source, py -3.14 test-firefox-runtime-safety.py --native, verify-fast -Area All a build-current.
+
 ## v14.5.131 (2026-12-15)
 - **Kick Flow – glass polish oken:** GIF picker a Twitch chat/VOD panel mají stejný glass vzhled jako Nastavení a Shazam popup (průsvitné pozadí, blur, akcentní rámeček, glow, jednotná kompaktní hlavička a animace). Tlačítka, vstupy, selecty, seznamy a scrollbary v Kick Flow Plus jsou sjednocené s glass stylem, GIF mřížka má jemnější hover a Twitch lišta přehlednější rozložení.
 - **Ověřeno:** node --check, build-kick.py, Kick testy 44/44, kontrakty release retention a popup source, py -3.14 test-firefox-runtime-safety.py --native, verify-fast -Area All a build-current.
@@ -43,9 +47,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 - **Kick Flow – živý indikátor:** tečka živého vysílání (`live-status-dot`) přebírá motivovou barvu, jemný glow a plynulý pulz; při prefers-reduced-motion zůstává bez animace.
 - **Výkon – cache CSS motivu:** obnovení motivu po odstranění stylu už znovu nepřebuduje celé CSS z palety tokenů; vygenerovaný styl se ukládá do cache podle motivu a FX vrstvy se synchronizují i při opětovném použití cache.
 - **Ověřeno:** lokální i živý Playwright test na kick.com/xqc (normal i reduced režim), node --check, Build-AddonSources a Kick testy 53/53.
-
-## v14.5.122 (2026-12-15)
-- **Kick Flow – avatary a ovládání:** avatary kanálů při hoveru jemně povyskočí s motivovým glow a při stisku se zmenší; tlačítka přepínání jazyka a dalších akcí (`More actions`) dostávají motivový hover, podbarvení a active stisk.
-- **Kick Flow – přístupnost:** prefers-reduced-motion nově vypíná přechody a transformace avatarů a položek s rolemi menu/seznamů; rozšířené pravidlo pokrývá i active stisk tlačítek.
-- **Výkon – obnovení motivu:** návrat do karty nebo pageshow už zbytečně nepřepisuje celé CSS motivu; skin se znovu vytvoří jen při skutečné změně nebo odstranění stylu a časovač zůstává synchronizovaný s viditelností stránky.
-- **Ověřeno:** lokální i živý Playwright test na kick.com/xqc (normal i reduced režim), node --check, Build-AddonSources a Kick testy 51/51.
