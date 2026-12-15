@@ -2,6 +2,12 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.126 (2026-12-15)
+- **RAM Guard – instalačka:** z průvodce instalací byl odstraněn spodní text „Lokální instalace RAM Guard · Bez úprav profilů prohlížečů“.
+- **Kick Flow – přehlednější nastavení:** kategorie jsou nově uspořádané (Přehrávač, Chat a emoty, Zvuk a hlasitost, Vzhled, Statistiky, Upozornění, Odměny a Drops, Nástroje) a sekce mají čitelnější názvy a popisy. Upozornění, zvukové volby a chatové funkce jsou ve správných kategoriích, rychlé přepínače a další nastavení podle oblastí jsou přehledněji rozdělené a prázdný zbytek původního modulu zůstal skrytý.
+- **Kick Flow – Nástroje:** obrázky/GIF, @ zmínky, přezdívka, mod feed a copypasty jsou v sekci Chatu, režim pouze zvuku v Přehrávači a oblíbené kanály, komunita, klipy a rozpoznávání hudby v Nástrojích; tlačítko Klipy v okně se přesunulo do Nástrojů.
+- **Ověřeno:** node --check, build-kick.py, Kick testy 44/44, kontrakty release retention a popup source, py -3.14 test-firefox-runtime-safety.py --native, verify-fast -Area All a build-current.
+
 ## v14.5.125 (2026-12-15)
 - **RAM Guard EXE – komprimovaný payload:** RCDATA zdroje se před vložením do Setupu komprimují LZMS (Cabinet) s hlavičkou RGC1, velikostí a CRC32; instalační WriteRes je při zápisu transparentně rozbalí a ověří. Malé soubory bez zisku a raw instalační orb 2020 zůstávají nekomprimované; payload se zmenšil z 6 292 947 B na 3 048 646 B (12 z 28 zdrojů) a Setup z 6 859 776 B na 3 593 728 B (o 3 266 048 B).
 - **RAM Guard – úklid embedu:** z resources-current.rc byly odstraněny nepoužívané scény 201–203; --verify-payload, Test-InstallerEmbeddedPayload i verify-installer-runtime ověřují aktuální sadu 28 RCDATA včetně rozbalení a CRC32.
@@ -49,11 +55,4 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 - **RAM Guard – Nastavení Kick Flow:** při přepínání kategorií se obsah plynule objeví (jemný fade a posun bez trvalého transformu); karty voleb a skinů mají hover nadzvednutí, active stisk a plynulé přechody, vše se vypíná při prefers-reduced-motion.
 - **Kick Flow – náhledy streamů:** obrázek v kartě videa se při hoveru plynule přiblíží uvnitř zaobleného náhledu a doplní motivový prstenec a glow; při prefers-reduced-motion zůstává bez pohybu.
 - **Ověřeno:** Playwright na reálném CSS Nastavení (animace první i přepnuté kategorie, hover voleb a skinů, reduced-motion) a na živém DOM Kicku (thumbnail overflow hidden, hover scale 1.045, reduced-motion bez transformu); node --check, Build-AddonSources a Kick testy 51/51.
-
-## v14.5.116 (2026-12-15)
-- **RAM Guard – Nastavení Kick Flow:** dialog se po otevření plynule objeví (jemný fade, posun a měřítko) a po dokončení animace nezanechává transform; při prefers-reduced-motion se animace i pohyby vypnou.
-- **Karty motivů:** hover kartu mírně nadzvedne, podbarví a rozsvítí glow v barvách daného motivu, náhled motivu se plynule zvětší; vybraná karta má při hoveru výraznější glow.
-- **Postranní lišta Nastavení:** položky při hoveru plynule získají motivové orámování, glow a jemný posun; přechody jsou vypnuté při prefers-reduced-motion.
-- **Kick Flow – další drobnosti:** zaškrtávací pole, přepínače a posuvníky přebírají akcentní barvu motivu; záložky (role=tab) mají motivový hover a zvýraznění vybrané záložky.
-- **Ověřeno:** Chrome/Playwright na reálném CSS dialogu a kartách (animace, hover, reduced-motion) a na živém DOM Kicku (accent-color u 21 inputů; na stránce kanálu nejsou role=tab).
 
