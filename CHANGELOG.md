@@ -2,6 +2,12 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.118 (2026-12-15)
+- **Kick Flow – textové odkazy a skládací seznamy:** textové odkazy (`data-slot="text-link"`) už nejsou chybně stylované jako sekundární tlačítka a při hoveru dostanou motivovou barvu a jemný textový glow; tlačítka `plain-subtle` (Zobrazit více/méně) mají hover v barvě motivu.
+- **Kick Flow – záložky kanálu:** aktivní záložka (channel-*-tab) má motivovou barvu, spodní akcentní linku a glow; hover ostatních záložek je plynulý.
+- **RAM Guard – Nastavení Kick Flow:** zavírací tlačítko, položky railu a tlačítko obnovení dotazů mají plynulý hover a active stisk; opraveno přepisování stylů u comma-separated selektorů (sub-button, chat, soft tlačítka) a doplněno spolehlivé prefers-reduced-motion vypnutí přechodů a transformací.
+- **Ověřeno:** Playwrightem na živém DOM Kicku (normal i reduced režim), lokálním testem Nastavení (hover/active/reduced u close, rail, reload, voleb a skinů); node --check, Build-AddonSources a Kick testy 51/51.
+
 ## v14.5.117 (2026-12-15)
 - **RAM Guard – Nastavení Kick Flow:** při přepínání kategorií se obsah plynule objeví (jemný fade a posun bez trvalého transformu); karty voleb a skinů mají hover nadzvednutí, active stisk a plynulé přechody, vše se vypíná při prefers-reduced-motion.
 - **Kick Flow – náhledy streamů:** obrázek v kartě videa se při hoveru plynule přiblíží uvnitř zaobleného náhledu a doplní motivový prstenec a glow; při prefers-reduced-motion zůstává bez pohybu.
@@ -49,6 +55,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
 ## v14.5.109 (2026-12-15)
 - **Čisté záhlaví:** číslo verze skryto vedle názvu RAM GUARD v levém menu; zůstává v Nastavení a v updater popupu.
-
-## v14.5.108 (2026-12-15)
-- **Optimalizace UI a IPC:** DOM cache a vykreslování těžkých sekcí (grafy, sparkline, seznamy, tweaky, ochrana, blokování reklam) jen na aktivní stránce; IPC server přešel z 60ms smyčky na blokující čekání s nulovou zátěží CPU v klidu.
