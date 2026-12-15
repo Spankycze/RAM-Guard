@@ -14,7 +14,6 @@
   </a>
   <img src="https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows 10/11" />
   <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge%20%7C%20Brave-MV3-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Chrome MV3" />
-  <img src="https://img.shields.io/badge/Firefox-XPI-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white" alt="Firefox XPI" />
 </p>
 
 <p align="center">
@@ -57,21 +56,11 @@
 1. Otevři [**Kick Flow – Kick na Mozilla Add-ons**](https://addons.mozilla.org/cs/firefox/addon/kick-flow-kick/) a klikni na **Přidat do Firefoxu**.
 2. Firefox doplněk automaticky aktualizuje.
 
-<details>
-<summary>Ruční instalace XPI z GitHub Releases</summary>
-
-1. Stáhni **`Kick-Flow_Firefox_Addon.xpi`** z [**GitHub Releases**](https://github.com/Spankycze/RAM-Guard/releases/latest).
-2. Otevři `about:debugging#/runtime/this-firefox` → **Načíst dočasný doplněk…** → vyber `.xpi`.
-   - *Tip pro trvalou instalaci:* v **Firefox Developer Edition / Nightly** nastav v `about:config` `xpinstall.signatures.required = false` a `.xpi` přetáhni do okna.
-
-</details>
-
 #### Chrome / Edge / Brave
 > [!NOTE]
-> Kick Flow pro Chrome / Edge / Brave zatím není v Chrome Web Store, instaluje se ručně jako rozbalený doplněk. **Nemaž ani nepřesouvej složku `Kick-Flow-Chrome`** — zůstává i po restartu prohlížeče.
+> Kick Flow pro Chrome / Edge / Brave zatím není v Chrome Web Store, instaluje se ručně jako rozbalený doplněk. Po instalaci RAM Guard najdeš složku `ChromeExtension_KICK_Kick-Flow` v `Desktop\RAM Guard`. **Nemaž ani nepřesouvej ji** — zůstává i po restartu prohlížeče.
 
-1. Stáhni **`Kick-Flow_Chrome_Addon.zip`** z [**GitHub Releases**](https://github.com/Spankycze/RAM-Guard/releases/latest) a rozbal ho na pevné místo (např. `C:\Rozsireni\Kick-Flow-Chrome`).
-2. Otevři `chrome://extensions` (nebo `edge://extensions`), zapni **Režim pro vývojáře**, klikni na **Načíst rozbalené** a vyber složku `Kick-Flow-Chrome`.
+1. Otevři `chrome://extensions` (nebo `edge://extensions`), zapni **Režim pro vývojáře**, klikni na **Načíst rozbalené** a vyber složku `Desktop\RAM Guard\ChromeExtension_KICK_Kick-Flow`.
 
 ## Soukromí a výkon
 
@@ -80,4 +69,4 @@
 
 ## Stažení a historie
 
-Instalační balíčky a SHA-256 součty najdeš v [**Releases**](https://github.com/Spankycze/RAM-Guard/releases/latest). Poslední změny sleduje [CHANGELOG.md](CHANGELOG.md).
+Instalační balíček RAM Guard a SHA-256 součet najdeš v [**Releases**](https://github.com/Spankycze/RAM-Guard/releases/latest). Kick Flow pro Firefox se instaluje z [Mozilla Add-ons](https://addons.mozilla.org/cs/firefox/addon/kick-flow-kick/). Poslední změny sleduje [CHANGELOG.md](CHANGELOG.md).
