@@ -2,6 +2,12 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.120 (2026-12-15)
+- **Kick Flow – karty kategorií a klipů:** karty při hoveru jemně povyskočí, náhledový obrázek se přiblíží a vizuál kategorie dostane motivový ring a glow; při stisku se karta lehce zmenší. Active stisk dostaly také položky menu (výraznější akcentní pozadí).
+- **Kick Flow – vyhledávání a formuláře:** vyhledávací pole v obalu dostane při fokusu motivový border a glow; focus-visible prstenec nově pokrývá i pole select a položky menu/seznamů.
+- **Nastavení Kick Flow a přístupnost:** tlačítko otevření Nastavení má active stisk; prefers-reduced-motion vypíná nové transformace a přechody karet, náhledů i vyhledávání.
+- **Ověřeno:** lokální i živý Playwright test na kick.com/xqc (normal i reduced režim, live category/clip karty, menu, select, vyhledávání), node --check, Build-AddonSources a Kick testy 51/51.
+
 ## v14.5.119 (2026-12-15)
 - **Kick Flow – reakce a přístupnost:** náhledy streamů a položky sidebaru mají jemný active stisk; zprávy chatu při hoveru zvýrazní levý motivový pruh; položky menu a seznamů přebírají motivový hover; focus-visible prstenec pokrývá i prvky s role=button a role=tab.
 - **RAM Guard – Nastavení Kick Flow:** moduly Nastavení mají plynulý hover s jemným motivovým orámováním a glow; klávesnicový focus-visible zvýrazní zavírací tlačítko, rail, přepínače i tlačítko obnovení.
@@ -54,6 +60,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 - **RAM Guard EXE – sparkline grafy:** všechny čtyři mini grafy nyní kreslí hladké křivky s jemnou výplní, glow a plynulým přechodem mezi vzorky.
 - **Přístupnost a výkon:** animace grafu i sparkline se řídí prefers-reduced-motion a přeskakují se na skryté kartě; efekty zůstávají na opacity/transform a SVG křivkách bez plošných blur filtrů.
 
-## v14.5.110 (2026-12-15)
-- **Motivy Kick Flow & RAM Guard:** odstraněna témata Doomsday, Neon a Light; přidány 4 sjednocené motivy **Karmín** (výchozí), **Aurora**, **Smaragd** a **Fialová** s přístupnými kartami (`role="radiogroup"`), klávesnicovou obsluhou a podporou `prefers-reduced-motion`.
-- **Optimalizace efektů:** dekorativní světelné vrstvy používají lehké radiální gradienty a `opacity`/`transform` místo plošných blur filtrů.
