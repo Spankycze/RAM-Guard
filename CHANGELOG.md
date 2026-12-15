@@ -2,6 +2,11 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.119 (2026-12-15)
+- **Kick Flow – reakce a přístupnost:** náhledy streamů a položky sidebaru mají jemný active stisk; zprávy chatu při hoveru zvýrazní levý motivový pruh; položky menu a seznamů přebírají motivový hover; focus-visible prstenec pokrývá i prvky s role=button a role=tab.
+- **RAM Guard – Nastavení Kick Flow:** moduly Nastavení mají plynulý hover s jemným motivovým orámováním a glow; klávesnicový focus-visible zvýrazní zavírací tlačítko, rail, přepínače i tlačítko obnovení.
+- **Ověřeno:** Playwright na živém DOM Kicku (normal i reduced režim) a lokálním panelu Nastavení (qmodule hover, focus-visible, reduced-motion); node --check, Build-AddonSources a Kick testy 51/51.
+
 ## v14.5.118 (2026-12-15)
 - **Kick Flow – textové odkazy a skládací seznamy:** textové odkazy (`data-slot="text-link"`) už nejsou chybně stylované jako sekundární tlačítka a při hoveru dostanou motivovou barvu a jemný textový glow; tlačítka `plain-subtle` (Zobrazit více/méně) mají hover v barvě motivu.
 - **Kick Flow – záložky kanálu:** aktivní záložka (channel-*-tab) má motivovou barvu, spodní akcentní linku a glow; hover ostatních záložek je plynulý.
@@ -52,6 +57,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 ## v14.5.110 (2026-12-15)
 - **Motivy Kick Flow & RAM Guard:** odstraněna témata Doomsday, Neon a Light; přidány 4 sjednocené motivy **Karmín** (výchozí), **Aurora**, **Smaragd** a **Fialová** s přístupnými kartami (`role="radiogroup"`), klávesnicovou obsluhou a podporou `prefers-reduced-motion`.
 - **Optimalizace efektů:** dekorativní světelné vrstvy používají lehké radiální gradienty a `opacity`/`transform` místo plošných blur filtrů.
-
-## v14.5.109 (2026-12-15)
-- **Čisté záhlaví:** číslo verze skryto vedle názvu RAM GUARD v levém menu; zůstává v Nastavení a v updater popupu.
