@@ -1,5 +1,9 @@
 # Changelog — RAM Guard & Kick Flow
 
+## v14.5.108 (2026-12-15)
+- **Optimalizace UI:** polování stavu už nepřepisuje nezměněné texty, třídy ani styly; DOM prvky se cachují a těžké sekce (grafy, reclaim události, sparkline, seznamy, tweaky, ochrana, blokování reklam) se vykreslují jen na aktivní stránce. Grafy a sparkline přeskakují nezměněná data a leak radar se aktualizuje jen při změně podezřelých procesů.
+- **Optimalizace runtime IPC:** server přešel z neblokujícího accept s 60ms smyčkou na blokující čekání s probuzením při ukončení, takže po zavření UI zbytečně neprobouzí vlákno ani nespotřebovává CPU.
+
 ## v14.5.107 (2026-12-15)
 - **Úklid levého menu:** odstraněn řádek „Pozadí (daemon)“ s údajem o RAM v dolní části postranního panelu; stavový štítek ochrany zůstává.
 
