@@ -2,6 +2,12 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.113 (2026-12-15)
+- **Kick Flow – tlačítka Odebírat a Chat podle motivu:** opraveny reálné selektory Kicku (Subscribe/Odebírat včetně malé ikonové varianty a popover tlačítka, desktop tlačítko Chat `#chat-expand-button`, odesílací `#send-message-button`); všechny varianty nyní přebírají gradient, barvu, glow a hover/active animaci zvoleného motivu.
+- **Kick Flow – všech 7 motivů:** brand tokeny a stylování tlačítek/textarea/scrollbaru už nejsou jen uvnitř větve rich témat; nově je dostávají i iOS, GTA6 a AMOLED.
+- **Kick Flow – chat composer:** zvýraznění při psaní přes rodičovský `:has(> div > [data-testid='chat-input']):focus-within` s motivovým prstencem a glow, bez rámečku vkresleného dovnitř vstupu.
+- **Ověřeno na živém DOM Kicku:** barvy a gradienty se skutečně aplikují na Subscribe, malé Subscribe, Chat, Send i focus composeru (Playwright headless, dočasný profil).
+
 ## v14.5.112 (2026-12-15)
 - **Kick Flow – oprava chat inputu:** focus-visible rámeček už se nevkresluje dovnitř textového pole a contenteditable oblastí chatu; obnoveno nativní chování vstupu, zachován motivový caret a jemné zvýraznění formuláře při psaní.
 - **Kick Flow – Nastavení podle motivu:** panel i dialog Nastavení přebírají barvu zvoleného motivu (Karmín, Aurora, Smaragd, Fialová) přímo přes host CSS proměnné – akcent hlavičky, aktivní karty, focus, orámování a jemné podbarvení skla; při přepnutí motivu se okamžitě aktualizují a po vypnutí se vrátí výchozí vzhled.
