@@ -2,6 +2,13 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.116 (2026-12-15)
+- **RAM Guard – Nastavení Kick Flow:** dialog se po otevření plynule objeví (jemný fade, posun a měřítko) a po dokončení animace nezanechává transform; při prefers-reduced-motion se animace i pohyby vypnou.
+- **Karty motivů:** hover kartu mírně nadzvedne, podbarví a rozsvítí glow v barvách daného motivu, náhled motivu se plynule zvětší; vybraná karta má při hoveru výraznější glow.
+- **Postranní lišta Nastavení:** položky při hoveru plynule získají motivové orámování, glow a jemný posun; přechody jsou vypnuté při prefers-reduced-motion.
+- **Kick Flow – další drobnosti:** zaškrtávací pole, přepínače a posuvníky přebírají akcentní barvu motivu; záložky (role=tab) mají motivový hover a zvýraznění vybrané záložky.
+- **Ověřeno:** Chrome/Playwright na reálném CSS dialogu a kartách (animace, hover, reduced-motion) a na živém DOM Kicku (accent-color u 21 inputů; na stránce kanálu nejsou role=tab).
+
 ## v14.5.115 (2026-12-15)
 - **Kick Flow – ghost a textová tlačítka podle motivu:** průhledná tlačítka navigace (Browse, vyhledávání, přihlášení, sbalení sidebaru apod.) mají při hoveru motivový text, jemné podbarvení, prstenec a glow; textová tlačítka (název kanálu) dostávají motivovou barvu a jemný textový glow.
 - **Kick Flow – postranní panel a karty streamů:** položky sidebaru při hoveru zvýrazní motivovou barvu, podbarvení a levý akcentní pruh; náhledy streamů dostanou motivový prstenec a glow.
@@ -43,6 +50,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
 ## v14.5.107 (2026-12-15)
 - **Úklid levého menu:** odstraněn řádek „Pozadí (daemon)“ s RAM v dolní části sidebaru.
-
-## v14.5.106 (2026-12-15)
-- **Tweaky prohlížečů:** přidáno 10 volitelných voleb bez dopadu na výkon (5× Firefox, 5× Chrome); zapisují se až po zapnutí a jsou plně vratné.
