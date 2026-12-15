@@ -2,6 +2,11 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.133 (2026-12-16)
+- **RAM Guard – zpřesněná ochrana:** méně falešných poplachů díky kontrole cest a argumentů u LOLBinů (mshta, wscript, cscript, regsvr32), posuzování skriptů a LNK v Downloads podle obsahu, hlášení ISO jen při dvojité příponě a cílené kontrole startovacích příkazů.
+- **RAM Guard – aktivní blokace krádeže relací:** při zapnutém Hlídání spouštění sleduje Session Theft Guard držitele otevřených cookies a přihlašovacích dat prohlížečů přes Windows Restart Manager, detekuje podezřelé příkazy včetně encoded PowerShellu, skripty a nepodepsané binárky a podezřelé procesy ukončuje; blokované pokusy se zobrazují v sekci Blokovaná krádež relací.
+- **Ověřeno:** cílené testy rust-runtime 86/86, node --check, build-current s embedded payload gate, embedded runtime gate a SHA256 kontrolou artefaktů.
+
 ## v14.5.132 (2026-12-15)
 - **Kick Flow – glass polish:** hlavní panel Kick Flow Plus má sjednocené glass scrollbary, jemnější hover položek a mod feedu, průsvitné chipy a odkazy v barvě motivu; Nastavení a moduly Kick More mají čitelnější popisky, průsvitné vstupy, akcentní zvýraznění hodnot a výraznější tlačítko Uložit. Select v řádku nastavení se už nezmenšuje a zobrazí celý text.
 - **Ověřeno:** node --check, build-kick.py, Kick testy 44/44, kontrakty release retention a popup source, py -3.14 test-firefox-runtime-safety.py --native, verify-fast -Area All a build-current.
@@ -43,7 +48,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 - **Kick Flow – ovládání:** tlačítko sbalení sidebaru ([data-testid='sidebar-collapse']) dostává stejný motivový hover, podbarvení a active stisk jako ostatní ikonová tlačítka.
 - **Ověřeno:** node --check, Build-AddonSources, Assert-ReleaseVersion, Kick/Blerp testy 53/53, verify-fast -Area All a build-current (31 RCDATA, kontrola SHA256).
 
-## v14.5.123 (2026-12-15)
-- **Kick Flow – živý indikátor:** tečka živého vysílání (`live-status-dot`) přebírá motivovou barvu, jemný glow a plynulý pulz; při prefers-reduced-motion zůstává bez animace.
-- **Výkon – cache CSS motivu:** obnovení motivu po odstranění stylu už znovu nepřebuduje celé CSS z palety tokenů; vygenerovaný styl se ukládá do cache podle motivu a FX vrstvy se synchronizují i při opětovném použití cache.
-- **Ověřeno:** lokální i živý Playwright test na kick.com/xqc (normal i reduced režim), node --check, Build-AddonSources a Kick testy 53/53.
