@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.128 (2026-12-15)
+- **Kick Flow – Shazam pod videem:** bezplatné rozpoznání skladby je nově dostupné přímo v liště pod přehrávačem vedle FPS a dalších údajů; tlačítko Shazam nahraje 6 s zvuku, rozpozná skladbu bez API tokenu a výsledek zobrazí v liště i v Nástrojích.
+- **Ověřeno:** node --check, build-kick.py, Kick testy 44/44, kontrakty release retention a popup source, py -3.14 test-firefox-runtime-safety.py --native, verify-fast -Area All a build-current.
+
 ## v14.5.127 (2026-12-15)
 - **Kick Flow – Twitch chat a VOD:** v Nástrojích přibyl panel pro Twitch kanál a VOD (ID nebo odkaz twitch.tv/videos/…). Chat i přehrávač se otevřou přímo v okně přes oficiální Twitch iframy, s možností otevřít je externě; poslední kanál a VOD se pamatují.
 - **Kick Flow – Shazam bez API tokenu:** rozpoznávání hudby nově umí Shazam přímo z přehrávaného zvuku videa bez klíče; AudD s tokenem zůstává jako druhá volba. Zpracování podpisu běží lokálně a dotaz na Shazam odesílá až na výslovné kliknutí.
@@ -50,10 +54,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 - **Kick Flow – reakce a přístupnost:** náhledy streamů a položky sidebaru mají jemný active stisk; zprávy chatu při hoveru zvýrazní levý motivový pruh; položky menu a seznamů přebírají motivový hover; focus-visible prstenec pokrývá i prvky s role=button a role=tab.
 - **RAM Guard – Nastavení Kick Flow:** moduly Nastavení mají plynulý hover s jemným motivovým orámováním a glow; klávesnicový focus-visible zvýrazní zavírací tlačítko, rail, přepínače i tlačítko obnovení.
 - **Ověřeno:** Playwright na živém DOM Kicku (normal i reduced režim) a lokálním panelu Nastavení (qmodule hover, focus-visible, reduced-motion); node --check, Build-AddonSources a Kick testy 51/51.
-
-## v14.5.118 (2026-12-15)
-- **Kick Flow – textové odkazy a skládací seznamy:** textové odkazy (`data-slot="text-link"`) už nejsou chybně stylované jako sekundární tlačítka a při hoveru dostanou motivovou barvu a jemný textový glow; tlačítka `plain-subtle` (Zobrazit více/méně) mají hover v barvě motivu.
-- **Kick Flow – záložky kanálu:** aktivní záložka (channel-*-tab) má motivovou barvu, spodní akcentní linku a glow; hover ostatních záložek je plynulý.
-- **RAM Guard – Nastavení Kick Flow:** zavírací tlačítko, položky railu a tlačítko obnovení dotazů mají plynulý hover a active stisk; opraveno přepisování stylů u comma-separated selektorů (sub-button, chat, soft tlačítka) a doplněno spolehlivé prefers-reduced-motion vypnutí přechodů a transformací.
-- **Ověřeno:** Playwrightem na živém DOM Kicku (normal i reduced režim), lokálním testem Nastavení (hover/active/reduced u close, rail, reload, voleb a skinů); node --check, Build-AddonSources a Kick testy 51/51.
-
