@@ -1,5 +1,12 @@
 # Changelog — RAM Guard & Kick Flow
 
+## v14.5.110 (2026-12-15)
+- **Kick Flow témata:** odstraněna témata Doomsday, Neon / cyber a Light / denní včetně veškerého pozadí a assetů Doomsday (storm.webp a web_accessible_resources v manifestech).
+- **Nové motivy podle RAM Guardu:** přidány Karmín, Aurora, Smaragd a Fialová s paletami sladěnými s aplikací a jemným ambientním světelným efektem (bez drahých blur filtrů, respektuje prefers-reduced-motion a prefers-reduced-transparency). Výchozí motiv je Karmín.
+- **Settings UI Kick Flow:** přepracovaný výběr motivů na přehledné karty s náhledem, popisem, focus-visible a nativními radio vstupy.
+- **Settings UI RAM Guard:** výběr barevného motivu převeden na přístupné karty s animovaným náhledem, nativní radio skupinou (role=radiogroup) a podporou klávesnice a reduced-motion.
+- **Optimalizace efektů:** dekorativní světelné vrstvy používají pouze opacity/transform animace a měkké radiální gradienty místo plošných blur filtrů.
+
 ## v14.5.109 (2026-12-15)
 - **Číslo verze jen v Nastavení:** z levého horního rohu postranního panelu bylo odstraněno číslo verze vedle názvu RAM GUARD; verze zůstává zobrazená v Nastavení (a v popupu dostupné aktualizace). Ověření vydání bylo upraveno tak, aby nevyžadovalo verzi v záhlaví.
 
