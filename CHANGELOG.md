@@ -2,6 +2,12 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.127 (2026-12-15)
+- **Kick Flow – Twitch chat a VOD:** v Nástrojích přibyl panel pro Twitch kanál a VOD (ID nebo odkaz twitch.tv/videos/…). Chat i přehrávač se otevřou přímo v okně přes oficiální Twitch iframy, s možností otevřít je externě; poslední kanál a VOD se pamatují.
+- **Kick Flow – Shazam bez API tokenu:** rozpoznávání hudby nově umí Shazam přímo z přehrávaného zvuku videa bez klíče; AudD s tokenem zůstává jako druhá volba. Zpracování podpisu běží lokálně a dotaz na Shazam odesílá až na výslovné kliknutí.
+- **Kick Flow – GIF picker:** v chatu lze otevřít výběr GIFů s hledáním a populárními výsledky; Tenor funguje bez klíče, u Giphy lze zadat volitelný klíč nebo použít veřejné výsledky. Kliknutím se GIF vloží do chatu.
+- **Kick Flow Plus – oprava rozložení:** ovládací prvky jednotlivých sekcí (obrázky/GIF, zmínky, přezdívka, copypasty, komunita, ankety, klipy) se už správně zobrazují jen v příslušné kategorii nastavení.
+- **Ověřeno:** node --check, build-kick.py, Kick testy 44/44, kontrakty release retention a popup source, py -3.14 test-firefox-runtime-safety.py --native, verify-fast -Area All a build-current.
 ## v14.5.126 (2026-12-15)
 - **RAM Guard – instalačka:** z průvodce instalací byl odstraněn spodní text „Lokální instalace RAM Guard · Bez úprav profilů prohlížečů“.
 - **Kick Flow – přehlednější nastavení:** kategorie jsou nově uspořádané (Přehrávač, Chat a emoty, Zvuk a hlasitost, Vzhled, Statistiky, Upozornění, Odměny a Drops, Nástroje) a sekce mají čitelnější názvy a popisy. Upozornění, zvukové volby a chatové funkce jsou ve správných kategoriích, rychlé přepínače a další nastavení podle oblastí jsou přehledněji rozdělené a prázdný zbytek původního modulu zůstal skrytý.
@@ -50,9 +56,4 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 - **Kick Flow – záložky kanálu:** aktivní záložka (channel-*-tab) má motivovou barvu, spodní akcentní linku a glow; hover ostatních záložek je plynulý.
 - **RAM Guard – Nastavení Kick Flow:** zavírací tlačítko, položky railu a tlačítko obnovení dotazů mají plynulý hover a active stisk; opraveno přepisování stylů u comma-separated selektorů (sub-button, chat, soft tlačítka) a doplněno spolehlivé prefers-reduced-motion vypnutí přechodů a transformací.
 - **Ověřeno:** Playwrightem na živém DOM Kicku (normal i reduced režim), lokálním testem Nastavení (hover/active/reduced u close, rail, reload, voleb a skinů); node --check, Build-AddonSources a Kick testy 51/51.
-
-## v14.5.117 (2026-12-15)
-- **RAM Guard – Nastavení Kick Flow:** při přepínání kategorií se obsah plynule objeví (jemný fade a posun bez trvalého transformu); karty voleb a skinů mají hover nadzvednutí, active stisk a plynulé přechody, vše se vypíná při prefers-reduced-motion.
-- **Kick Flow – náhledy streamů:** obrázek v kartě videa se při hoveru plynule přiblíží uvnitř zaobleného náhledu a doplní motivový prstenec a glow; při prefers-reduced-motion zůstává bez pohybu.
-- **Ověřeno:** Playwright na reálném CSS Nastavení (animace první i přepnuté kategorie, hover voleb a skinů, reduced-motion) a na živém DOM Kicku (thumbnail overflow hidden, hover scale 1.045, reduced-motion bez transformu); node --check, Build-AddonSources a Kick testy 51/51.
 
