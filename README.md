@@ -5,7 +5,7 @@
 <h1 align="center">RAM Guard &amp; Kick Flow</h1>
 
 <p align="center">
-  <strong>Chytrá ochrana paměti prohlížečů pro Windows · Kick Flow Full HD &amp; iOS 27 Liquid Glass HUD</strong>
+  <strong>Chytrá ochrana paměti prohlížečů pro Windows · Kick Flow Full HD &amp; Liquid Glass HUD</strong>
 </p>
 
 <p align="center">
@@ -21,74 +21,48 @@
 
 ## Přehled
 
-**RAM Guard** hlídá spotřebu paměti prohlížečů na Windows, aniž by kdykoliv uspal běžící stream nebo rozpracovaný formulář. Součástí vydání je také lehký doplněk pro Kick.com:
-
-- **RAM Guard Desktop (Windows)** — nativní Rust runtime s Halo Dark rozhraním a bezpečnou správou paměti prohlížečů bez zásahu do profilů, přihlášení ani certifikátů.
-- **Kick Flow (Kick.com)** — čistá **iOS 27 Liquid Glass** lišta pod streamem (`FULL HD · diváci · píšících · FPS · latence`), zámek Full HD (1080p60), automatické vyzvedávání denních odměn a Kick Drops, odhad času do dalšího levelu, zesílení zvuku (100–300 %), audio-only režim, snímky a rychlé klipy.
+**RAM Guard** hlídá spotřebu paměti prohlížečů na Windows, aniž by uspal běžící stream nebo rozpracovaný formulář. Součástí vydání je také doplněk **Kick Flow** pro Kick.com.
 
 <p align="center">
   <img src="docs/images/kick-flow-showcase.jpg" alt="RAM Guard & Kick Flow — Přehled funkcí" width="100%" />
 </p>
 
----
-
 ## Hlavní funkce
 
 | Modul | Co umí |
 | :--- | :--- |
-| **RAM Guard Desktop** | Nativní Rust runtime pro Windows, Halo Dark rozhraní, bezpečná správa paměti prohlížečů bez zásahu do profilů, přihlášení ani certifikátů. |
-| **Kick Flow — Liquid Glass lišta** | Průsvitná skleněná lišta pod přehrávačem s ostrým bílým písmem, zeleným `FULL HD` štítkem, diváky, aktivitou chatu, FPS a živou latencí. |
-| **Kick Flow — Odměny & Level** | Automatické vyzvedávání připravených denních odměn a Kick Drops, správný odpočet do dalšího resetu a živý odhad času do dalšího Kick levelu. |
-| **Kick Flow — Přehrávač & Chat** | Zámek nejvyšší kvality (1080p60 / MAX), opatrná obnova zamrzlého videa, skok na živě (`Shift + L`), zesílení zvuku, zmínky, mod feed, copypasty a úklid chatu. |
-
----
+| **RAM Guard Desktop** | Nativní Rust runtime + Tauri Dark Glass UI (4 motivy: Karmín, Aurora, Smaragd, Fialová), bezpečná správa paměti prohlížečů, ochranné štíty, tweaky prohlížečů a volitelné blokování reklam přes Windows HOSTS (359 domén + AI návrhy). |
+| **Kick Flow — Liquid Glass lišta** | Průsvitná lišta pod přehrávačem (`FULL HD · diváci · aktivita chatu · FPS · latence`) sladěná s motivem RAM Guard. |
+| **Kick Flow — Odměny & Level** | Automatické vyzvedávání denních odměn a Kick Drops, odpočet resetu a odhad času do dalšího levelu. |
+| **Kick Flow — Přehrávač & Chat** | Zámek 1080p60 / MAX, obnova zamrzlého videa, skok na živě (`Shift + L`), zesílení zvuku (100–300 %), zmínky, mod feed a úklid chatu. |
 
 ## Instalace
 
 ### 1. Desktop aplikace (Windows)
-1. Stáhni si **`RAM_Guard_Setup.exe`** z [**nejnovějšího vydání (GitHub Releases)**](https://github.com/Spankycze/RAM-Guard/releases/latest).
-2. Spusť instalátor — nainstaluje RAM Guard bez nutnosti upravovat profily prohlížečů.
+1. Stáhni **`RAM_Guard_Setup.exe`** z [**GitHub Releases**](https://github.com/Spankycze/RAM-Guard/releases/latest).
+2. Spusť instalátor — bez zásahu do profilů prohlížečů, přihlášení ani certifikátů.
 
----
-
-### 2. Instalace doplňku Kick Flow do prohlížeče
+### 2. Doplněk Kick Flow do prohlížeče
 
 > [!WARNING]
-> **Důležité upozornění k nepodepsaným / neschváleným doplňkům (čti před instalací!):**
->
-> Dokud není doplněk oficiálně schválený a podepsaný v obchodech **Chrome Web Store** a **Mozilla Add-ons (AMO)**:
-> - **Ve standardním Firefoxu** se doplněk načítá přes `about:debugging` jako **dočasný doplněk** — **po každém zavření Firefoxu se automaticky smaže** a při příštím spuštění ho musíš načíst znovu.
-> - **V Chrome / Edge / Brave** rozbalený doplněk v režimu pro vývojáře **zůstává i po restartu prohlížeče**, ale **nesmíš smazat ani přesunout složku `Kick-Flow-Chrome`**, ze které jsi ho načetl (a prohlížeč může při startu občas zobrazit upozornění na vývojářská rozšíření).
+> Doplněk zatím není podepsaný v Chrome Web Store ani na AMO:
+> - **Chrome / Edge / Brave:** rozbalený doplněk zůstává i po restartu — **nemaž ani nepřesouvej složku `Kick-Flow-Chrome`**.
+> - **Běžný Firefox:** načtení přes `about:debugging` je dočasné a po zavření prohlížeče se odebere.
 
-#### Google Chrome / Microsoft Edge / Brave
-1. Stáhni **`Kick-Flow_Chrome_Addon.zip`** z [**GitHub Releases**](https://github.com/Spankycze/RAM-Guard/releases/latest) a rozbal ho na pevné místo na disku (např. `C:\Rozsireni\Kick-Flow-Chrome`). **Rozbalenou složku po instalaci nemaž ani nepřesouvej.**
-2. Otevři v prohlížeči adresu:
-   - Chrome / Brave: `chrome://extensions`
-   - Edge: `edge://extensions`
-3. Vpravo nahoře zapni **Režim pro vývojáře** (*Developer mode*).
-4. Klikni na **Načíst rozbalené** (*Load unpacked*) a vyber rozbalenou složku `Kick-Flow-Chrome`.
-5. Hotovo — připni si ikonu do lišty a obnov otevřenou stránku Kick.com.
+#### Chrome / Edge / Brave
+1. Stáhni **`Kick-Flow_Chrome_Addon.zip`** z [**GitHub Releases**](https://github.com/Spankycze/RAM-Guard/releases/latest) a rozbal ho na pevné místo (např. `C:\Rozsireni\Kick-Flow-Chrome`).
+2. Otevři `chrome://extensions` (nebo `edge://extensions`), zapni **Režim pro vývojáře**, klikni na **Načíst rozbalené** a vyber složku `Kick-Flow-Chrome`.
 
-#### Mozilla Firefox (běžná verze — dočasné načtení)
+#### Firefox
 1. Stáhni **`Kick-Flow_Firefox_Addon.xpi`** z [**GitHub Releases**](https://github.com/Spankycze/RAM-Guard/releases/latest).
-2. Otevři ve Firefoxu adresu `about:debugging#/runtime/this-firefox`.
-3. Klikni na **Načíst dočasný doplněk…** (*Load Temporary Add-on…*).
-4. Vyber stažený soubor `Kick-Flow_Firefox_Addon.xpi`.
+2. Otevři `about:debugging#/runtime/this-firefox` → **Načíst dočasný doplněk…** → vyber `.xpi`.
+   - *Tip pro trvalou instalaci:* v **Firefox Developer Edition / Nightly** nastav v `about:config` `xpinstall.signatures.required = false` a `.xpi` přetáhni do okna.
 
-> [!TIP]
-> **Jak mít doplněk ve Firefoxu nastálo i před schválením na AMO:**
-> V běžném Firefoxu Mozilla blokuje trvalou instalaci nepodepsaných `.xpi`. Pokud nechceš doplněk načítat po každém spuštění znovu, můžeš použít **Firefox Developer Edition** nebo **Firefox Nightly**, otevřít `about:config`, nastavit `xpinstall.signatures.required` na `false` a pak `.xpi` jednoduše přetáhnout do okna prohlížeče.
+## Soukromí a výkon
 
----
+- **100 % lokální běh:** žádná telemetrie, žádný sběr tokenů ani tiché úpravy profilů prohlížečů.
+- **Nízká režie:** blokující IPC bez polling smyček, DOM cache a GPU-kompozitované animace respektující `prefers-reduced-motion`.
 
-## Soukromí a bezpečnost
+## Stažení a historie
 
-- **100 % lokální běh:** žádná telemetrie, žádný sběr tokenů ani odesílání dat třetím stranám.
-- **Žádné tiché úpravy prohlížeče:** instalátor nikdy sám nevkládá doplňky do profilů, nerestartuje prohlížeč a nemění certifikáty.
-- **Výkon na prvním místě:** nulové zbytečné smyčky na pozadí, GPU-kompozitované animace respektující `prefers-reduced-motion` a izolace layoutu (`contain: layout style`) proti zpomalování živých streamů.
-
----
-
-## Stažení
-
-Všechny oficiální instalační soubory a kontrolní SHA-256 součty najdeš v sekci [**Releases**](https://github.com/Spankycze/RAM-Guard/releases/latest).
+Instalační balíčky a SHA-256 součty najdeš v [**Releases**](https://github.com/Spankycze/RAM-Guard/releases/latest). Poslední změny sleduje [CHANGELOG.md](CHANGELOG.md).
