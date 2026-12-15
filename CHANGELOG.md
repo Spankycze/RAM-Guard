@@ -2,6 +2,12 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.122 (2026-12-15)
+- **Kick Flow – avatary a ovládání:** avatary kanálů při hoveru jemně povyskočí s motivovým glow a při stisku se zmenší; tlačítka přepínání jazyka a dalších akcí (`More actions`) dostávají motivový hover, podbarvení a active stisk.
+- **Kick Flow – přístupnost:** prefers-reduced-motion nově vypíná přechody a transformace avatarů a položek s rolemi menu/seznamů; rozšířené pravidlo pokrývá i active stisk tlačítek.
+- **Výkon – obnovení motivu:** návrat do karty nebo pageshow už zbytečně nepřepisuje celé CSS motivu; skin se znovu vytvoří jen při skutečné změně nebo odstranění stylu a časovač zůstává synchronizovaný s viditelností stránky.
+- **Ověřeno:** lokální i živý Playwright test na kick.com/xqc (normal i reduced režim), node --check, Build-AddonSources a Kick testy 51/51.
+
 ## v14.5.121 (2026-12-15)
 - **Kick Flow – VOD karty a štítky kategorií:** VOD karty se při hoveru nadzvednou a při stisku zmenší stejně jako klipy; štítky kategorií (group/tag) dostávají motivový hover s jemným podbarvením, ringem a glow a active stisk.
 - **Kick Flow – vyhledávání:** obal vyhledávacího pole reaguje už na hover jemným motivovým orámováním a glow; tlačítko pro vymazání vyhledávání má motivový hover a active stisk.
@@ -54,8 +60,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 - **Kick Flow – všech 7 motivů:** brand tokeny a stylování tlačítek/textarea/scrollbaru už nejsou jen uvnitř větve rich témat; nově je dostávají i iOS, GTA6 a AMOLED.
 - **Kick Flow – chat composer:** zvýraznění při psaní přes rodičovský `:has(> div > [data-testid='chat-input']):focus-within` s motivovým prstencem a glow, bez rámečku vkresleného dovnitř vstupu.
 - **Ověřeno na živém DOM Kicku:** barvy a gradienty se skutečně aplikují na Subscribe, malé Subscribe, Chat, Send i focus composeru (Playwright headless, dočasný profil).
-
-## v14.5.112 (2026-12-15)
-- **Kick Flow – oprava chat inputu:** focus-visible rámeček už se nevkresluje dovnitř textového pole a contenteditable oblastí chatu; obnoveno nativní chování vstupu, zachován motivový caret a jemné zvýraznění formuláře při psaní.
-- **Kick Flow – Nastavení podle motivu:** panel i dialog Nastavení přebírají barvu zvoleného motivu (Karmín, Aurora, Smaragd, Fialová) přímo přes host CSS proměnné – akcent hlavičky, aktivní karty, focus, orámování a jemné podbarvení skla; při přepnutí motivu se okamžitě aktualizují a po vypnutí se vrátí výchozí vzhled.
-
