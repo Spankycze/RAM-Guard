@@ -2,6 +2,13 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.111 (2026-12-15)
+- **Kick Flow – tlačítka a chat podle motivu:** tlačítka Subscribe/Odebírat, karta Chat, odesílací tlačítko i vstup chatu nyní přebírají barvu a gradient zvoleného motivu (Karmín, Aurora, Smaragd, Fialová), včetně brand tokenů, hover/active animací, focus-visible a čitelného kontrastu textu.
+- **Kick Flow – dolazení Settings UI:** karty motivů mají plynulý hover/active pohyb, výraznější focus-visible a sladěné glow zvýraznění vybrané karty.
+- **RAM Guard EXE – animované grafy:** hlavní graf vývoje paměti dostal vrstvený neonový glow, gradientní křivku, pulzující koncový bod a plynulé přemorfování při každé aktualizaci dat.
+- **RAM Guard EXE – sparkline grafy:** všechny čtyři mini grafy nyní kreslí hladké křivky s jemnou výplní, glow a plynulým přechodem mezi vzorky.
+- **Přístupnost a výkon:** animace grafu i sparkline se řídí prefers-reduced-motion a přeskakují se na skryté kartě; efekty zůstávají na opacity/transform a SVG křivkách bez plošných blur filtrů.
+
 ## v14.5.110 (2026-12-15)
 - **Motivy Kick Flow & RAM Guard:** odstraněna témata Doomsday, Neon a Light; přidány 4 sjednocené motivy **Karmín** (výchozí), **Aurora**, **Smaragd** a **Fialová** s přístupnými kartami (`role="radiogroup"`), klávesnicovou obsluhou a podporou `prefers-reduced-motion`.
 - **Optimalizace efektů:** dekorativní světelné vrstvy používají lehké radiální gradienty a `opacity`/`transform` místo plošných blur filtrů.
