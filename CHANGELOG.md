@@ -2,6 +2,11 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.124 (2026-12-15)
+- **RAM Guard EXE – menší instalačka:** Firefox rozšíření už v RCDATA neukládá duplicitní kopie sdílených souborů a přebírá stejné resource ID jako Chrome; ikona icon256 sdílí resource s instalačním orbem a nepoužívaná Doomsday grafika byla z embedu odstraněna (31 RCDATA místo 48). Překladač a linker nově používají /Gw /Gy /GL /LTCG /OPT:REF /OPT:ICF /INCREMENTAL:NO; Setup se zmenšil z 8 248 320 B na 6 859 776 B (o 1 388 544 B).
+- **Kick Flow – ovládání:** tlačítko sbalení sidebaru ([data-testid='sidebar-collapse']) dostává stejný motivový hover, podbarvení a active stisk jako ostatní ikonová tlačítka.
+- **Ověřeno:** node --check, Build-AddonSources, Assert-ReleaseVersion, Kick/Blerp testy 53/53, verify-fast -Area All a build-current (31 RCDATA, kontrola SHA256).
+
 ## v14.5.123 (2026-12-15)
 - **Kick Flow – živý indikátor:** tečka živého vysílání (`live-status-dot`) přebírá motivovou barvu, jemný glow a plynulý pulz; při prefers-reduced-motion zůstává bez animace.
 - **Výkon – cache CSS motivu:** obnovení motivu po odstranění stylu už znovu nepřebuduje celé CSS z palety tokenů; vygenerovaný styl se ukládá do cache podle motivu a FX vrstvy se synchronizují i při opětovném použití cache.
@@ -53,9 +58,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 - **Kick Flow – postranní panel a karty streamů:** položky sidebaru při hoveru zvýrazní motivovou barvu, podbarvení a levý akcentní pruh; náhledy streamů dostanou motivový prstenec a glow.
 - **Kick Flow – chat, tooltipy a progress:** zprávy v chatu mají jemný motivový hover; tooltipy, poppery a vyskakovací menu mají akcentní orámování a stín; progress bary přebírají barvu motivu.
 - **Ověřeno na živém DOM Kicku:** hover styly ghost tlačítek, textových tlačítek, sidebaru, media karet, tooltipů a progressu ověřeny Playwrightem (headless, dočasný profil).
-
-## v14.5.114 (2026-12-15)
-- **Kick Flow – další polish všech 7 motivů:** sekundární a výchozí tlačítka (Gift, Share, nastavení chatu apod.) dostávají jemné motivové sklo, hover glow a active stisk; dialogy, menu a seznamy mají akcentní orámování a stín; textová pole mimo chat mají motivový focus ring.
-- **Kick Flow – plynulé přepínání motivů:** pozadí, hlavička, navigace, postranní panel i dialogy plynule mění barvu, orámování a stín; přechody respektují prefers-reduced-motion.
-- **RAM Guard EXE – animace grafů:** hlavní graf se při prvním zobrazení plynule vykreslí s neonovým glow, výplň se plynule objeví a koncový bod vyskočí; všechny sparkline grafy se také plynule vykreslí.
-- **RAM Guard EXE – přepínání rozsahů:** změna rozsahu (Live / 1 h / 6 h) už křivku nepřeskočí, ale plynule přemorfuje z předchozího průběhu na nový.
