@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.129 (2026-12-15)
+- **Kick Flow – Shazam popup:** výsledek rozpoznání skladby se už nezobrazuje jako dlouhý text v liště pod videem; po kliknutí na Shazam se otevře samostatný popup s glass efektem podle Nastavení (průsvitné pozadí, blur, akcentní rámeček a glow, animace). Popup ukazuje průběh poslouchání, výsledek s obalem a odkazem do Shazamu, případně srozumitelnou chybu s tlačítkem Zkusit znovu; Escape, křížek i kliknutí mimo popup ho zavřou.
+- **Ověřeno:** node --check, build-kick.py, Kick testy 44/44, kontrakty release retention a popup source, py -3.14 test-firefox-runtime-safety.py --native, verify-fast -Area All a build-current.
+
 ## v14.5.128 (2026-12-15)
 - **Kick Flow – Shazam pod videem:** bezplatné rozpoznání skladby je nově dostupné přímo v liště pod přehrávačem vedle FPS a dalších údajů; tlačítko Shazam nahraje 6 s zvuku, rozpozná skladbu bez API tokenu a výsledek zobrazí v liště i v Nástrojích.
 - **Ověřeno:** node --check, build-kick.py, Kick testy 44/44, kontrakty release retention a popup source, py -3.14 test-firefox-runtime-safety.py --native, verify-fast -Area All a build-current.
@@ -49,8 +53,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 - **Kick Flow – vyhledávání a formuláře:** vyhledávací pole v obalu dostane při fokusu motivový border a glow; focus-visible prstenec nově pokrývá i pole select a položky menu/seznamů.
 - **Nastavení Kick Flow a přístupnost:** tlačítko otevření Nastavení má active stisk; prefers-reduced-motion vypíná nové transformace a přechody karet, náhledů i vyhledávání.
 - **Ověřeno:** lokální i živý Playwright test na kick.com/xqc (normal i reduced režim, live category/clip karty, menu, select, vyhledávání), node --check, Build-AddonSources a Kick testy 51/51.
-
-## v14.5.119 (2026-12-15)
-- **Kick Flow – reakce a přístupnost:** náhledy streamů a položky sidebaru mají jemný active stisk; zprávy chatu při hoveru zvýrazní levý motivový pruh; položky menu a seznamů přebírají motivový hover; focus-visible prstenec pokrývá i prvky s role=button a role=tab.
-- **RAM Guard – Nastavení Kick Flow:** moduly Nastavení mají plynulý hover s jemným motivovým orámováním a glow; klávesnicový focus-visible zvýrazní zavírací tlačítko, rail, přepínače i tlačítko obnovení.
-- **Ověřeno:** Playwright na živém DOM Kicku (normal i reduced režim) a lokálním panelu Nastavení (qmodule hover, focus-visible, reduced-motion); node --check, Build-AddonSources a Kick testy 51/51.
