@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.130 (2026-12-15)
+- **Kick Flow – kompaktnější Shazam popup:** opravena výška dialogu, která se roztahovala téměř na celou obrazovku; popup má nyní výšku podle obsahu a menší hlavičku, obal, odsazení i tlačítka.
+- **Ověřeno:** node --check, build-kick.py, Kick testy 44/44, kontrakty release retention a popup source, py -3.14 test-firefox-runtime-safety.py --native, verify-fast -Area All a build-current.
+
 ## v14.5.129 (2026-12-15)
 - **Kick Flow – Shazam popup:** výsledek rozpoznání skladby se už nezobrazuje jako dlouhý text v liště pod videem; po kliknutí na Shazam se otevře samostatný popup s glass efektem podle Nastavení (průsvitné pozadí, blur, akcentní rámeček a glow, animace). Popup ukazuje průběh poslouchání, výsledek s obalem a odkazem do Shazamu, případně srozumitelnou chybu s tlačítkem Zkusit znovu; Escape, křížek i kliknutí mimo popup ho zavřou.
 - **Ověřeno:** node --check, build-kick.py, Kick testy 44/44, kontrakty release retention a popup source, py -3.14 test-firefox-runtime-safety.py --native, verify-fast -Area All a build-current.
@@ -47,9 +51,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 - **Kick Flow – vyhledávání:** obal vyhledávacího pole reaguje už na hover jemným motivovým orámováním a glow; tlačítko pro vymazání vyhledávání má motivový hover a active stisk.
 - **Kick Flow – menu:** vybrané položky menu a seznamů (aria-checked, aria-selected, data-state=checked/on) jsou zvýrazněné motivovou barvou a podbarvením.
 - **Ověřeno:** lokální i živý Playwright test na kick.com/xqc (normal i reduced režim, live VOD karty 10, štítky 46), node --check, Build-AddonSources a Kick testy 51/51.
-
-## v14.5.120 (2026-12-15)
-- **Kick Flow – karty kategorií a klipů:** karty při hoveru jemně povyskočí, náhledový obrázek se přiblíží a vizuál kategorie dostane motivový ring a glow; při stisku se karta lehce zmenší. Active stisk dostaly také položky menu (výraznější akcentní pozadí).
-- **Kick Flow – vyhledávání a formuláře:** vyhledávací pole v obalu dostane při fokusu motivový border a glow; focus-visible prstenec nově pokrývá i pole select a položky menu/seznamů.
-- **Nastavení Kick Flow a přístupnost:** tlačítko otevření Nastavení má active stisk; prefers-reduced-motion vypíná nové transformace a přechody karet, náhledů i vyhledávání.
-- **Ověřeno:** lokální i živý Playwright test na kick.com/xqc (normal i reduced režim, live category/clip karty, menu, select, vyhledávání), node --check, Build-AddonSources a Kick testy 51/51.
