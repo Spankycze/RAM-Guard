@@ -2,6 +2,12 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.115 (2026-12-15)
+- **Kick Flow – ghost a textová tlačítka podle motivu:** průhledná tlačítka navigace (Browse, vyhledávání, přihlášení, sbalení sidebaru apod.) mají při hoveru motivový text, jemné podbarvení, prstenec a glow; textová tlačítka (název kanálu) dostávají motivovou barvu a jemný textový glow.
+- **Kick Flow – postranní panel a karty streamů:** položky sidebaru při hoveru zvýrazní motivovou barvu, podbarvení a levý akcentní pruh; náhledy streamů dostanou motivový prstenec a glow.
+- **Kick Flow – chat, tooltipy a progress:** zprávy v chatu mají jemný motivový hover; tooltipy, poppery a vyskakovací menu mají akcentní orámování a stín; progress bary přebírají barvu motivu.
+- **Ověřeno na živém DOM Kicku:** hover styly ghost tlačítek, textových tlačítek, sidebaru, media karet, tooltipů a progressu ověřeny Playwrightem (headless, dočasný profil).
+
 ## v14.5.114 (2026-12-15)
 - **Kick Flow – další polish všech 7 motivů:** sekundární a výchozí tlačítka (Gift, Share, nastavení chatu apod.) dostávají jemné motivové sklo, hover glow a active stisk; dialogy, menu a seznamy mají akcentní orámování a stín; textová pole mimo chat mají motivový focus ring.
 - **Kick Flow – plynulé přepínání motivů:** pozadí, hlavička, navigace, postranní panel i dialogy plynule mění barvu, orámování a stín; přechody respektují prefers-reduced-motion.
@@ -40,15 +46,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
 ## v14.5.106 (2026-12-15)
 - **Tweaky prohlížečů:** přidáno 10 volitelných voleb bez dopadu na výkon (5× Firefox, 5× Chrome); zapisují se až po zapnutí a jsou plně vratné.
-
-## v14.5.105 (2026-12-15)
-- **AI hledač hostů:** přepnuto na bezplatnou Kilo Gateway (`upstage/solar-mini-4-5-free`, až 12 návrhů s filtrem duplicit/placeholderů), přidáno tlačítko „Přidat všechny“ a rozšířeno na 18 vestavěných záložních návrhů.
-
-## v14.5.103 (2026-12-15)
-- **Sekce Blokování reklam (Spanky HOSTS):** dashboard s 359 doménami v 5 kategoriích (`rust-runtime/assets/adblock/`), spravovanou reverzibilní sekcí ve Windows HOSTS, zálohou původního HOSTS a čištěním DNS cache.
-
-## v14.5.102 (2026-12-15)
-- **Barevná konzistence:** stavové štítky a karty přebírají barvu aktivního motivu; varování a chyby zůstávají jantarové/červené.
-
-## v14.5.101 (2026-12-15)
-- **Audit stability a výkonu:** oprava 200ms sledování updateru, ochrana proti dvojkliku, zastavení časovačů při skrytém okně, baseline doplňků pro všechny prohlížeče, úklid mrtvých PID v LaunchWatch a přísnější IPC validace.
