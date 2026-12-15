@@ -2,6 +2,12 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.114 (2026-12-15)
+- **Kick Flow – další polish všech 7 motivů:** sekundární a výchozí tlačítka (Gift, Share, nastavení chatu apod.) dostávají jemné motivové sklo, hover glow a active stisk; dialogy, menu a seznamy mají akcentní orámování a stín; textová pole mimo chat mají motivový focus ring.
+- **Kick Flow – plynulé přepínání motivů:** pozadí, hlavička, navigace, postranní panel i dialogy plynule mění barvu, orámování a stín; přechody respektují prefers-reduced-motion.
+- **RAM Guard EXE – animace grafů:** hlavní graf se při prvním zobrazení plynule vykreslí s neonovým glow, výplň se plynule objeví a koncový bod vyskočí; všechny sparkline grafy se také plynule vykreslí.
+- **RAM Guard EXE – přepínání rozsahů:** změna rozsahu (Live / 1 h / 6 h) už křivku nepřeskočí, ale plynule přemorfuje z předchozího průběhu na nový.
+
 ## v14.5.113 (2026-12-15)
 - **Kick Flow – tlačítka Odebírat a Chat podle motivu:** opraveny reálné selektory Kicku (Subscribe/Odebírat včetně malé ikonové varianty a popover tlačítka, desktop tlačítko Chat `#chat-expand-button`, odesílací `#send-message-button`); všechny varianty nyní přebírají gradient, barvu, glow a hover/active animaci zvoleného motivu.
 - **Kick Flow – všech 7 motivů:** brand tokeny a stylování tlačítek/textarea/scrollbaru už nejsou jen uvnitř větve rich témat; nově je dostávají i iOS, GTA6 a AMOLED.
@@ -37,10 +43,6 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
 ## v14.5.105 (2026-12-15)
 - **AI hledač hostů:** přepnuto na bezplatnou Kilo Gateway (`upstage/solar-mini-4-5-free`, až 12 návrhů s filtrem duplicit/placeholderů), přidáno tlačítko „Přidat všechny“ a rozšířeno na 18 vestavěných záložních návrhů.
-
-## v14.5.104 (2026-12-15)
-- **Výchozí motiv Karmín** (klíč `rg_color_theme_v2`, migrace výchozí Aurory).
-- **AI hledač v Blokování reklam:** vyhledání dalších reklamních/telemetrických domén a jejich bezpečné přidání do `%LOCALAPPDATA%\RAM Guard\adblock-custom.txt` a Windows HOSTS s kontrolou allowlistu a chráněných služeb.
 
 ## v14.5.103 (2026-12-15)
 - **Sekce Blokování reklam (Spanky HOSTS):** dashboard s 359 doménami v 5 kategoriích (`rust-runtime/assets/adblock/`), spravovanou reverzibilní sekcí ve Windows HOSTS, zálohou původního HOSTS a čištěním DNS cache.
