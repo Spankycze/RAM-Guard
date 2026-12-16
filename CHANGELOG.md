@@ -2,6 +2,11 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.134 (2026-12-16)
+- **RAM Guard – tichá instalace (winget):** `--silent` už neselže jen proto, že se nový runtime nestihl včas ozvat v tray (na čerstvém validátoru byl start pomalejší než 2×3,5 s); v tichém režimu se na tray nečeká a instalace doběhne úspěšně, v GUI zůstává kontrola startu s delším limitem 2×6 s.
+- **RAM Guard – tichá odinstalace:** registrace aplikace nově obsahuje `QuietUninstallString` (`--uninstall --silent`), takže winget odinstalaci neblokuje průvodce.
+- **Ověřeno:** build-current.ps1 (všechny gate PASS včetně embedded payload/runtime, SHA256 a nativních installer lifecycle testů).
+
 ## v14.5.133 (2026-12-16)
 - **RAM Guard – zpřesněná ochrana:** méně falešných poplachů díky kontrole cest a argumentů u LOLBinů (mshta, wscript, cscript, regsvr32), posuzování skriptů a LNK v Downloads podle obsahu, hlášení ISO jen při dvojité příponě a cílené kontrole startovacích příkazů.
 - **RAM Guard – aktivní blokace krádeže relací:** při zapnutém Hlídání spouštění sleduje Session Theft Guard držitele otevřených cookies a přihlašovacích dat prohlížečů přes Windows Restart Manager, detekuje podezřelé příkazy včetně encoded PowerShellu, skripty a nepodepsané binárky a podezřelé procesy ukončuje; blokované pokusy se zobrazují v sekci Blokovaná krádež relací.
