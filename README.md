@@ -5,6 +5,11 @@
 <h1 align="center">RAM Guard &amp; Kick Flow</h1>
 
 <p align="center">
+  <a href="#cestina"><strong>🇨🇿 Čeština</strong></a> ·
+  <a href="#english"><strong>🇬🇧 English</strong></a>
+</p>
+
+<p align="center">
   <strong>Chytrá ochrana paměti prohlížečů pro Windows · Kick Flow Full HD &amp; Liquid Glass HUD</strong>
 </p>
 
@@ -17,6 +22,15 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Spankycze/RAM-Guard/releases">
+    <img src="https://img.shields.io/github/downloads/Spankycze/RAM-Guard/total?style=for-the-badge&label=Sta%C5%BEen%C3%AD&logo=github&logoColor=white&color=2563EB" alt="Celkem stažení RAM Guard" />
+  </a>
+  <a href="https://github.com/Spankycze/RAM-Guard/releases/latest">
+    <img src="https://img.shields.io/github/downloads/Spankycze/RAM-Guard/latest/total?style=for-the-badge&label=Nejnov%C4%9Bj%C5%A1%C3%AD%20vyd%C3%A1n%C3%AD&logo=github&logoColor=white&color=0EA5E9" alt="Stažení nejnovějšího vydání RAM Guard" />
+  </a>
+</p>
+
+<p align="center">
   <a href="https://addons.mozilla.org/cs/firefox/addon/kick-flow-kick/">
     <img src="https://img.shields.io/amo/v/kick-flow-kick?style=for-the-badge&label=Kick%20Flow%20na%20AMO&logo=firefoxbrowser&logoColor=white&color=FF7139" alt="Kick Flow na Mozilla Add-ons" />
   </a>
@@ -26,6 +40,8 @@
 </p>
 
 ---
+
+<a id="cestina"></a>
 
 ## Přehled
 
@@ -71,3 +87,59 @@
 ## Stažení a historie
 
 Instalační balíček RAM Guard, doplněk Kick Flow pro Chrome a SHA-256 součty najdeš v [**Releases**](https://github.com/Spankycze/RAM-Guard/releases/latest). Kick Flow pro Firefox se instaluje z [Mozilla Add-ons](https://addons.mozilla.org/cs/firefox/addon/kick-flow-kick/). Poslední změny sleduje [CHANGELOG.md](CHANGELOG.md).
+
+---
+
+<a id="english"></a>
+
+<p align="center">
+  <a href="#cestina"><strong>🇨🇿 Čeština</strong></a> ·
+  <a href="#english"><strong>🇬🇧 English</strong></a>
+</p>
+
+# 🇬🇧 RAM Guard &amp; Kick Flow
+
+**Smart browser memory protection for Windows · Kick Flow Full HD & Liquid Glass HUD**
+
+[Download the latest RAM Guard release](https://github.com/Spankycze/RAM-Guard/releases/latest) · [Kick Flow for Firefox on Mozilla Add-ons](https://addons.mozilla.org/cs/firefox/addon/kick-flow-kick/)
+
+## Overview
+
+**RAM Guard** monitors browser memory usage on Windows without putting an active stream or an unfinished form to sleep. The release also includes the **Kick Flow** add-on for Kick.com.
+
+## Key features
+
+| Module | What it does |
+| :--- | :--- |
+| **RAM Guard Desktop** | Native Rust runtime + Tauri Dark Glass UI (4 themes: Crimson, Aurora, Emerald, Violet), safe browser memory management, protection shields, browser tweaks and optional ad blocking via Windows HOSTS (359 domains + AI suggestions). |
+| **Kick Flow — Liquid Glass bar** | Translucent bar below the player (`FULL HD · viewers · chat activity · FPS · latency`) matched to the RAM Guard theme. |
+| **Kick Flow — Rewards & Level** | Automatic claiming of daily rewards and Kick Drops, reset countdown and time-to-next-level estimate. |
+| **Kick Flow — Player & Chat** | 1080p60 / MAX lock, frozen video recovery, jump to live (`Shift + L`), volume boost (100–300 %), mentions, mod feed and chat cleanup. |
+
+## Installation
+
+### 1. Desktop app (Windows)
+1. Download **`RAM_Guard_Setup.exe`** from [**GitHub Releases**](https://github.com/Spankycze/RAM-Guard/releases/latest).
+2. Run the installer — it does not touch browser profiles, sign-ins or certificates.
+
+### 2. Kick Flow browser add-on
+
+#### Firefox (recommended)
+1. Open [**Kick Flow – Kick on Mozilla Add-ons**](https://addons.mozilla.org/cs/firefox/addon/kick-flow-kick/) and click **Add to Firefox**.
+2. Firefox updates the add-on automatically.
+
+#### Chrome / Edge / Brave
+> [!NOTE]
+> Kick Flow for Chrome / Edge / Brave is not in the Chrome Web Store yet and is installed manually as an unpacked add-on. **Do not delete or move the `Kick-Flow-Chrome` folder** — it must stay in place across browser restarts.
+
+1. Download **`Kick-Flow_Chrome_Addon.zip`** from [**GitHub Releases**](https://github.com/Spankycze/RAM-Guard/releases/latest) and unpack it to a permanent location (for example `C:\Extensions\Kick-Flow-Chrome`). After installing RAM Guard you can also use `Desktop\RAM Guard\ChromeExtension_KICK_Kick-Flow`.
+2. Open `chrome://extensions` (or `edge://extensions`), enable **Developer mode**, click **Load unpacked** and select the unpacked `Kick-Flow-Chrome` folder (or `ChromeExtension_KICK_Kick-Flow`).
+
+## Privacy and performance
+
+- **100 % local operation:** no telemetry, no token collection and no silent browser profile modifications.
+- **Low overhead:** blocking IPC without polling loops, DOM cache and GPU-composited animations respecting `prefers-reduced-motion`.
+
+## Downloads and history
+
+The RAM Guard installer, Kick Flow add-on for Chrome and SHA-256 checksums are available in [**Releases**](https://github.com/Spankycze/RAM-Guard/releases/latest). Kick Flow for Firefox is installed from [Mozilla Add-ons](https://addons.mozilla.org/cs/firefox/addon/kick-flow-kick/). Recent changes are tracked in [CHANGELOG.md](CHANGELOG.md).
