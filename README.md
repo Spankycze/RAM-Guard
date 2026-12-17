@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/ram-guard-hero.jpg" alt="RAM Guard & Kick Flow — Hero Banner" width="100%" />
+  <a href="docs/images/ram-guard-overview.png"><img src="docs/images/ram-guard-overview.png" alt="RAM Guard — Přehled / Overview" width="100%" /></a>
 </p>
 
 <h1 align="center">RAM Guard &amp; Kick Flow</h1>
@@ -47,15 +47,24 @@
 
 **RAM Guard** hlídá spotřebu paměti prohlížečů na Windows, aniž by uspal běžící stream nebo rozpracovaný formulář. Součástí vydání je také doplněk **Kick Flow** pro Kick.com.
 
+## Ukázka rozhraní
+
+Skutečné snímky aplikace RAM Guard 14.5.134:
+
 <p align="center">
-  <img src="docs/images/kick-flow-showcase.jpg" alt="RAM Guard & Kick Flow — Přehled funkcí" width="100%" />
+  <img src="docs/images/ram-guard-tweaks.png" alt="RAM Guard — Tweaky prohlížečů" width="49%" />
+  <img src="docs/images/ram-guard-adblock.png" alt="RAM Guard — Blokování reklam" width="49%" />
+</p>
+<p align="center">
+  <img src="docs/images/ram-guard-settings.png" alt="RAM Guard — Nastavení" width="49%" />
+  <img src="docs/images/ram-guard-browsers.png" alt="RAM Guard — Prohlížeče" width="49%" />
 </p>
 
 ## Hlavní funkce
 
 | Modul | Co umí |
 | :--- | :--- |
-| **RAM Guard Desktop** | Nativní Rust runtime + Tauri Dark Glass UI (4 motivy: Karmín, Aurora, Smaragd, Fialová), bezpečná správa paměti prohlížečů, ochranné štíty, tweaky prohlížečů a volitelné blokování reklam přes Windows HOSTS (359 domén + AI návrhy). |
+| **RAM Guard Desktop** | Nativní Rust runtime + Tauri Dark Glass UI (4 motivy: Karmín, Aurora, Smaragd, Fialová), bezpečná správa paměti prohlížečů, ochranné štíty, tweaky prohlížečů a volitelné blokování reklam přes Windows HOSTS (378 domén + AI návrhy). |
 | **Kick Flow — Liquid Glass lišta** | Průsvitná lišta pod přehrávačem (`FULL HD · diváci · aktivita chatu · FPS · latence`) sladěná s motivem RAM Guard. |
 | **Kick Flow — Odměny & Level** | Automatické vyzvedávání denních odměn a Kick Drops, odpočet resetu a odhad času do dalšího levelu. |
 | **Kick Flow — Přehrávač & Chat** | Zámek 1080p60 / MAX, obnova zamrzlého videa, skok na živě (`Shift + L`), zesílení zvuku (100–300 %), zmínky, mod feed a úklid chatu. |
@@ -107,11 +116,24 @@ Instalační balíček RAM Guard, doplněk Kick Flow pro Chrome a SHA-256 součt
 
 **RAM Guard** monitors browser memory usage on Windows without putting an active stream or an unfinished form to sleep. The release also includes the **Kick Flow** add-on for Kick.com.
 
+## Interface preview
+
+Real screenshots of RAM Guard 14.5.134:
+
+<p align="center">
+  <img src="docs/images/ram-guard-tweaks.png" alt="RAM Guard — Browser tweaks" width="49%" />
+  <img src="docs/images/ram-guard-adblock.png" alt="RAM Guard — Ad blocking" width="49%" />
+</p>
+<p align="center">
+  <img src="docs/images/ram-guard-settings.png" alt="RAM Guard — Settings" width="49%" />
+  <img src="docs/images/ram-guard-browsers.png" alt="RAM Guard — Browsers" width="49%" />
+</p>
+
 ## Key features
 
 | Module | What it does |
 | :--- | :--- |
-| **RAM Guard Desktop** | Native Rust runtime + Tauri Dark Glass UI (4 themes: Crimson, Aurora, Emerald, Violet), safe browser memory management, protection shields, browser tweaks and optional ad blocking via Windows HOSTS (359 domains + AI suggestions). |
+| **RAM Guard Desktop** | Native Rust runtime + Tauri Dark Glass UI (4 themes: Crimson, Aurora, Emerald, Violet), safe browser memory management, protection shields, browser tweaks and optional ad blocking via Windows HOSTS (378 domains + AI suggestions). |
 | **Kick Flow — Liquid Glass bar** | Translucent bar below the player (`FULL HD · viewers · chat activity · FPS · latency`) matched to the RAM Guard theme. |
 | **Kick Flow — Rewards & Level** | Automatic claiming of daily rewards and Kick Drops, reset countdown and time-to-next-level estimate. |
 | **Kick Flow — Player & Chat** | 1080p60 / MAX lock, frozen video recovery, jump to live (`Shift + L`), volume boost (100–300 %), mentions, mod feed and chat cleanup. |
