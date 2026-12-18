@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.150 (2026-12-18)
+- **Kick Flow – zarovnání lišty pod videem:** položky lišty jsou v jedné flex řadě vertikálně vycentrované (display:inline-flex, align-items:center) a tlačítko GPU Optimalizace má stejnou výšku 28 px i padding jako Shazam – Nastavení, GPU Optimalizace i Shazam jsou přesně v jedné linii. Mezery mezi metrikami zůstaly zachované.
+- **Ověřeno:** node --check, layout test (středy všech prvků lišty na stejné ose), verify-fast -Area Kick, build-current a publish-current.
+
 ## v14.5.149 (2026-12-18)
 - **Kick Flow – GPU Optimalizace přímo v liště pod videem:** nové tlačítko v pořadí metriky → Nastavení → GPU Optimalizace → Shazam. Zapnuto = zelené zvýraznění s animovanou ikonou (rotující kruh + pulzující blesk), vypnuto = červené zvýraznění; tooltip hlásí „zapnuto/vypnuto – kliknutím …“ a stav se přepíná i v Nastavení → Vzhled. Respektuje prefers-reduced-motion.
 - **Ověřeno:** node --check, verify-fast -Area Kick, build-current a publish-current.
@@ -41,8 +45,4 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 ## v14.5.140 (2026-12-18)
 - **Kick Flow – vylepšené ikony a barevný puls (varianta 4):** monitor se skenovací linkou, oko s duhovkou, odleskem a pohledem do stran, chat s odskakujícími tečkami, tachometr s pevnou stupnicí, značkami a jehlou a stopky s korunkou a dvěma ručičkami. Ikony jsou v klidu světlé a při změně hodnoty krátce bliknou zeleně (zlepšení/nárůst) nebo červeně (zhoršení); čísla se stejně zabarví. Shazam ekvalizér zůstává barevný a animovaný. Při omezeném pohybu se animace vypnou.
 - **Ověřeno:** node --check, verify-fast -Area Kick, build-current a publish-current.
-
-## v14.5.139 (2026-12-18)
-- **Kick Flow – animované ikony v liště aktivity:** monitor (Full HD), oko (diváci), bublina (písící), tachometr (FPS), hodiny (latence) a Shazam ekvalizér mají jemné nekonečné animace; při omezeném pohybu se animace vypnou.
-- **Ověřeno:** node --check, build-kick.py, Kick testy 44/44, verify-fast -Area Kick, build-current a publish-current.
 
