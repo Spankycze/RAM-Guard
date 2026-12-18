@@ -83,10 +83,12 @@ Skutečné snímky aplikace RAM Guard 14.5.134:
 
 #### Chrome / Edge / Brave
 > [!NOTE]
-> Kick Flow pro Chrome / Edge / Brave zatím není v Chrome Web Store, instaluje se ručně jako rozbalený doplněk. **Nemaž ani nepřesouvej složku `Kick-Flow-Chrome`** — zůstává i po restartu prohlížeče.
+> Kick Flow pro Chrome / Edge / Brave zatím není v Chrome Web Store, instaluje se ručně jako rozbalený doplněk (režim pro vývojáře). **Nemaž ani nepřesouvej složku `Kick-Flow-Chrome`** — zůstává i po restartu prohlížeče.
 
-1. Stáhni **`Kick-Flow_Chrome_Addon.zip`** z [**GitHub Releases**](https://github.com/Spankycze/RAM-Guard/releases/latest) a rozbal ho na pevné místo (např. `C:\Rozsireni\Kick-Flow-Chrome`). Po instalaci RAM Guard můžeš použít i složku `Desktop\RAM Guard\ChromeExtension_KICK_Kick-Flow`.
-2. Otevři `chrome://extensions` (nebo `edge://extensions`), zapni **Režim pro vývojáře**, klikni na **Načíst rozbalené** a vyber rozbalenou složku `Kick-Flow-Chrome` (nebo `ChromeExtension_KICK_Kick-Flow`).
+1. Stáhni **`Kick-Flow_Chrome_Addon.zip`** z [**GitHub Releases**](https://github.com/Spankycze/RAM-Guard/releases/latest).
+2. Vytvoř trvalou složku, např. `C:\Rozsireni\Kick-Flow-Chrome`, a **do ní** rozbal obsah ZIPu tak, aby v ní přímo ležel `manifest.json` (ne o úroveň hlouběji). Po instalaci RAM Guard můžeš použít i složku `Desktop\RAM Guard\ChromeExtension_KICK_Kick-Flow`.
+3. Otevři `chrome://extensions` (Edge `edge://extensions`, Brave `brave://extensions`), zapni **Režim pro vývojáře**, klikni na **Načíst rozbalené** a vyber složku `Kick-Flow-Chrome` (nebo `ChromeExtension_KICK_Kick-Flow`).
+4. Po aktualizaci ZIPu přepiš soubory ve stejné složce a v `chrome://extensions` klikni u doplňku na **Reload** (ikona kruhové šipky), potom obnov stránku Kicku.
 
 ## Soukromí a výkon
 
@@ -152,10 +154,12 @@ Real screenshots of RAM Guard 14.5.134:
 
 #### Chrome / Edge / Brave
 > [!NOTE]
-> Kick Flow for Chrome / Edge / Brave is not in the Chrome Web Store yet and is installed manually as an unpacked add-on. **Do not delete or move the `Kick-Flow-Chrome` folder** — it must stay in place across browser restarts.
+> Kick Flow for Chrome / Edge / Brave is not in the Chrome Web Store yet and is installed manually as an unpacked add-on (developer mode). **Do not delete or move the `Kick-Flow-Chrome` folder** — it must stay in place across browser restarts.
 
-1. Download **`Kick-Flow_Chrome_Addon.zip`** from [**GitHub Releases**](https://github.com/Spankycze/RAM-Guard/releases/latest) and unpack it to a permanent location (for example `C:\Extensions\Kick-Flow-Chrome`). After installing RAM Guard you can also use `Desktop\RAM Guard\ChromeExtension_KICK_Kick-Flow`.
-2. Open `chrome://extensions` (or `edge://extensions`), enable **Developer mode**, click **Load unpacked** and select the unpacked `Kick-Flow-Chrome` folder (or `ChromeExtension_KICK_Kick-Flow`).
+1. Download **`Kick-Flow_Chrome_Addon.zip`** from [**GitHub Releases**](https://github.com/Spankycze/RAM-Guard/releases/latest).
+2. Create a permanent folder, e.g. `C:\Extensions\Kick-Flow-Chrome`, and extract the ZIP **into it** so `manifest.json` is directly inside that folder (not nested one level deeper). After installing RAM Guard you can also use `Desktop\RAM Guard\ChromeExtension_KICK_Kick-Flow`.
+3. Open `chrome://extensions` (Edge `edge://extensions`, Brave `brave://extensions`), enable **Developer mode**, click **Load unpacked** and select the `Kick-Flow-Chrome` folder (or `ChromeExtension_KICK_Kick-Flow`).
+4. After updating the ZIP, overwrite the files in the same folder, click **Reload** (circular arrow) on the extension in `chrome://extensions`, then refresh the Kick page.
 
 ## Privacy and performance
 
