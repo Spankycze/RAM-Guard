@@ -2,54 +2,47 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.144 (2026-12-18)
+- **Kick Flow – menší i Dárkové suby a ostatní akce u kanálu:** `Dárkové suby` (gift-sub-button) má stejně kompaktní 36px výšku, padding 0 10px, písmo 13px a ikonu 16px jako Odebírat; v akční skupině u kanálu se na 36×36 px zmenšily i ikonové akce (oznámení, sledování, další akce) a mezera mezi nimi. Tlačítko Odebírat zůstává 95×36 px i v icon-only stavu.
+- **Ověřeno:** node --check, verify-fast -Area Kick, build-current a publish-current.
+
+## v14.5.143 (2026-12-18)
+- **Kick Flow – video opravdu od kraje ke kraji:** přehrávač na Kick Next už není zúžený nativním výškovým limitem (kvůli kterému zůstávaly po stranách velké mezery); na šířku vyplní celý sloupec mezi výběrem kanálů a chatem (100 % šířky, 16:9, bez horního odsazení a zaoblených rohů). Při zavřeném chatu vyplní celou šířku vedle levého panelu.
+- **Ověřeno:** node --check, verify-fast -Area Kick, build-current a publish-current.
+
+## v14.5.142 (2026-12-18)
+- **Kick Flow – videa od kraje ke kraji, integrovaná lišta aktivit bez pilulky a menší Odebírat:** přehrávač na Kick Next vyplní celý prostor mezi výběrem kanálů a chatem (bez 2rem bočních mezer, horního odsazení a zaoblených rohů), lišta FULL HD/diváci/píšící/FPS/latence/Shazam ztratila skleněný pill obal (jen čisté metriky s oddělovači a tlačítkem Shazam) a zelené tlačítko Odebírat je kompaktnější (36 px, menší písmo i ikona).
+- **Ověřeno:** node --check, verify-fast -Area Kick, build-current a publish-current.
+
+## v14.5.141 (2026-12-18)
+- **Kick Flow – rychlá lišta emotů nad chatem už nemizí:** lišta se po zásahu Reactu/Kicku do chatu sama vrací na správné místo před vstup chatu; hlídá změny v okolí vstupu, fokus/klik do chatu i pravidelnou 15s kontrolu a respektuje vypnutí funkce i skrytou kartu.
+- **Ověřeno:** node --check, verify-fast -Area Kick, build-current a publish-current.
+
+## v14.5.140 (2026-12-18)
+- **Kick Flow – vylepšené ikony a barevný puls (varianta 4):** monitor se skenovací linkou, oko s duhovkou, odleskem a pohledem do stran, chat s odskakujícími tečkami, tachometr s pevnou stupnicí, značkami a jehlou a stopky s korunkou a dvěma ručičkami. Ikony jsou v klidu světlé a při změně hodnoty krátce bliknou zeleně (zlepšení/nárůst) nebo červeně (zhoršení); čísla se stejně zabarví. Shazam ekvalizér zůstává barevný a animovaný. Při omezeném pohybu se animace vypnou.
+- **Ověřeno:** node --check, verify-fast -Area Kick, build-current a publish-current.
+
+## v14.5.139 (2026-12-18)
+- **Kick Flow – animované ikony v liště aktivity:** monitor (Full HD), oko (diváci), bublina (písící), tachometr (FPS), hodiny (latence) a Shazam ekvalizér mají jemné nekonečné animace; při omezeném pohybu se animace vypnou.
+- **Ověřeno:** node --check, build-kick.py, Kick testy 44/44, verify-fast -Area Kick, build-current a publish-current.
+
+## v14.5.138 (2026-12-18)
+- **Kick Flow – lišta aktivity:** FULL HD už není zvýrazněný jako samostatné tlačítko; má stejný styl jako ostatní metriky (ikona monitoru, hodnota a oddělovač) a jediným tlačítkem v liště zůstává Shazam.
+- **Ověřeno:** node --check, build-kick.py, Kick testy 44/44, verify-fast -Area Kick, build-current a publish-current.
+
+## v14.5.137 (2026-12-18)
+- **Kick Flow – lišta aktivity v novém Kicku:** panel s FULL HD, diváky, FPS, latencí a Shazamem se v novém rozložení vycentruje do volného středu spodního řádku kanálu mezi informace o kanálu a tlačítka; díky absolutnímu umístění uvnitř řádku už nevzniká mezera pod videem. Na úzkých obrazovkách zůstává bezpečný záložní layout a po změně velikosti okna se lišta okamžitě přepočítá.
+- **Kick Flow – doladění vzhledu:** hover akcent pro záložky Centra odměn a vyhledávání v hlavičce, sjednocené přechody a použití nových tokenů motivů na celém rozhraní Kicku.
+- **Ověřeno:** node --check, build-kick.py, Kick testy 44/44, verify-fast -Area Kick, build-current a publish-current.
+
+## v14.5.136 (2026-12-18)
+- **Kick Flow – nové rozhraní Kick (Next):** motivy znovu správně vykreslují celé pozadí a doplňují nové designové tokeny (scrim, průsvitné vrstvy, gradienty, stíny) včetně stránky Centrum odměn.
+- **Kick Flow – chat po aktualizaci Kicku:** opraveno rozpoznání autorů a textu zpráv v novém virtualizovaném chatu (role, zmínky, skrytí botů, aktivita chatu, náhledy obrázků a mazání zpráv) včetně opakovaně používaných řádků.
+- **Kick Flow – Centrum odměn:** po automatickém vyzvednutí denní odměny se obnoví i nové cache klíče Kick Rewards Hubu (bedny, série, kampaně), takže se stav projeví bez reloadu.
+- **Ověřeno:** node --check, build-kick.py, Kick testy, verify-fast -Area All a build-current.
+
 ## v14.5.134 (2026-12-16)
 - **RAM Guard – tichá instalace (winget):** `--silent` už neselže jen proto, že se nový runtime nestihl včas ozvat v tray (na čerstvém validátoru byl start pomalejší než 2×3,5 s); v tichém režimu se na tray nečeká a instalace doběhne úspěšně, v GUI zůstává kontrola startu s delším limitem 2×6 s.
 - **RAM Guard – tichá odinstalace:** registrace aplikace nově obsahuje `QuietUninstallString` (`--uninstall --silent`), takže winget odinstalaci neblokuje průvodce.
 - **Ověřeno:** build-current.ps1 (všechny gate PASS včetně embedded payload/runtime, SHA256 a nativních installer lifecycle testů).
-
-## v14.5.133 (2026-12-16)
-- **RAM Guard – zpřesněná ochrana:** méně falešných poplachů díky kontrole cest a argumentů u LOLBinů (mshta, wscript, cscript, regsvr32), posuzování skriptů a LNK v Downloads podle obsahu, hlášení ISO jen při dvojité příponě a cílené kontrole startovacích příkazů.
-- **RAM Guard – aktivní blokace krádeže relací:** při zapnutém Hlídání spouštění sleduje Session Theft Guard držitele otevřených cookies a přihlašovacích dat prohlížečů přes Windows Restart Manager, detekuje podezřelé příkazy včetně encoded PowerShellu, skripty a nepodepsané binárky a podezřelé procesy ukončuje; blokované pokusy se zobrazují v sekci Blokovaná krádež relací.
-- **Ověřeno:** cílené testy rust-runtime 86/86, node --check, build-current s embedded payload gate, embedded runtime gate a SHA256 kontrolou artefaktů.
-
-## v14.5.132 (2026-12-15)
-- **Kick Flow – glass polish:** hlavní panel Kick Flow Plus má sjednocené glass scrollbary, jemnější hover položek a mod feedu, průsvitné chipy a odkazy v barvě motivu; Nastavení a moduly Kick More mají čitelnější popisky, průsvitné vstupy, akcentní zvýraznění hodnot a výraznější tlačítko Uložit. Select v řádku nastavení se už nezmenšuje a zobrazí celý text.
-- **Ověřeno:** node --check, build-kick.py, Kick testy 44/44, kontrakty release retention a popup source, py -3.14 test-firefox-runtime-safety.py --native, verify-fast -Area All a build-current.
-
-## v14.5.131 (2026-12-15)
-- **Kick Flow – glass polish oken:** GIF picker a Twitch chat/VOD panel mají stejný glass vzhled jako Nastavení a Shazam popup (průsvitné pozadí, blur, akcentní rámeček, glow, jednotná kompaktní hlavička a animace). Tlačítka, vstupy, selecty, seznamy a scrollbary v Kick Flow Plus jsou sjednocené s glass stylem, GIF mřížka má jemnější hover a Twitch lišta přehlednější rozložení.
-- **Ověřeno:** node --check, build-kick.py, Kick testy 44/44, kontrakty release retention a popup source, py -3.14 test-firefox-runtime-safety.py --native, verify-fast -Area All a build-current.
-
-## v14.5.130 (2026-12-15)
-- **Kick Flow – kompaktnější Shazam popup:** opravena výška dialogu, která se roztahovala téměř na celou obrazovku; popup má nyní výšku podle obsahu a menší hlavičku, obal, odsazení i tlačítka.
-- **Ověřeno:** node --check, build-kick.py, Kick testy 44/44, kontrakty release retention a popup source, py -3.14 test-firefox-runtime-safety.py --native, verify-fast -Area All a build-current.
-
-## v14.5.129 (2026-12-15)
-- **Kick Flow – Shazam popup:** výsledek rozpoznání skladby se už nezobrazuje jako dlouhý text v liště pod videem; po kliknutí na Shazam se otevře samostatný popup s glass efektem podle Nastavení (průsvitné pozadí, blur, akcentní rámeček a glow, animace). Popup ukazuje průběh poslouchání, výsledek s obalem a odkazem do Shazamu, případně srozumitelnou chybu s tlačítkem Zkusit znovu; Escape, křížek i kliknutí mimo popup ho zavřou.
-- **Ověřeno:** node --check, build-kick.py, Kick testy 44/44, kontrakty release retention a popup source, py -3.14 test-firefox-runtime-safety.py --native, verify-fast -Area All a build-current.
-
-## v14.5.128 (2026-12-15)
-- **Kick Flow – Shazam pod videem:** bezplatné rozpoznání skladby je nově dostupné přímo v liště pod přehrávačem vedle FPS a dalších údajů; tlačítko Shazam nahraje 6 s zvuku, rozpozná skladbu bez API tokenu a výsledek zobrazí v liště i v Nástrojích.
-- **Ověřeno:** node --check, build-kick.py, Kick testy 44/44, kontrakty release retention a popup source, py -3.14 test-firefox-runtime-safety.py --native, verify-fast -Area All a build-current.
-
-## v14.5.127 (2026-12-15)
-- **Kick Flow – Twitch chat a VOD:** v Nástrojích přibyl panel pro Twitch kanál a VOD (ID nebo odkaz twitch.tv/videos/…). Chat i přehrávač se otevřou přímo v okně přes oficiální Twitch iframy, s možností otevřít je externě; poslední kanál a VOD se pamatují.
-- **Kick Flow – Shazam bez API tokenu:** rozpoznávání hudby nově umí Shazam přímo z přehrávaného zvuku videa bez klíče; AudD s tokenem zůstává jako druhá volba. Zpracování podpisu běží lokálně a dotaz na Shazam odesílá až na výslovné kliknutí.
-- **Kick Flow – GIF picker:** v chatu lze otevřít výběr GIFů s hledáním a populárními výsledky; Tenor funguje bez klíče, u Giphy lze zadat volitelný klíč nebo použít veřejné výsledky. Kliknutím se GIF vloží do chatu.
-- **Kick Flow Plus – oprava rozložení:** ovládací prvky jednotlivých sekcí (obrázky/GIF, zmínky, přezdívka, copypasty, komunita, ankety, klipy) se už správně zobrazují jen v příslušné kategorii nastavení.
-- **Ověřeno:** node --check, build-kick.py, Kick testy 44/44, kontrakty release retention a popup source, py -3.14 test-firefox-runtime-safety.py --native, verify-fast -Area All a build-current.
-## v14.5.126 (2026-12-15)
-- **RAM Guard – instalačka:** z průvodce instalací byl odstraněn spodní text „Lokální instalace RAM Guard · Bez úprav profilů prohlížečů“.
-- **Kick Flow – přehlednější nastavení:** kategorie jsou nově uspořádané (Přehrávač, Chat a emoty, Zvuk a hlasitost, Vzhled, Statistiky, Upozornění, Odměny a Drops, Nástroje) a sekce mají čitelnější názvy a popisy. Upozornění, zvukové volby a chatové funkce jsou ve správných kategoriích, rychlé přepínače a další nastavení podle oblastí jsou přehledněji rozdělené a prázdný zbytek původního modulu zůstal skrytý.
-- **Kick Flow – Nástroje:** obrázky/GIF, @ zmínky, přezdívka, mod feed a copypasty jsou v sekci Chatu, režim pouze zvuku v Přehrávači a oblíbené kanály, komunita, klipy a rozpoznávání hudby v Nástrojích; tlačítko Klipy v okně se přesunulo do Nástrojů.
-- **Ověřeno:** node --check, build-kick.py, Kick testy 44/44, kontrakty release retention a popup source, py -3.14 test-firefox-runtime-safety.py --native, verify-fast -Area All a build-current.
-
-## v14.5.125 (2026-12-15)
-- **RAM Guard EXE – komprimovaný payload:** RCDATA zdroje se před vložením do Setupu komprimují LZMS (Cabinet) s hlavičkou RGC1, velikostí a CRC32; instalační WriteRes je při zápisu transparentně rozbalí a ověří. Malé soubory bez zisku a raw instalační orb 2020 zůstávají nekomprimované; payload se zmenšil z 6 292 947 B na 3 048 646 B (12 z 28 zdrojů) a Setup z 6 859 776 B na 3 593 728 B (o 3 266 048 B).
-- **RAM Guard – úklid embedu:** z resources-current.rc byly odstraněny nepoužívané scény 201–203; --verify-payload, Test-InstallerEmbeddedPayload i verify-installer-runtime ověřují aktuální sadu 28 RCDATA včetně rozbalení a CRC32.
-- **Ověřeno:** py -3.14 test-firefox-runtime-safety.py --native, kontrakty release retention a popup source, Assert-ReleaseVersion a build-current s embedded payload gate.
-## v14.5.124 (2026-12-15)
-- **RAM Guard EXE – menší instalačka:** Firefox rozšíření už v RCDATA neukládá duplicitní kopie sdílených souborů a přebírá stejné resource ID jako Chrome; ikona icon256 sdílí resource s instalačním orbem a nepoužívaná Doomsday grafika byla z embedu odstraněna (31 RCDATA místo 48). Překladač a linker nově používají /Gw /Gy /GL /LTCG /OPT:REF /OPT:ICF /INCREMENTAL:NO; Setup se zmenšil z 8 248 320 B na 6 859 776 B (o 1 388 544 B).
-- **Kick Flow – ovládání:** tlačítko sbalení sidebaru ([data-testid='sidebar-collapse']) dostává stejný motivový hover, podbarvení a active stisk jako ostatní ikonová tlačítka.
-- **Ověřeno:** node --check, Build-AddonSources, Assert-ReleaseVersion, Kick/Blerp testy 53/53, verify-fast -Area All a build-current (31 RCDATA, kontrola SHA256).
 
