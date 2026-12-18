@@ -2,6 +2,11 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.151 (2026-12-18)
+- **GPU Optimalizace rozšířena:** pod GPU Saverem mizí i zbývající blur vrstvy (launcher, HUD, Kick Flow Plus panel, plovoucí tipy, denní bedna) a nahrazují se plným pozadím; v Kick Flow shadow UI se vypnou dekorativní animace, přechody a will-change (animovaný indikátor GPU Optimalizace zůstává). Na stránce se navíc vypnou will-change, inline backdrop-filter, dekorativní blur utility, fixed background motivů a pulzní animace skinů.
+- **Výkon a opravy:** placeActivity nejdřív znovu použije ověřený viditelný přehrávač (žádné skenování všech video elementů každý telemetrický tick), resize/visualViewport jsou debouncované na 120 ms včetně ensureAttached; opraven sběr času sledování (15s interval se dřív nepočítal kvůli limitu 8 s), přidán timeout 20 s pro AudD rozpoznání a syncUi v Kick More respektuje fokus v shadow DOM.
+- **Ověřeno:** node --check, layout/GPU test (blur none + animace none při GPU Saveru, zpět při vypnutí, společný střed lišty), verify-fast -Area Kick 44/44, build-current a publish-current.
+
 ## v14.5.150 (2026-12-18)
 - **Kick Flow – zarovnání lišty pod videem:** položky lišty jsou v jedné flex řadě vertikálně vycentrované (display:inline-flex, align-items:center) a tlačítko GPU Optimalizace má stejnou výšku 28 px i padding jako Shazam – Nastavení, GPU Optimalizace i Shazam jsou přesně v jedné linii. Mezery mezi metrikami zůstaly zachované.
 - **Ověřeno:** node --check, layout test (středy všech prvků lišty na stejné ose), verify-fast -Area Kick, build-current a publish-current.
@@ -40,9 +45,5 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
 ## v14.5.141 (2026-12-18)
 - **Kick Flow – rychlá lišta emotů nad chatem už nemizí:** lišta se po zásahu Reactu/Kicku do chatu sama vrací na správné místo před vstup chatu; hlídá změny v okolí vstupu, fokus/klik do chatu i pravidelnou 15s kontrolu a respektuje vypnutí funkce i skrytou kartu.
-- **Ověřeno:** node --check, verify-fast -Area Kick, build-current a publish-current.
-
-## v14.5.140 (2026-12-18)
-- **Kick Flow – vylepšené ikony a barevný puls (varianta 4):** monitor se skenovací linkou, oko s duhovkou, odleskem a pohledem do stran, chat s odskakujícími tečkami, tachometr s pevnou stupnicí, značkami a jehlou a stopky s korunkou a dvěma ručičkami. Ikony jsou v klidu světlé a při změně hodnoty krátce bliknou zeleně (zlepšení/nárůst) nebo červeně (zhoršení); čísla se stejně zabarví. Shazam ekvalizér zůstává barevný a animovaný. Při omezeném pohybu se animace vypnou.
 - **Ověřeno:** node --check, verify-fast -Area Kick, build-current a publish-current.
 
