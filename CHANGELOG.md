@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.147 (2026-12-18)
+- **Kick Flow – Shazam úplně vpravo:** v liště pod videem je pořadí metrik → Nastavení → Shazam; tlačítko Shazam je nyní poslední (nejvíc vpravo) v liště. Volba zobrazených metrik a otevírání dialogu nastavení fungují beze změny.
+- **Ověřeno:** node --check, verify-fast -Area Kick, build-current a publish-current.
+
 ## v14.5.146 (2026-12-18)
 - **Kick Flow – Nastavení přímo v liště pod videem:** přibylo tlačítko „Nastavení“ s plynule rotujícím ozubeným kolečkem (respektuje omezený pohyb); otevírá dialog nastavení i bez otevřeného panelu K. Dialog jde rovnou na kategorii Statistiky.
 - **Volba zobrazených metrik:** v Nastavení → Statistiky → Lišta pod videem lze zapnout/vypnout Rozlišení (FULL HD), Diváky, Píšící, FPS, Latence a Shazam. Volby se ukládají, oddělovače se přepočítají a lišta se znovu vycentruje.
@@ -41,10 +45,4 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 - **Kick Flow – lišta aktivity v novém Kicku:** panel s FULL HD, diváky, FPS, latencí a Shazamem se v novém rozložení vycentruje do volného středu spodního řádku kanálu mezi informace o kanálu a tlačítka; díky absolutnímu umístění uvnitř řádku už nevzniká mezera pod videem. Na úzkých obrazovkách zůstává bezpečný záložní layout a po změně velikosti okna se lišta okamžitě přepočítá.
 - **Kick Flow – doladění vzhledu:** hover akcent pro záložky Centra odměn a vyhledávání v hlavičce, sjednocené přechody a použití nových tokenů motivů na celém rozhraní Kicku.
 - **Ověřeno:** node --check, build-kick.py, Kick testy 44/44, verify-fast -Area Kick, build-current a publish-current.
-
-## v14.5.136 (2026-12-18)
-- **Kick Flow – nové rozhraní Kick (Next):** motivy znovu správně vykreslují celé pozadí a doplňují nové designové tokeny (scrim, průsvitné vrstvy, gradienty, stíny) včetně stránky Centrum odměn.
-- **Kick Flow – chat po aktualizaci Kicku:** opraveno rozpoznání autorů a textu zpráv v novém virtualizovaném chatu (role, zmínky, skrytí botů, aktivita chatu, náhledy obrázků a mazání zpráv) včetně opakovaně používaných řádků.
-- **Kick Flow – Centrum odměn:** po automatickém vyzvednutí denní odměny se obnoví i nové cache klíče Kick Rewards Hubu (bedny, série, kampaně), takže se stav projeví bez reloadu.
-- **Ověřeno:** node --check, build-kick.py, Kick testy, verify-fast -Area All a build-current.
 
