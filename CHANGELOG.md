@@ -2,6 +2,11 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.148 (2026-12-18)
+- **Kick Flow – integrovaný GPU Saver:** v Nastavení → Vzhled je nový přepínač **Úspora GPU (GPU Saver)**, výchozí zapnuto. Vypne nativní Kick ambient canvasy, backdrop/progressive blur včetně pseudoelů, leaderboard marquee, dekorativní záři skinů Kick Flow (#rg-kick-ambient/#rg-kick-sunset/#rg-kick-ios) a backdrop-filter vlastních panelů/dialogů (nahrazeno plnějším pozadím). Vypnutím se původní vzhled vrátí.
+- **Výkon a DOM:** cache metrik lišty bez opakovaných querySelectorů, observer reaguje jen na strukturální změny přímých dětí lišty místo každé změny textu metrik, v GPU Saver režimu vypnuto will-change ikon. Dříve odstraněné Ambient mode a Komba emotů zůstávají pryč.
+- **Ověřeno:** node --check, verify-fast -Area Kick, build-current a publish-current.
+
 ## v14.5.147 (2026-12-18)
 - **Kick Flow – Shazam úplně vpravo:** v liště pod videem je pořadí metrik → Nastavení → Shazam; tlačítko Shazam je nyní poslední (nejvíc vpravo) v liště. Volba zobrazených metrik a otevírání dialogu nastavení fungují beze změny.
 - **Ověřeno:** node --check, verify-fast -Area Kick, build-current a publish-current.
@@ -39,10 +44,5 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
 ## v14.5.138 (2026-12-18)
 - **Kick Flow – lišta aktivity:** FULL HD už není zvýrazněný jako samostatné tlačítko; má stejný styl jako ostatní metriky (ikona monitoru, hodnota a oddělovač) a jediným tlačítkem v liště zůstává Shazam.
-- **Ověřeno:** node --check, build-kick.py, Kick testy 44/44, verify-fast -Area Kick, build-current a publish-current.
-
-## v14.5.137 (2026-12-18)
-- **Kick Flow – lišta aktivity v novém Kicku:** panel s FULL HD, diváky, FPS, latencí a Shazamem se v novém rozložení vycentruje do volného středu spodního řádku kanálu mezi informace o kanálu a tlačítka; díky absolutnímu umístění uvnitř řádku už nevzniká mezera pod videem. Na úzkých obrazovkách zůstává bezpečný záložní layout a po změně velikosti okna se lišta okamžitě přepočítá.
-- **Kick Flow – doladění vzhledu:** hover akcent pro záložky Centra odměn a vyhledávání v hlavičce, sjednocené přechody a použití nových tokenů motivů na celém rozhraní Kicku.
 - **Ověřeno:** node --check, build-kick.py, Kick testy 44/44, verify-fast -Area Kick, build-current a publish-current.
 
