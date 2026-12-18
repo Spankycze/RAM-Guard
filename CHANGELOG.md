@@ -2,6 +2,13 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.146 (2026-12-18)
+- **Kick Flow – Nastavení přímo v liště pod videem:** přibylo tlačítko „Nastavení“ s plynule rotujícím ozubeným kolečkem (respektuje omezený pohyb); otevírá dialog nastavení i bez otevřeného panelu K. Dialog jde rovnou na kategorii Statistiky.
+- **Volba zobrazených metrik:** v Nastavení → Statistiky → Lišta pod videem lze zapnout/vypnout Rozlišení (FULL HD), Diváky, Píšící, FPS, Latence a Shazam. Volby se ukládají, oddělovače se přepočítají a lišta se znovu vycentruje.
+- **Zjednodušení:** odstraněn Ambient mode (Kick ho má nativně) i náhodná bublina „Komba emotů“ (`collectibles… ×N`).
+- **Nové logo KF:** místo K je v horním tlačítku, hlavičce panelu i v dialogu nastavení elegantní monogram KF.
+- **Ověřeno:** node --check, verify-fast -Area Kick, build-current a publish-current.
+
 ## v14.5.144 (2026-12-18)
 - **Kick Flow – menší i Dárkové suby a ostatní akce u kanálu:** `Dárkové suby` (gift-sub-button) má stejně kompaktní 36px výšku, padding 0 10px, písmo 13px a ikonu 16px jako Odebírat; v akční skupině u kanálu se na 36×36 px zmenšily i ikonové akce (oznámení, sledování, další akce) a mezera mezi nimi. Tlačítko Odebírat zůstává 95×36 px i v icon-only stavu.
 - **Ověřeno:** node --check, verify-fast -Area Kick, build-current a publish-current.
@@ -40,9 +47,4 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 - **Kick Flow – chat po aktualizaci Kicku:** opraveno rozpoznání autorů a textu zpráv v novém virtualizovaném chatu (role, zmínky, skrytí botů, aktivita chatu, náhledy obrázků a mazání zpráv) včetně opakovaně používaných řádků.
 - **Kick Flow – Centrum odměn:** po automatickém vyzvednutí denní odměny se obnoví i nové cache klíče Kick Rewards Hubu (bedny, série, kampaně), takže se stav projeví bez reloadu.
 - **Ověřeno:** node --check, build-kick.py, Kick testy, verify-fast -Area All a build-current.
-
-## v14.5.134 (2026-12-16)
-- **RAM Guard – tichá instalace (winget):** `--silent` už neselže jen proto, že se nový runtime nestihl včas ozvat v tray (na čerstvém validátoru byl start pomalejší než 2×3,5 s); v tichém režimu se na tray nečeká a instalace doběhne úspěšně, v GUI zůstává kontrola startu s delším limitem 2×6 s.
-- **RAM Guard – tichá odinstalace:** registrace aplikace nově obsahuje `QuietUninstallString` (`--uninstall --silent`), takže winget odinstalaci neblokuje průvodce.
-- **Ověřeno:** build-current.ps1 (všechny gate PASS včetně embedded payload/runtime, SHA256 a nativních installer lifecycle testů).
 
