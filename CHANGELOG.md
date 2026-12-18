@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.152 (2026-12-18)
+- **Kritická oprava zaseknutí na Kicku (Firefox warning „Kick Flow zpomaluje Firefox“):** `syncActivityVisibility()` kontroloval `isConnected`, takže když lišta ještě nebyla připojená k dokumentu (video se načítá / není vidět), přesouval dvě tlačítka v nekonečné microtask smyčce a zablokoval hlavní vlákno. Nyní kontroluje `parentElement === activity`, takže detached lišta zůstane stabilní. Přidán regresní test pro oba prohlížeče.
+- **Ověřeno:** node --check, live Kick injection test (všechny skripty doběhnou, žádná smyčka), verify-fast -Area Kick, build-current a publish-current.
+
 ## v14.5.151 (2026-12-18)
 - **GPU Optimalizace rozšířena:** pod GPU Saverem mizí i zbývající blur vrstvy (launcher, HUD, Kick Flow Plus panel, plovoucí tipy, denní bedna) a nahrazují se plným pozadím; v Kick Flow shadow UI se vypnou dekorativní animace, přechody a will-change (animovaný indikátor GPU Optimalizace zůstává). Na stránce se navíc vypnou will-change, inline backdrop-filter, dekorativní blur utility, fixed background motivů a pulzní animace skinů.
 - **Výkon a opravy:** placeActivity nejdřív znovu použije ověřený viditelný přehrávač (žádné skenování všech video elementů každý telemetrický tick), resize/visualViewport jsou debouncované na 120 ms včetně ensureAttached; opraven sběr času sledování (15s interval se dřív nepočítal kvůli limitu 8 s), přidán timeout 20 s pro AudD rozpoznání a syncUi v Kick More respektuje fokus v shadow DOM.
@@ -41,9 +45,5 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
 ## v14.5.142 (2026-12-18)
 - **Kick Flow – videa od kraje ke kraji, integrovaná lišta aktivit bez pilulky a menší Odebírat:** přehrávač na Kick Next vyplní celý prostor mezi výběrem kanálů a chatem (bez 2rem bočních mezer, horního odsazení a zaoblených rohů), lišta FULL HD/diváci/píšící/FPS/latence/Shazam ztratila skleněný pill obal (jen čisté metriky s oddělovači a tlačítkem Shazam) a zelené tlačítko Odebírat je kompaktnější (36 px, menší písmo i ikona).
-- **Ověřeno:** node --check, verify-fast -Area Kick, build-current a publish-current.
-
-## v14.5.141 (2026-12-18)
-- **Kick Flow – rychlá lišta emotů nad chatem už nemizí:** lišta se po zásahu Reactu/Kicku do chatu sama vrací na správné místo před vstup chatu; hlídá změny v okolí vstupu, fokus/klik do chatu i pravidelnou 15s kontrolu a respektuje vypnutí funkce i skrytou kartu.
 - **Ověřeno:** node --check, verify-fast -Area Kick, build-current a publish-current.
 
