@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.149 (2026-12-18)
+- **Kick Flow – GPU Optimalizace přímo v liště pod videem:** nové tlačítko v pořadí metriky → Nastavení → GPU Optimalizace → Shazam. Zapnuto = zelené zvýraznění s animovanou ikonou (rotující kruh + pulzující blesk), vypnuto = červené zvýraznění; tooltip hlásí „zapnuto/vypnuto – kliknutím …“ a stav se přepíná i v Nastavení → Vzhled. Respektuje prefers-reduced-motion.
+- **Ověřeno:** node --check, verify-fast -Area Kick, build-current a publish-current.
+
 ## v14.5.148 (2026-12-18)
 - **Kick Flow – integrovaný GPU Saver:** v Nastavení → Vzhled je nový přepínač **Úspora GPU (GPU Saver)**, výchozí zapnuto. Vypne nativní Kick ambient canvasy, backdrop/progressive blur včetně pseudoelů, leaderboard marquee, dekorativní záři skinů Kick Flow (#rg-kick-ambient/#rg-kick-sunset/#rg-kick-ios) a backdrop-filter vlastních panelů/dialogů (nahrazeno plnějším pozadím). Vypnutím se původní vzhled vrátí.
 - **Výkon a DOM:** cache metrik lišty bez opakovaných querySelectorů, observer reaguje jen na strukturální změny přímých dětí lišty místo každé změny textu metrik, v GPU Saver režimu vypnuto will-change ikon. Dříve odstraněné Ambient mode a Komba emotů zůstávají pryč.
@@ -40,9 +44,5 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
 ## v14.5.139 (2026-12-18)
 - **Kick Flow – animované ikony v liště aktivity:** monitor (Full HD), oko (diváci), bublina (písící), tachometr (FPS), hodiny (latence) a Shazam ekvalizér mají jemné nekonečné animace; při omezeném pohybu se animace vypnou.
-- **Ověřeno:** node --check, build-kick.py, Kick testy 44/44, verify-fast -Area Kick, build-current a publish-current.
-
-## v14.5.138 (2026-12-18)
-- **Kick Flow – lišta aktivity:** FULL HD už není zvýrazněný jako samostatné tlačítko; má stejný styl jako ostatní metriky (ikona monitoru, hodnota a oddělovač) a jediným tlačítkem v liště zůstává Shazam.
 - **Ověřeno:** node --check, build-kick.py, Kick testy 44/44, verify-fast -Area Kick, build-current a publish-current.
 
