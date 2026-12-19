@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.161 (2026-12-19)
+- **Kick Flow – Metro 2039 skutečný wallpaper:** téma nyní používá vlastní tmavý wallpaper metra (`assets/metro2039-bg.webp`, 1600×900, ~45 KB): pohled do podzemního tunelu s jantarovými lampami, kolejemi a signálními světly. Obrázek je v `web_accessible_resources` Kick Flow a aplikuje se přes `api.runtime.getURL` jako `background-image` s `cover`, `fixed` a tmavým gradientem pro čitelnost; syntetická CSS scéna `#rg-kick-metro` byla odstraněna a při přepnutí/off se čistí případné staré uzly.
+- **Ověřeno:** node --check (Kick zdroje), kick-drops-network-guard.test.cjs 83/83 (Chrome+Firefox, včetně testů wallpaper URL, web_accessible_resources a cleanupu), verify-fast -Area Kick, build-current.ps1 a publish-current.ps1.
+
 ## v14.5.160 (2026-12-19)
 - **Kick Flow – výrazné motivy a Metro 2039 pozadí:** všechny motivy nyní dostávají plnohodnotné celostránkové pozadí podle své palety, jemné akcentní zabarvení hlavičky, navigace a postranního panelu a sjednocené orámování dialogů a menu. Metro 2039 má vlastní statickou scénu: podzemní tunelové pruhy, jantarové lampy, tmavé ocelové plochy a tři linky metra se stanicemi (jantarová, rezavá, toxicky zelená) překryté v režimu screen, bez animací kvůli GPU Saveru. Karta motivu i paleta zůstávají synchronizované v `kick_quality.js` i `kick_settings.js`.
 - **Ověřeno:** node --check (Kick zdroje), kick-drops-network-guard.test.cjs 83/83 (Chrome+Firefox, včetně testů všech motivů, Metro pozadí a čištění vrstev), verify-fast -Area Kick, build-current.ps1 a publish-current.ps1.
@@ -43,9 +47,4 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 ## v14.5.152 (2026-12-18)
 - **Kritická oprava zaseknutí na Kicku (Firefox warning „Kick Flow zpomaluje Firefox“):** `syncActivityVisibility()` kontroloval `isConnected`, takže když lišta ještě nebyla připojená k dokumentu (video se načítá / není vidět), přesouval dvě tlačítka v nekonečné microtask smyčce a zablokoval hlavní vlákno. Nyní kontroluje `parentElement === activity`, takže detached lišta zůstane stabilní. Přidán regresní test pro oba prohlížeče.
 - **Ověřeno:** node --check, live Kick injection test (všechny skripty doběhnou, žádná smyčka), verify-fast -Area Kick, build-current a publish-current.
-
-## v14.5.151 (2026-12-18)
-- **GPU Optimalizace rozšířena:** pod GPU Saverem mizí i zbývající blur vrstvy (launcher, HUD, Kick Flow Plus panel, plovoucí tipy, denní bedna) a nahrazují se plným pozadím; v Kick Flow shadow UI se vypnou dekorativní animace, přechody a will-change (animovaný indikátor GPU Optimalizace zůstává). Na stránce se navíc vypnou will-change, inline backdrop-filter, dekorativní blur utility, fixed background motivů a pulzní animace skinů.
-- **Výkon a opravy:** placeActivity nejdřív znovu použije ověřený viditelný přehrávač (žádné skenování všech video elementů každý telemetrický tick), resize/visualViewport jsou debouncované na 120 ms včetně ensureAttached; opraven sběr času sledování (15s interval se dřív nepočítal kvůli limitu 8 s), přidán timeout 20 s pro AudD rozpoznání a syncUi v Kick More respektuje fokus v shadow DOM.
-- **Ověřeno:** node --check, layout/GPU test (blur none + animace none při GPU Saveru, zpět při vypnutí, společný střed lišty), verify-fast -Area Kick 44/44, build-current a publish-current.
 
