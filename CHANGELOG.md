@@ -2,6 +2,20 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.154 (2026-12-19)
+- **Blerp auto-claim kompletně odstraněn:** zmizel jeho skript, vazby v manifestech, popupu, build/verify skriptech, náhledu i dokumentaci.
+- **Kick chat observatory sjednoceny:** `kick_flow_plus`, `kick_settings`, `kick_more` a `kick_stats` sdílí jeden `MutationObserver` přes `__rgKickFeatureHub.chatObserver`; sdílený observer slučuje filter options, doručuje jen relevantní typy změn, podporuje `takeRecords()` a při skrytí karty se odpojí. Mention inbox (`mentionRows`, badge, status) se při SPA navigaci čistí.
+- **Dokončené regresní opravy Kick mod feedu:** obnova po `pagehide`/`pageshow`, ochrana proti stale lookup race, čistý retry timer a reset backoffu po navázání spojení.
+- **Rust daemon / IPC:** `StateStore` sleduje revizi stavu (roste po dropu write guardu) a `/api/state` cachuje serializovaný snapshot, dokud se revize nezmění; čerstvé `daemon_ram_bytes` se do cachovaného payloadu patchuje při každém požadavku.
+- **Ověřeno:** node --check, Kick testy 71/71, verify-fast -Area Kick, verify-fast -Area UI, cargo check, cargo test 88/88, build-current, publish-current a GitHub release.
+
+## v14.5.153 (2026-12-19)
+- **GPU Optimalizace dokončena:** při zapnutém GPU Saveru se vypnou i animace tří obálek metrik (rozlišení, diváci, píšící); indikátor GPU Optimalizace zůstává animovaný podle zadání.
+- **Kick Flow – moderátorský feed:** Pusher socket se otevírá jen na skutečné kanálové route (`/channel`) a viditelné kartě; skrytím karty se odpojí, po návratu znovu připojí, backoff se po navázání resetuje a na ne-kanálových cestách (home, browse, rewards…) se nic neopakuje.
+- **Méně zbytečných wakeupů:** realtime latence se měří po 500 ms jen při skutečně hrajícím videu (pauza/idle přejde na 2 s a hraní ho okamžitě probudí); watch-time a badge v Kick Flow sdílí jeden 15s interval místo dvou a badge hledá jen v cached shadow loot/event uzlech.
+- **RAM Guard UI:** stavové dotazování `/api/state` sníženo z 1200 na 2500 ms (akce, návrat viditelnosti a focus nadále obnovují okamžitě), čímž klesá počet serializací snapshotu a výpočtů ETag; přidán cílený regresní test.
+- **Ověřeno:** node --check, Kick testy 58/58, verify-fast -Area Kick, verify-fast -Area UI, build-current.
+
 ## v14.5.152 (2026-12-18)
 - **Kritická oprava zaseknutí na Kicku (Firefox warning „Kick Flow zpomaluje Firefox“):** `syncActivityVisibility()` kontroloval `isConnected`, takže když lišta ještě nebyla připojená k dokumentu (video se načítá / není vidět), přesouval dvě tlačítka v nekonečné microtask smyčce a zablokoval hlavní vlákno. Nyní kontroluje `parentElement === activity`, takže detached lišta zůstane stabilní. Přidán regresní test pro oba prohlížeče.
 - **Ověřeno:** node --check, live Kick injection test (všechny skripty doběhnou, žádná smyčka), verify-fast -Area Kick, build-current a publish-current.
@@ -37,13 +51,5 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
 ## v14.5.144 (2026-12-18)
 - **Kick Flow – menší i Dárkové suby a ostatní akce u kanálu:** `Dárkové suby` (gift-sub-button) má stejně kompaktní 36px výšku, padding 0 10px, písmo 13px a ikonu 16px jako Odebírat; v akční skupině u kanálu se na 36×36 px zmenšily i ikonové akce (oznámení, sledování, další akce) a mezera mezi nimi. Tlačítko Odebírat zůstává 95×36 px i v icon-only stavu.
-- **Ověřeno:** node --check, verify-fast -Area Kick, build-current a publish-current.
-
-## v14.5.143 (2026-12-18)
-- **Kick Flow – video opravdu od kraje ke kraji:** přehrávač na Kick Next už není zúžený nativním výškovým limitem (kvůli kterému zůstávaly po stranách velké mezery); na šířku vyplní celý sloupec mezi výběrem kanálů a chatem (100 % šířky, 16:9, bez horního odsazení a zaoblených rohů). Při zavřeném chatu vyplní celou šířku vedle levého panelu.
-- **Ověřeno:** node --check, verify-fast -Area Kick, build-current a publish-current.
-
-## v14.5.142 (2026-12-18)
-- **Kick Flow – videa od kraje ke kraji, integrovaná lišta aktivit bez pilulky a menší Odebírat:** přehrávač na Kick Next vyplní celý prostor mezi výběrem kanálů a chatem (bez 2rem bočních mezer, horního odsazení a zaoblených rohů), lišta FULL HD/diváci/píšící/FPS/latence/Shazam ztratila skleněný pill obal (jen čisté metriky s oddělovači a tlačítkem Shazam) a zelené tlačítko Odebírat je kompaktnější (36 px, menší písmo i ikona).
 - **Ověřeno:** node --check, verify-fast -Area Kick, build-current a publish-current.
 
