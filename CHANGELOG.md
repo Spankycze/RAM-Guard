@@ -2,6 +2,11 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.159 (2026-12-19)
+- **Kick Flow – nové téma Metro 2039:** ve Vzhledu Kicku přibylo téma Metro 2039 – podzemní ocel, jantarová světla (`#ffb000`) a rezavý akcent (`#ff5a36`) na tmavém tunelovém pozadí. Stejná paleta je v `kick_quality.js` i `kick_settings.js`, karta je v nabídce motivů, aplikace jde přes tokeny Kicku a přidává jen statické pozadí bez animované ambientní vrstvy (šetrné ke GPU Saveru).
+- **Kick Flow – další optimalizace chatu:** Kick Flow Plus při zapnutých zmínkách a vypnutých náhledech obrázků už neprohledává odkazy `a[href]` kvůli signature; text zprávy čte jednou na změněný řádek a předává ho mention kontrole.
+- **Ověřeno:** node --check (Kick zdroje), kick-drops-network-guard.test.cjs 81/81 (Chrome+Firefox, včetně testů Metro 2039 a mention-only optimalizace), verify-fast -Area Kick, build-current.ps1 a publish-current.ps1.
+
 ## v14.5.158 (2026-12-19)
 - **Kick Flow – chytré řízení chat observeru a scanů (DOM engine):** sdílený chat `MutationObserver` v `__rgKickFeatureHub` nyní filtruje mutace jednou na dávku pro všechny odběratele: ignoruje vlastní dekorace (`.rg-kick-localtime`, `.rg-kick-actions`, `.rgpf-imgprev`) i změny tříd, které mění jen `rg-kick-*` tokeny. Kick Flow Plus a Kick Plus už při mutaci kontejneru nenačítají `querySelectorAll` přes celou historii chatu – zpracují jen přidané nebo změněné řádky; vložení vlastního náhledu obrázku už nespustí opakované zpracování řádku. Kick More a Kick Stats přebírají sdílený filtr bez duplicitního průchodu každé dávky (i přes `takeRecords()`). Přidány cílené testy pro Chrome i Firefox: celkem 77/77.
 - **Ověřeno:** node --check (Kick zdroje), kick-drops-network-guard.test.cjs 77/77 (Chrome+Firefox, včetně 6 nových testů sdíleného filtru a řádkového queueování), verify-fast -Area Kick, build-current.ps1 a publish-current.ps1.
@@ -43,10 +48,4 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 ## v14.5.150 (2026-12-18)
 - **Kick Flow – zarovnání lišty pod videem:** položky lišty jsou v jedné flex řadě vertikálně vycentrované (display:inline-flex, align-items:center) a tlačítko GPU Optimalizace má stejnou výšku 28 px i padding jako Shazam – Nastavení, GPU Optimalizace i Shazam jsou přesně v jedné linii. Mezery mezi metrikami zůstaly zachované.
 - **Ověřeno:** node --check, layout test (středy všech prvků lišty na stejné ose), verify-fast -Area Kick, build-current a publish-current.
-
-## v14.5.149 (2026-12-18)
-- **Kick Flow – GPU Optimalizace přímo v liště pod videem:** nové tlačítko v pořadí metriky → Nastavení → GPU Optimalizace → Shazam. Zapnuto = zelené zvýraznění s animovanou ikonou (rotující kruh + pulzující blesk), vypnuto = červené zvýraznění; tooltip hlásí „zapnuto/vypnuto – kliknutím …“ a stav se přepíná i v Nastavení → Vzhled. Respektuje prefers-reduced-motion.
-- **Ověřeno:** node --check, verify-fast -Area Kick, build-current a publish-current.
-
-
 
