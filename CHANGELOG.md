@@ -2,6 +2,13 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.156 (2026-12-19)
+- **Výkon nativního daemonu:** Session Theft Guard už nevolá Windows Restart Manager nad soubory profilu každých 1,5 s, ale pouze jednou za 15 s; nový nedůvěryhodný nebo uživatelský proces spustí kontrolu okamžitě, běžné podepsané systémové procesy ji nespouštějí. Trvalá zátěž jednoho jádra CPU při otevřených prohlížečích klesla z 14,1 % na 2,6 % (měřeno 30 s po ustálení).
+- **Ověřeno:** cargo check, cargo test 90/90, node --check, verify-fast -Area Kick/UI, build-current a publish-current.
+
+## v14.5.155 (2026-12-19)
+- **První krok optimalizace daemonu:** Session Theft Guard přestal volat Windows Restart Manager každých 1,5 s; bez nového procesu se kontrola opakuje po 15 s (měřeno 14,1 % → 3,8 % jednoho jádra). Následně doladěno ve verzi 14.5.156.
+
 ## v14.5.154 (2026-12-19)
 - **Blerp auto-claim kompletně odstraněn:** zmizel jeho skript, vazby v manifestech, popupu, build/verify skriptech, náhledu i dokumentaci.
 - **Kick chat observatory sjednoceny:** `kick_flow_plus`, `kick_settings`, `kick_more` a `kick_stats` sdílí jeden `MutationObserver` přes `__rgKickFeatureHub.chatObserver`; sdílený observer slučuje filter options, doručuje jen relevantní typy změn, podporuje `takeRecords()` a při skrytí karty se odpojí. Mention inbox (`mentionRows`, badge, status) se při SPA navigaci čistí.
@@ -40,16 +47,5 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
 ## v14.5.147 (2026-12-18)
 - **Kick Flow – Shazam úplně vpravo:** v liště pod videem je pořadí metrik → Nastavení → Shazam; tlačítko Shazam je nyní poslední (nejvíc vpravo) v liště. Volba zobrazených metrik a otevírání dialogu nastavení fungují beze změny.
-- **Ověřeno:** node --check, verify-fast -Area Kick, build-current a publish-current.
-
-## v14.5.146 (2026-12-18)
-- **Kick Flow – Nastavení přímo v liště pod videem:** přibylo tlačítko „Nastavení“ s plynule rotujícím ozubeným kolečkem (respektuje omezený pohyb); otevírá dialog nastavení i bez otevřeného panelu K. Dialog jde rovnou na kategorii Statistiky.
-- **Volba zobrazených metrik:** v Nastavení → Statistiky → Lišta pod videem lze zapnout/vypnout Rozlišení (FULL HD), Diváky, Píšící, FPS, Latence a Shazam. Volby se ukládají, oddělovače se přepočítají a lišta se znovu vycentruje.
-- **Zjednodušení:** odstraněn Ambient mode (Kick ho má nativně) i náhodná bublina „Komba emotů“ (`collectibles… ×N`).
-- **Nové logo KF:** místo K je v horním tlačítku, hlavičce panelu i v dialogu nastavení elegantní monogram KF.
-- **Ověřeno:** node --check, verify-fast -Area Kick, build-current a publish-current.
-
-## v14.5.144 (2026-12-18)
-- **Kick Flow – menší i Dárkové suby a ostatní akce u kanálu:** `Dárkové suby` (gift-sub-button) má stejně kompaktní 36px výšku, padding 0 10px, písmo 13px a ikonu 16px jako Odebírat; v akční skupině u kanálu se na 36×36 px zmenšily i ikonové akce (oznámení, sledování, další akce) a mezera mezi nimi. Tlačítko Odebírat zůstává 95×36 px i v icon-only stavu.
 - **Ověřeno:** node --check, verify-fast -Area Kick, build-current a publish-current.
 
