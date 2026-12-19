@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.157 (2026-12-19)
+- **ChatGPT performance engine – chytré observer a dirty scan řízení:** sdílený `MutationObserver` nad `main` ignoruje vlastní dekorace (`.rgps-placeholder`, `.rgps-code-text`) i prvky, které nemohou změnit zprávy, bloky kódu ani obrázky (streamovací tokeny, tlačítka, běžné UI). Plné skenování se proto nespouští při každém přidaném elementu; observer probudí scan jen při novém tahu, foldovatelném kódu nebo obrázku (podle zapnutých voleb). Bloky kódu i odložené obrázky mají dirty flagy: dotaz nad `main pre` / `main img` proběhne jen při skutečné změně daného typu obsahu, změně trasy, viditelnosti nebo nastavení. Přidán cílený test pro Chrome i Firefox (8/8): irelevantní mutace nevyvolají scan ani další dotazy, dirty fold/lazy se obnoví jen pro relevantní uzly a přidání tahu funguje i s vypnutým fold/lazy.
+- **Ověřeno:** node --check, biome lint (payload Chrome+Firefox), test-perf-suite-observer.js 8/8 (Chrome+Firefox), chat-booster-markup.test.cjs 7/7, test-popup-source-fast.cjs, kick-drops-network-guard.test.cjs 71/71, verify-fast -Area Browser (20 fixtures), build-current.ps1 a publish-current.ps1.
+
 ## v14.5.156 (2026-12-19)
 - **Výkon nativního daemonu:** Session Theft Guard už nevolá Windows Restart Manager nad soubory profilu každých 1,5 s, ale pouze jednou za 15 s; nový nedůvěryhodný nebo uživatelský proces spustí kontrolu okamžitě, běžné podepsané systémové procesy ji nespouštějí. Trvalá zátěž jednoho jádra CPU při otevřených prohlížečích klesla z 14,1 % na 2,6 % (měřeno 30 s po ustálení).
 - **Ověřeno:** cargo check, cargo test 90/90, node --check, verify-fast -Area Kick/UI, build-current a publish-current.
@@ -45,7 +49,4 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 - **Výkon a DOM:** cache metrik lišty bez opakovaných querySelectorů, observer reaguje jen na strukturální změny přímých dětí lišty místo každé změny textu metrik, v GPU Saver režimu vypnuto will-change ikon. Dříve odstraněné Ambient mode a Komba emotů zůstávají pryč.
 - **Ověřeno:** node --check, verify-fast -Area Kick, build-current a publish-current.
 
-## v14.5.147 (2026-12-18)
-- **Kick Flow – Shazam úplně vpravo:** v liště pod videem je pořadí metrik → Nastavení → Shazam; tlačítko Shazam je nyní poslední (nejvíc vpravo) v liště. Volba zobrazených metrik a otevírání dialogu nastavení fungují beze změny.
-- **Ověřeno:** node --check, verify-fast -Area Kick, build-current a publish-current.
 
