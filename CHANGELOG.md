@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.160 (2026-12-19)
+- **Kick Flow – výrazné motivy a Metro 2039 pozadí:** všechny motivy nyní dostávají plnohodnotné celostránkové pozadí podle své palety, jemné akcentní zabarvení hlavičky, navigace a postranního panelu a sjednocené orámování dialogů a menu. Metro 2039 má vlastní statickou scénu: podzemní tunelové pruhy, jantarové lampy, tmavé ocelové plochy a tři linky metra se stanicemi (jantarová, rezavá, toxicky zelená) překryté v režimu screen, bez animací kvůli GPU Saveru. Karta motivu i paleta zůstávají synchronizované v `kick_quality.js` i `kick_settings.js`.
+- **Ověřeno:** node --check (Kick zdroje), kick-drops-network-guard.test.cjs 83/83 (Chrome+Firefox, včetně testů všech motivů, Metro pozadí a čištění vrstev), verify-fast -Area Kick, build-current.ps1 a publish-current.ps1.
+
 ## v14.5.159 (2026-12-19)
 - **Kick Flow – nové téma Metro 2039:** ve Vzhledu Kicku přibylo téma Metro 2039 – podzemní ocel, jantarová světla (`#ffb000`) a rezavý akcent (`#ff5a36`) na tmavém tunelovém pozadí. Stejná paleta je v `kick_quality.js` i `kick_settings.js`, karta je v nabídce motivů, aplikace jde přes tokeny Kicku a přidává jen statické pozadí bez animované ambientní vrstvy (šetrné ke GPU Saveru).
 - **Kick Flow – další optimalizace chatu:** Kick Flow Plus při zapnutých zmínkách a vypnutých náhledech obrázků už neprohledává odkazy `a[href]` kvůli signature; text zprávy čte jednou na změněný řádek a předává ho mention kontrole.
@@ -44,8 +48,4 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 - **GPU Optimalizace rozšířena:** pod GPU Saverem mizí i zbývající blur vrstvy (launcher, HUD, Kick Flow Plus panel, plovoucí tipy, denní bedna) a nahrazují se plným pozadím; v Kick Flow shadow UI se vypnou dekorativní animace, přechody a will-change (animovaný indikátor GPU Optimalizace zůstává). Na stránce se navíc vypnou will-change, inline backdrop-filter, dekorativní blur utility, fixed background motivů a pulzní animace skinů.
 - **Výkon a opravy:** placeActivity nejdřív znovu použije ověřený viditelný přehrávač (žádné skenování všech video elementů každý telemetrický tick), resize/visualViewport jsou debouncované na 120 ms včetně ensureAttached; opraven sběr času sledování (15s interval se dřív nepočítal kvůli limitu 8 s), přidán timeout 20 s pro AudD rozpoznání a syncUi v Kick More respektuje fokus v shadow DOM.
 - **Ověřeno:** node --check, layout/GPU test (blur none + animace none při GPU Saveru, zpět při vypnutí, společný střed lišty), verify-fast -Area Kick 44/44, build-current a publish-current.
-
-## v14.5.150 (2026-12-18)
-- **Kick Flow – zarovnání lišty pod videem:** položky lišty jsou v jedné flex řadě vertikálně vycentrované (display:inline-flex, align-items:center) a tlačítko GPU Optimalizace má stejnou výšku 28 px i padding jako Shazam – Nastavení, GPU Optimalizace i Shazam jsou přesně v jedné linii. Mezery mezi metrikami zůstaly zachované.
-- **Ověřeno:** node --check, layout test (středy všech prvků lišty na stejné ose), verify-fast -Area Kick, build-current a publish-current.
 
