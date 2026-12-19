@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.162 (2026-12-19)
+- **Kick Flow – Metro 2039 skutečný herní wallpaper:** místo generovaného pozadí používá téma Metro 2039 skutečný herní key art (stalker v plynové masce a hořící Moskva), lokálně zmenšený na 1600×900 WebP (~151 KB). Načítá se přes `web_accessible_resources` a `runtime.getURL` jako `cover` / `fixed` pozadí s tmavým gradientem pro čitelnost; za běhu žádné externí požadavky.
+- **Ověřeno:** node --check (Kick zdroje), kick-drops-network-guard.test.cjs 83/83 (Chrome+Firefox, včetně testů wallpaper URL, web_accessible_resources a cleanupu), verify-fast -Area Kick, build-current.ps1 a publish-current.ps1.
+
 ## v14.5.161 (2026-12-19)
 - **Kick Flow – Metro 2039 skutečný wallpaper:** téma nyní používá vlastní tmavý wallpaper metra (`assets/metro2039-bg.webp`, 1600×900, ~45 KB): pohled do podzemního tunelu s jantarovými lampami, kolejemi a signálními světly. Obrázek je v `web_accessible_resources` Kick Flow a aplikuje se přes `api.runtime.getURL` jako `background-image` s `cover`, `fixed` a tmavým gradientem pro čitelnost; syntetická CSS scéna `#rg-kick-metro` byla odstraněna a při přepnutí/off se čistí případné staré uzly.
 - **Ověřeno:** node --check (Kick zdroje), kick-drops-network-guard.test.cjs 83/83 (Chrome+Firefox, včetně testů wallpaper URL, web_accessible_resources a cleanupu), verify-fast -Area Kick, build-current.ps1 a publish-current.ps1.
@@ -43,8 +47,4 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 - **Méně zbytečných wakeupů:** realtime latence se měří po 500 ms jen při skutečně hrajícím videu (pauza/idle přejde na 2 s a hraní ho okamžitě probudí); watch-time a badge v Kick Flow sdílí jeden 15s interval místo dvou a badge hledá jen v cached shadow loot/event uzlech.
 - **RAM Guard UI:** stavové dotazování `/api/state` sníženo z 1200 na 2500 ms (akce, návrat viditelnosti a focus nadále obnovují okamžitě), čímž klesá počet serializací snapshotu a výpočtů ETag; přidán cílený regresní test.
 - **Ověřeno:** node --check, Kick testy 58/58, verify-fast -Area Kick, verify-fast -Area UI, build-current.
-
-## v14.5.152 (2026-12-18)
-- **Kritická oprava zaseknutí na Kicku (Firefox warning „Kick Flow zpomaluje Firefox“):** `syncActivityVisibility()` kontroloval `isConnected`, takže když lišta ještě nebyla připojená k dokumentu (video se načítá / není vidět), přesouval dvě tlačítka v nekonečné microtask smyčce a zablokoval hlavní vlákno. Nyní kontroluje `parentElement === activity`, takže detached lišta zůstane stabilní. Přidán regresní test pro oba prohlížeče.
-- **Ověřeno:** node --check, live Kick injection test (všechny skripty doběhnou, žádná smyčka), verify-fast -Area Kick, build-current a publish-current.
 
