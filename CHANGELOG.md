@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.158 (2026-12-19)
+- **Kick Flow – chytré řízení chat observeru a scanů (DOM engine):** sdílený chat `MutationObserver` v `__rgKickFeatureHub` nyní filtruje mutace jednou na dávku pro všechny odběratele: ignoruje vlastní dekorace (`.rg-kick-localtime`, `.rg-kick-actions`, `.rgpf-imgprev`) i změny tříd, které mění jen `rg-kick-*` tokeny. Kick Flow Plus a Kick Plus už při mutaci kontejneru nenačítají `querySelectorAll` přes celou historii chatu – zpracují jen přidané nebo změněné řádky; vložení vlastního náhledu obrázku už nespustí opakované zpracování řádku. Kick More a Kick Stats přebírají sdílený filtr bez duplicitního průchodu každé dávky (i přes `takeRecords()`). Přidány cílené testy pro Chrome i Firefox: celkem 77/77.
+- **Ověřeno:** node --check (Kick zdroje), kick-drops-network-guard.test.cjs 77/77 (Chrome+Firefox, včetně 6 nových testů sdíleného filtru a řádkového queueování), verify-fast -Area Kick, build-current.ps1 a publish-current.ps1.
+
 ## v14.5.157 (2026-12-19)
 - **ChatGPT performance engine – chytré observer a dirty scan řízení:** sdílený `MutationObserver` nad `main` ignoruje vlastní dekorace (`.rgps-placeholder`, `.rgps-code-text`) i prvky, které nemohou změnit zprávy, bloky kódu ani obrázky (streamovací tokeny, tlačítka, běžné UI). Plné skenování se proto nespouští při každém přidaném elementu; observer probudí scan jen při novém tahu, foldovatelném kódu nebo obrázku (podle zapnutých voleb). Bloky kódu i odložené obrázky mají dirty flagy: dotaz nad `main pre` / `main img` proběhne jen při skutečné změně daného typu obsahu, změně trasy, viditelnosti nebo nastavení. Přidán cílený test pro Chrome i Firefox (8/8): irelevantní mutace nevyvolají scan ani další dotazy, dirty fold/lazy se obnoví jen pro relevantní uzly a přidání tahu funguje i s vypnutým fold/lazy.
 - **Ověřeno:** node --check, biome lint (payload Chrome+Firefox), test-perf-suite-observer.js 8/8 (Chrome+Firefox), chat-booster-markup.test.cjs 7/7, test-popup-source-fast.cjs, kick-drops-network-guard.test.cjs 71/71, verify-fast -Area Browser (20 fixtures), build-current.ps1 a publish-current.ps1.
@@ -44,9 +48,5 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 - **Kick Flow – GPU Optimalizace přímo v liště pod videem:** nové tlačítko v pořadí metriky → Nastavení → GPU Optimalizace → Shazam. Zapnuto = zelené zvýraznění s animovanou ikonou (rotující kruh + pulzující blesk), vypnuto = červené zvýraznění; tooltip hlásí „zapnuto/vypnuto – kliknutím …“ a stav se přepíná i v Nastavení → Vzhled. Respektuje prefers-reduced-motion.
 - **Ověřeno:** node --check, verify-fast -Area Kick, build-current a publish-current.
 
-## v14.5.148 (2026-12-18)
-- **Kick Flow – integrovaný GPU Saver:** v Nastavení → Vzhled je nový přepínač **Úspora GPU (GPU Saver)**, výchozí zapnuto. Vypne nativní Kick ambient canvasy, backdrop/progressive blur včetně pseudoelů, leaderboard marquee, dekorativní záři skinů Kick Flow (#rg-kick-ambient/#rg-kick-sunset/#rg-kick-ios) a backdrop-filter vlastních panelů/dialogů (nahrazeno plnějším pozadím). Vypnutím se původní vzhled vrátí.
-- **Výkon a DOM:** cache metrik lišty bez opakovaných querySelectorů, observer reaguje jen na strukturální změny přímých dětí lišty místo každé změny textu metrik, v GPU Saver režimu vypnuto will-change ikon. Dříve odstraněné Ambient mode a Komba emotů zůstávají pryč.
-- **Ověřeno:** node --check, verify-fast -Area Kick, build-current a publish-current.
 
 
