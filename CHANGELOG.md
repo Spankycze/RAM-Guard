@@ -2,6 +2,13 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.172 (2026-12-22)
+- **RAM Guard – 3D bevel polish celého UI:** sjednocený neutrální 3D systém (světlý highlight nahoře/vlevo, tmavý stín dole/vpravo, jemný odlesk) pro karty, dlaždice, řádky přepínačů, tlačítka, segmentované ovladače, přepínače, odznaky, inputy, scrollbar, toast a aktualizační lištu.
+- **Pryč s plochými barevnými rámečky:** aktivní navigační pilulka, stavový štítek, theme karty, badge a tlačítka už nemají barevný obrys; barvu nese výplň/glow a okraj je neutrální se 3D bevel efektem. Karty na hover mají neutrální zvýraznění místo accent rámečku.
+- **Opravena chybějící proměnná `--border`:** adblock panely, AI hledač a posture dlaždice nyní mají platný neutrální okraj; adblock statistiky, doménové skupiny, AI výsledky a tlačítka nalezení dostaly stejný 3D bevel.
+- **Detail:** značka RAM GUARD dostala jemný reliéfní stín, gauge track jemný 3D prstenec, přepínače lesklý 3D knoflík, inputy a graf zapuštěný vnitřní stín.
+- **Ověřeno:** `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`, vizuální kontrola přesunu okna proti světlému pozadí.
+
 ## v14.5.171 (2026-12-22)
 - **RAM Guard – zaoblené rohy okna na Windows 11:** nativní okno Tauri nyní žádá DWM o zaoblené rohy (`DWMWA_WINDOW_CORNER_PREFERENCE = DWMWCP_ROUND`) a `.glass-shell` má přesně 8px poloměr, který odpovídá systémovému zaoblení; za rohy už neprosvítá čtvercová acrylic/backdrop vrstva.
 - **RAM Guard – 3D orámování místo plochého barevného okraje:** vnější barevný accent rim byl nahrazen neutrálním vícevrstvým 3D bevel rámem (gradientní světlý okraj nahoře/vlevo, tmavý stín dole/vpravo, vrstvené vnitřní highlighty a jemný akcentní odlesk). Karty dostaly stejný 3D bevel (světlý horní highlight, tmavý spodní stín) místo plochého barevného okraje; oddělovač sidebaru je neutrální.
@@ -35,7 +42,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
 ## v14.5.163 (2026-12-20)
 - **Kick Flow – interní build 14.5.163:** aktualizován manifest a připravena verzovací řada pro následné úpravy motivů a výkonu.
-
-## v14.5.162 (2026-12-19)
-- **Kick Flow – Metro 2039 skutečný herní wallpaper:** místo generovaného pozadí používá téma Metro 2039 skutečný herní key art (stalker v plynové masce a hořící Moskva), lokálně zmenšený na 1600×900 WebP (~151 KB). Načítá se přes `web_accessible_resources` a `runtime.getURL` jako `cover` / `fixed` pozadí s tmavým gradientem pro čitelnost; za běhu žádné externí požadavky.
-- **Ověřeno:** node --check (Kick zdroje), kick-drops-network-guard.test.cjs 83/83 (Chrome+Firefox, včetně testů wallpaper URL, web_accessible_resources a cleanupu), verify-fast -Area Kick, build-current.ps1 a publish-current.ps1.
