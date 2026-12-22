@@ -2,6 +2,11 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.177 (2026-12-22)
+- **RAM Guard – AI se učí efektivitu po prohlížečích:** výsledky uvolnění se nově evidují zvlášť pro Chrome a Firefox (počty výsledků + benefit EMA v registru). Odhad uvolnění v plánovači násobí nečinnou paměť každého prohlížeče jeho vlastní úspěšností, takže opakovaně málo výnosné čištění jednoho prohlížeče sníží odhad a AI se zaměří na to, co reálně pomáhá.
+- **Přesnější učení:** globální refault penalizace, neefektivní série a celkový benefit EMA zůstávají; zásahy jen do aplikací na pozadí se do statistik prohlížečů nepočítají.
+- **Ověřeno:** `cargo test` 95/95, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`.
+
 ## v14.5.176 (2026-12-22)
 - **RAM Guard – propojení optimalizace s doplňky:** varování guardu doplňků (`extension_guard_warning`) už neznamená klidový stav — AI plánovač nabídne uvolnění i při nízkém celkovém zatížení RAM, důkaz ukáže proces doplňku, PID a velikost a doporučení přidá PID.
 - **Priorita při automatickém čištění:** proces označený guardem doplňků má dvojnásobnou prioritu v dávce a je zahrnut i tehdy, když by ho filtr fokusovaného prohlížeče přeskočil (stále platí CPU idle limit a práh uvolnění); při přetížení se uvolní dřív než běžné taby.
@@ -53,6 +58,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
 ## v14.5.168 (2026-12-20)
 - **Kick Flow – rychlejší přepínání motivů:** zachováno explicitní `off`, přeskočeny duplicitní inline zápisy tokenů, když je `#rg-kick-skin` načtený; `appliedSkinId` se drží v `skinCurrent` a odebrána redundantní border/shadow pravidla dialogů.
-
-## v14.5.167 (2026-12-20)
-- **Kick Flow – doladěné Liquid Glass vzhledy:** upravené výchozí hodnoty surface/panel/card/blur/sat, vrstevnaté radiální backdropy motivů, samostatný `subBtn` styl pro subscribe tlačítka (`data-testid=sub-button`, `aria-label subscribe|odebírat`) a tónovaný VerifiedBadge.
