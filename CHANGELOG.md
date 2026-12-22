@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.183 (2026-12-22)
+- **RAM Guard – popup „Co je nového“ ve stylu aplikace:** karta popupu je nyní skutečné průsvitné tmavé sklo — backdrop blur podle glass režimu (liquid 22px), průsvitné gradientní pozadí s theme akcentem, 3D carved rim (světlý highlight nahoře/vlevo, tmavý stín dole/vpravo), jemný horní odlesk a skleněné dlaždice changelogu; overlay už aplikaci plošně neztmavuje, jen jemně.
+- **Ověřeno:** `cargo test` 98/98, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`, vizuální kontrola přes Playwright.
+
 ## v14.5.182 (2026-12-22)
 - **RAM Guard – popup „Co je nového“ po aktualizaci:** po instalaci nové verze se při prvním otevření UI zobrazí krátký popup ve stylu aplikace s changelogem aktuální verze (vestavěný `CHANGELOG.md` v runtime, max 6 bodů). Zavře se tlačítkem Rozumím, křížkem, kliknutím mimo nebo Esc; verze se uloží do localStorage, takže se popup zobrazí jen jednou po každé aktualizaci.
 - **Ověřeno:** `cargo test` 98/98, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`.
@@ -49,9 +53,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 - **RAM Guard – automatická údržba:** při zaměřeném prohlížeči se automatika nově stará o nečinné taby druhého prohlížeče na pozadí (fokusovaný prohlížeč nechá být, dokud není tlak urgentní: ≥ 90 %, predikce ≥ 94 %, ≤ 2 GB volné nebo low-memory signál), dávka až 10 procesů (dříve 6) a při silném tlaku automaticky uklidí až 6 bezpečných aplikací na pozadí s 15minutovým cooldownem.
 - **AI hledač hostů:** parser zvládá vedle `|` i čárky, středníky, taby, ` - ` a tabulkové/adblock tvary (`||host^`), prompt zdůrazňuje méně známé trackery a telemetrii; fallback beze změny.
 - **Ověřeno:** `cargo test` 94/94, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`.
-
-## v14.5.173 (2026-12-22)
-- **RAM Guard – doladění 3D detailů a odstranění posledních barevných rámečků:** neutrální bevel dostaly posture dlaždice na Ochraně, karta „Doplňky jsou v pořádku“, Leak Radar s varováním, nebezpečná karta v Nastavení, badge růstu procesu i tlačítko Smazat v Doplňcích; varovné/stavové stavy nesou barvu výplně a vnitřního glow, ne obrysu.
-- **Adblock statistiky bez ořezávání:** dlaždice „V seznamu / Kategorie / Výjimky / Verze seznamu“ mají upravené odsazení a velikost písma, takže se plně vejde i datum „22. 12. 2026“.
-- **3D progress prvky:** alokační ribbon, pressure bar s lesklým markerem, CPU/proces/inventář tracks a adblock statistiky mají zapuštěné drážky a highlighty.
-- **Ověřeno:** `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`, Playwright audit všech 10 stránek (0 přetečených textů, 0 barevných rámečků kromě stavových indikátorů), vizuální kontrola.
