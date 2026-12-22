@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.189 (2026-12-22)
+- **RAM Guard – UI polish:** stránka Optimalizace přeuspořádána pro lepší vyvážení — „Všichni strážci“ a „AI Plánovač uvolnění“ jsou nahoře vedle sebe a „Sebe-optimalizace AI“ je samostatná karta přes celou šířku ve dvousloupcové mřížce statistik; zmizel prázdný spodní prostor levé karty a přehled je kratší a čitelnější.
+- **Ověřeno:** `cargo test` 98/98, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`, Playwright vizuální audit 10 stran + i18n audit (CS/EN/DE/SK).
+
 ## v14.5.188 (2026-12-22)
 - **RAM Guard – UI polish:** malé dlaždice (Volná paměť / Uvolněno / Predikce, inventář doplňků, statistiky adblocku) mají stejný jemný hover efekt jako ostatní karty; výběr textu používá barvu aktuálního motivu.
 - **Ověřeno:** `cargo test` 98/98, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`, Playwright vizuální audit 10 stran + i18n audit (CS/EN/DE/SK).
@@ -36,9 +40,4 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
 ## v14.5.180 (2026-12-22)
 - **RAM Guard – bezpečnější automatické čištění aplikací na pozadí:** automatika nyní před uvolněním pozadí ověří dvousnímkové CPU vytížení (<3 %) a první neznámý vzorek přeskočí, takže nezasáhne stahování, hovory ani aktivní aplikace. Díky tomu se automatické čištění pozadí spouští dřív — už při zatížení ≥88 %, predikci ≥92 %, ≤2 GB volné nebo low-memory signálu. Ruční optimalizace zůstává bez čekání na vzorek (výslovný klik).
-- **Ověřeno:** `cargo test` 95/95, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`.
-
-## v14.5.179 (2026-12-22)
-- **RAM Guard – AI měří i neúspěšné pokusy po prohlížečích:** pokud byl Chrome/Firefox zkusmo uvolněn, ale nic neuvolnil, započítá se to jako výsledek s nízkým přínosem (dříve se takový prohlížeč nepočítal vůbec a nemohl být utlumen). Per-browser přínos kombinuje skutečně uvolněné MB (70 %) a udržení nižšího zatížení (30 %).
-- **Ruční optimalizace učí AI:** ruční čištění nyní předává výsledek do stejného 90s vyhodnocení jako automatika (`ai_pending_reclaim`), takže i kliknutí „Uvolnit paměť“ / „Provést navržený plán“ zlepšuje budoucí odhady a priority.
 - **Ověřeno:** `cargo test` 95/95, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`.
