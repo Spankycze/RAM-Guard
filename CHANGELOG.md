@@ -2,6 +2,35 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.170 (2026-12-22)
+- **Kick Flow – čistší chat input:** odebrán focus glow na `[data-testid='chat-input']:focus` z verze 14.5.169; chat input tak zůstává bez vynuceného zvýraznění.
+- **RAM Guard – rozšířený version gate:** `Assert-ReleaseVersion.ps1` nově kontroluje i `rust-runtime/Cargo.toml`, `ui-tauri/src-tauri/Cargo.toml`, root balíčky v obou `Cargo.lock`, `tauri.conf.json`, aktuální heading v `CHANGELOG.md` a v samostatné fázi `Publish` také SHA-256 pin instalátoru v `install-run-latest.ps1`. Stejná kontrola běží v GitHub Actions (`addon-checks.yml`).
+- **RAM Guard – HOSTS blokování rozšířeno na 380 domén:** do seznamu bylo přidáno 21 ověřených hostů (Windows/Visual Studio telemetrie a reklamní/trackingové sítě), `LIST_VERSION` je `Spanky HOSTS 2026-12-22`. Záložní AI seznam `FALLBACK` byl přepsán na 22 nových ověřených hostů (New Relic, Adobe, AdRoll, FullStory, Heap, Optimizely, Crazy Egg, Mouseflow, Lucky Orange, IAS, DoubleVerify, Mixpanel, Segment, MGID, Revcontent, Snapchat, Reddit Ads, Pinterest, LinkedIn Ads).
+- **RAM Guard – UI zátěž při otevřeném okně:** nekonečná animace `chart-end-pulse` uvnitř filtrovaného SVG grafu nutila WebView2 GPU proces překreslovat graf každým snímkem; odstraněny i nekonečné animace náhledů motivů, rAF animace procent RAM, tween grafu/sparkline při každém pollu a CSS přechody u telemetrických hodnot (gauge, pruhy, marker). Živě aktualizované UI nyní spotřebuje ~1 % jednoho jádra (měřeno na měnícím se stavu; dříve 30–60 %), polling zůstává 2500 ms.
+- **RAM Guard – frameworky a nástroje aktualizovány:** Tauri 2.13.1, tauri-build 2.8.1, window-vibrancy 0.8.1 (sjednoceno s Tauri), aktualizované Cargo závislosti; npm `@biomejs/biome` 2.6.11 (migrovaná konfigurace), `jsdom` 31.3.0, `lucide-static` 1.95.0, `motion` 15.0.3 (oprava neplatné 14.5.1), `playwright` 1.66.1, `three` 0.188.0; `verify-fast.ps1` sjednocen na `py -3.15` (odpovídá `build-current.ps1`).
+- **Ověřeno:** cargo check, cargo test, biome lint, verify-fast -Area All, build-current.ps1 a publish-current.ps1.
+
+## v14.5.169 (2026-12-20)
+- **Kick Flow – výkon a méně DOM práce:** Kick Flow Plus neparsuje zprávy ani neskenuje odkazy, když jsou příslušné featury vypnuté; znovu používá chat observer, dokud je připojený, a resetuje ho na SPA route. Kick More sloučil dva MutationObservery do jednoho `rgKickExtrasObserver`. Kick Settings místo drahého `div:has(>input[type=search])` styluje `input[type=search]` přímo, `*` scrollbar pravidla omezil na kontejner a v cookie banerech odebral široké `span, div` a `*` selektory; řádkové zpracování čte message/author/emotes jen pro zapnuté featury. Přidán focus glow na `[data-testid='chat-input']:focus`.
+
+## v14.5.168 (2026-12-20)
+- **Kick Flow – rychlejší přepínání motivů:** zachováno explicitní `off`, přeskočeny duplicitní inline zápisy tokenů, když je `#rg-kick-skin` načtený; `appliedSkinId` se drží v `skinCurrent` a odebrána redundantní border/shadow pravidla dialogů.
+
+## v14.5.167 (2026-12-20)
+- **Kick Flow – doladěné Liquid Glass vzhledy:** upravené výchozí hodnoty surface/panel/card/blur/sat, vrstevnaté radiální backdropy motivů, samostatný `subBtn` styl pro subscribe tlačítka (`data-testid=sub-button`, `aria-label subscribe|odebírat`) a tónovaný VerifiedBadge.
+
+## v14.5.166 (2026-12-20)
+- **Kick Flow – GPU Saver cílí přesněji:** místo plošného vypínání pozadí `.rg-panel` nyní styluje `.rg-hud` (`background:#0b1116!important`) a `.rgpf`.
+
+## v14.5.165 (2026-12-20)
+- **Kick Flow – úklid motivů:** odebrány skiny Metro 2039 a Cyberpunk (včetně `web_accessible_resources` `assets/metro2039-bg.webp`, backdrops a metro CSS), zrušena vynucená pozadí dialogů/menu a GPU Saver už neforceuje pozadí `.rg-panel`.
+
+## v14.5.164 (2026-12-20)
+- **Kick Flow – rozšířené tokeny motivů:** přidány odvozené barvy (`SKIN_RAMP_LEVELS`, `asphaltBlackAlphaLight`, `coreAlphaDark/Light`, positive/critical/caution, media/glass/neutral/inverse, focusRing, progressBar, slider, toggle, tooltip, sectionHeading, voltGreen/icedOutCyan/bowelBrown, `--color-highlight-base`) a obnoveny palety skinů.
+
+## v14.5.163 (2026-12-20)
+- **Kick Flow – interní build 14.5.163:** aktualizován manifest a připravena verzovací řada pro následné úpravy motivů a výkonu.
+
 ## v14.5.162 (2026-12-19)
 - **Kick Flow – Metro 2039 skutečný herní wallpaper:** místo generovaného pozadí používá téma Metro 2039 skutečný herní key art (stalker v plynové masce a hořící Moskva), lokálně zmenšený na 1600×900 WebP (~151 KB). Načítá se přes `web_accessible_resources` a `runtime.getURL` jako `cover` / `fixed` pozadí s tmavým gradientem pro čitelnost; za běhu žádné externí požadavky.
 - **Ověřeno:** node --check (Kick zdroje), kick-drops-network-guard.test.cjs 83/83 (Chrome+Firefox, včetně testů wallpaper URL, web_accessible_resources a cleanupu), verify-fast -Area Kick, build-current.ps1 a publish-current.ps1.
@@ -9,42 +38,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 ## v14.5.161 (2026-12-19)
 - **Kick Flow – Metro 2039 skutečný wallpaper:** téma nyní používá vlastní tmavý wallpaper metra (`assets/metro2039-bg.webp`, 1600×900, ~45 KB): pohled do podzemního tunelu s jantarovými lampami, kolejemi a signálními světly. Obrázek je v `web_accessible_resources` Kick Flow a aplikuje se přes `api.runtime.getURL` jako `background-image` s `cover`, `fixed` a tmavým gradientem pro čitelnost; syntetická CSS scéna `#rg-kick-metro` byla odstraněna a při přepnutí/off se čistí případné staré uzly.
 - **Ověřeno:** node --check (Kick zdroje), kick-drops-network-guard.test.cjs 83/83 (Chrome+Firefox, včetně testů wallpaper URL, web_accessible_resources a cleanupu), verify-fast -Area Kick, build-current.ps1 a publish-current.ps1.
-
-## v14.5.160 (2026-12-19)
-- **Kick Flow – výrazné motivy a Metro 2039 pozadí:** všechny motivy nyní dostávají plnohodnotné celostránkové pozadí podle své palety, jemné akcentní zabarvení hlavičky, navigace a postranního panelu a sjednocené orámování dialogů a menu. Metro 2039 má vlastní statickou scénu: podzemní tunelové pruhy, jantarové lampy, tmavé ocelové plochy a tři linky metra se stanicemi (jantarová, rezavá, toxicky zelená) překryté v režimu screen, bez animací kvůli GPU Saveru. Karta motivu i paleta zůstávají synchronizované v `kick_quality.js` i `kick_settings.js`.
-- **Ověřeno:** node --check (Kick zdroje), kick-drops-network-guard.test.cjs 83/83 (Chrome+Firefox, včetně testů všech motivů, Metro pozadí a čištění vrstev), verify-fast -Area Kick, build-current.ps1 a publish-current.ps1.
-
-## v14.5.159 (2026-12-19)
-- **Kick Flow – nové téma Metro 2039:** ve Vzhledu Kicku přibylo téma Metro 2039 – podzemní ocel, jantarová světla (`#ffb000`) a rezavý akcent (`#ff5a36`) na tmavém tunelovém pozadí. Stejná paleta je v `kick_quality.js` i `kick_settings.js`, karta je v nabídce motivů, aplikace jde přes tokeny Kicku a přidává jen statické pozadí bez animované ambientní vrstvy (šetrné ke GPU Saveru).
-- **Kick Flow – další optimalizace chatu:** Kick Flow Plus při zapnutých zmínkách a vypnutých náhledech obrázků už neprohledává odkazy `a[href]` kvůli signature; text zprávy čte jednou na změněný řádek a předává ho mention kontrole.
-- **Ověřeno:** node --check (Kick zdroje), kick-drops-network-guard.test.cjs 81/81 (Chrome+Firefox, včetně testů Metro 2039 a mention-only optimalizace), verify-fast -Area Kick, build-current.ps1 a publish-current.ps1.
-
-## v14.5.158 (2026-12-19)
-- **Kick Flow – chytré řízení chat observeru a scanů (DOM engine):** sdílený chat `MutationObserver` v `__rgKickFeatureHub` nyní filtruje mutace jednou na dávku pro všechny odběratele: ignoruje vlastní dekorace (`.rg-kick-localtime`, `.rg-kick-actions`, `.rgpf-imgprev`) i změny tříd, které mění jen `rg-kick-*` tokeny. Kick Flow Plus a Kick Plus už při mutaci kontejneru nenačítají `querySelectorAll` přes celou historii chatu – zpracují jen přidané nebo změněné řádky; vložení vlastního náhledu obrázku už nespustí opakované zpracování řádku. Kick More a Kick Stats přebírají sdílený filtr bez duplicitního průchodu každé dávky (i přes `takeRecords()`). Přidány cílené testy pro Chrome i Firefox: celkem 77/77.
-- **Ověřeno:** node --check (Kick zdroje), kick-drops-network-guard.test.cjs 77/77 (Chrome+Firefox, včetně 6 nových testů sdíleného filtru a řádkového queueování), verify-fast -Area Kick, build-current.ps1 a publish-current.ps1.
-
-## v14.5.157 (2026-12-19)
-- **ChatGPT performance engine – chytré observer a dirty scan řízení:** sdílený `MutationObserver` nad `main` ignoruje vlastní dekorace (`.rgps-placeholder`, `.rgps-code-text`) i prvky, které nemohou změnit zprávy, bloky kódu ani obrázky (streamovací tokeny, tlačítka, běžné UI). Plné skenování se proto nespouští při každém přidaném elementu; observer probudí scan jen při novém tahu, foldovatelném kódu nebo obrázku (podle zapnutých voleb). Bloky kódu i odložené obrázky mají dirty flagy: dotaz nad `main pre` / `main img` proběhne jen při skutečné změně daného typu obsahu, změně trasy, viditelnosti nebo nastavení. Přidán cílený test pro Chrome i Firefox (8/8): irelevantní mutace nevyvolají scan ani další dotazy, dirty fold/lazy se obnoví jen pro relevantní uzly a přidání tahu funguje i s vypnutým fold/lazy.
-- **Ověřeno:** node --check, biome lint (payload Chrome+Firefox), test-perf-suite-observer.js 8/8 (Chrome+Firefox), chat-booster-markup.test.cjs 7/7, test-popup-source-fast.cjs, kick-drops-network-guard.test.cjs 71/71, verify-fast -Area Browser (20 fixtures), build-current.ps1 a publish-current.ps1.
-
-## v14.5.156 (2026-12-19)
-- **Výkon nativního daemonu:** Session Theft Guard už nevolá Windows Restart Manager nad soubory profilu každých 1,5 s, ale pouze jednou za 15 s; nový nedůvěryhodný nebo uživatelský proces spustí kontrolu okamžitě, běžné podepsané systémové procesy ji nespouštějí. Trvalá zátěž jednoho jádra CPU při otevřených prohlížečích klesla z 14,1 % na 2,6 % (měřeno 30 s po ustálení).
-- **Ověřeno:** cargo check, cargo test 90/90, node --check, verify-fast -Area Kick/UI, build-current a publish-current.
-
-## v14.5.155 (2026-12-19)
-- **První krok optimalizace daemonu:** Session Theft Guard přestal volat Windows Restart Manager každých 1,5 s; bez nového procesu se kontrola opakuje po 15 s (měřeno 14,1 % → 3,8 % jednoho jádra). Následně doladěno ve verzi 14.5.156.
-
-## v14.5.154 (2026-12-19)
-- **Blerp auto-claim kompletně odstraněn:** zmizel jeho skript, vazby v manifestech, popupu, build/verify skriptech, náhledu i dokumentaci.
-- **Kick chat observatory sjednoceny:** `kick_flow_plus`, `kick_settings`, `kick_more` a `kick_stats` sdílí jeden `MutationObserver` přes `__rgKickFeatureHub.chatObserver`; sdílený observer slučuje filter options, doručuje jen relevantní typy změn, podporuje `takeRecords()` a při skrytí karty se odpojí. Mention inbox (`mentionRows`, badge, status) se při SPA navigaci čistí.
-- **Dokončené regresní opravy Kick mod feedu:** obnova po `pagehide`/`pageshow`, ochrana proti stale lookup race, čistý retry timer a reset backoffu po navázání spojení.
-- **Rust daemon / IPC:** `StateStore` sleduje revizi stavu (roste po dropu write guardu) a `/api/state` cachuje serializovaný snapshot, dokud se revize nezmění; čerstvé `daemon_ram_bytes` se do cachovaného payloadu patchuje při každém požadavku.
-- **Ověřeno:** node --check, Kick testy 71/71, verify-fast -Area Kick, verify-fast -Area UI, cargo check, cargo test 88/88, build-current, publish-current a GitHub release.
-
-## v14.5.153 (2026-12-19)
-- **GPU Optimalizace dokončena:** při zapnutém GPU Saveru se vypnou i animace tří obálek metrik (rozlišení, diváci, píšící); indikátor GPU Optimalizace zůstává animovaný podle zadání.
-- **Kick Flow – moderátorský feed:** Pusher socket se otevírá jen na skutečné kanálové route (`/channel`) a viditelné kartě; skrytím karty se odpojí, po návratu znovu připojí, backoff se po navázání resetuje a na ne-kanálových cestách (home, browse, rewards…) se nic neopakuje.
-- **Méně zbytečných wakeupů:** realtime latence se měří po 500 ms jen při skutečně hrajícím videu (pauza/idle přejde na 2 s a hraní ho okamžitě probudí); watch-time a badge v Kick Flow sdílí jeden 15s interval místo dvou a badge hledá jen v cached shadow loot/event uzlech.
-- **RAM Guard UI:** stavové dotazování `/api/state` sníženo z 1200 na 2500 ms (akce, návrat viditelnosti a focus nadále obnovují okamžitě), čímž klesá počet serializací snapshotu a výpočtů ETag; přidán cílený regresní test.
-- **Ověřeno:** node --check, Kick testy 58/58, verify-fast -Area Kick, verify-fast -Area UI, build-current.
-
