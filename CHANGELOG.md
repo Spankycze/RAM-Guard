@@ -2,6 +2,11 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.171 (2026-12-22)
+- **RAM Guard – zaoblené rohy okna na Windows 11:** nativní okno Tauri nyní žádá DWM o zaoblené rohy (`DWMWA_WINDOW_CORNER_PREFERENCE = DWMWCP_ROUND`) a `.glass-shell` má přesně 8px poloměr, který odpovídá systémovému zaoblení; za rohy už neprosvítá čtvercová acrylic/backdrop vrstva.
+- **RAM Guard – 3D orámování místo plochého barevného okraje:** vnější barevný accent rim byl nahrazen neutrálním vícevrstvým 3D bevel rámem (gradientní světlý okraj nahoře/vlevo, tmavý stín dole/vpravo, vrstvené vnitřní highlighty a jemný akcentní odlesk). Karty dostaly stejný 3D bevel (světlý horní highlight, tmavý spodní stín) místo plochého barevného okraje; oddělovač sidebaru je neutrální.
+- **Ověřeno:** `cargo build --release` UI, vizuální kontrola rohů proti světlému pozadí (8px DWM clip bez čtvercového acrylic rohu), `verify-fast -Area All`, `build-current.ps1` a `publish-current.ps1`.
+
 ## v14.5.170 (2026-12-22)
 - **Kick Flow – čistší chat input:** odebrán focus glow na `[data-testid='chat-input']:focus` z verze 14.5.169; chat input tak zůstává bez vynuceného zvýraznění.
 - **RAM Guard – rozšířený version gate:** `Assert-ReleaseVersion.ps1` nově kontroluje i `rust-runtime/Cargo.toml`, `ui-tauri/src-tauri/Cargo.toml`, root balíčky v obou `Cargo.lock`, `tauri.conf.json`, aktuální heading v `CHANGELOG.md` a v samostatné fázi `Publish` také SHA-256 pin instalátoru v `install-run-latest.ps1`. Stejná kontrola běží v GitHub Actions (`addon-checks.yml`).
@@ -33,8 +38,4 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
 ## v14.5.162 (2026-12-19)
 - **Kick Flow – Metro 2039 skutečný herní wallpaper:** místo generovaného pozadí používá téma Metro 2039 skutečný herní key art (stalker v plynové masce a hořící Moskva), lokálně zmenšený na 1600×900 WebP (~151 KB). Načítá se přes `web_accessible_resources` a `runtime.getURL` jako `cover` / `fixed` pozadí s tmavým gradientem pro čitelnost; za běhu žádné externí požadavky.
-- **Ověřeno:** node --check (Kick zdroje), kick-drops-network-guard.test.cjs 83/83 (Chrome+Firefox, včetně testů wallpaper URL, web_accessible_resources a cleanupu), verify-fast -Area Kick, build-current.ps1 a publish-current.ps1.
-
-## v14.5.161 (2026-12-19)
-- **Kick Flow – Metro 2039 skutečný wallpaper:** téma nyní používá vlastní tmavý wallpaper metra (`assets/metro2039-bg.webp`, 1600×900, ~45 KB): pohled do podzemního tunelu s jantarovými lampami, kolejemi a signálními světly. Obrázek je v `web_accessible_resources` Kick Flow a aplikuje se přes `api.runtime.getURL` jako `background-image` s `cover`, `fixed` a tmavým gradientem pro čitelnost; syntetická CSS scéna `#rg-kick-metro` byla odstraněna a při přepnutí/off se čistí případné staré uzly.
 - **Ověřeno:** node --check (Kick zdroje), kick-drops-network-guard.test.cjs 83/83 (Chrome+Firefox, včetně testů wallpaper URL, web_accessible_resources a cleanupu), verify-fast -Area Kick, build-current.ps1 a publish-current.ps1.
