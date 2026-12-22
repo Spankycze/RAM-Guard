@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.181 (2026-12-22)
+- **RAM Guard – bezpečnost čištění aplikací na pozadí:** ochrana nyní zahrnuje celý procesní strom fokusované a viditelné aplikace (renderery a WebView2 děti nemají vlastní okno), takže automatické ani ruční čištění pozadí nezasáhne aktivní Edge/Discord/Teams/WebView2 okno — pouze skutečně skryté/tray aplikace. Přidán test ochrany potomků.
+- **Ověřeno:** `cargo test` 96/96, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`.
+
 ## v14.5.180 (2026-12-22)
 - **RAM Guard – bezpečnější automatické čištění aplikací na pozadí:** automatika nyní před uvolněním pozadí ověří dvousnímkové CPU vytížení (<3 %) a první neznámý vzorek přeskočí, takže nezasáhne stahování, hovory ani aktivní aplikace. Díky tomu se automatické čištění pozadí spouští dřív — už při zatížení ≥88 %, predikci ≥92 %, ≤2 GB volné nebo low-memory signálu. Ruční optimalizace zůstává bez čekání na vzorek (výslovný klik).
 - **Ověřeno:** `cargo test` 95/95, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`.
@@ -54,8 +58,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 - **Opravena chybějící proměnná `--border`:** adblock panely, AI hledač a posture dlaždice nyní mají platný neutrální okraj; adblock statistiky, doménové skupiny, AI výsledky a tlačítka nalezení dostaly stejný 3D bevel.
 - **Detail:** značka RAM GUARD dostala jemný reliéfní stín, gauge track jemný 3D prstenec, přepínače lesklý 3D knoflík, inputy a graf zapuštěný vnitřní stín.
 - **Ověřeno:** `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`, vizuální kontrola přesunu okna proti světlému pozadí.
-
-## v14.5.171 (2026-12-22)
-- **RAM Guard – zaoblené rohy okna na Windows 11:** nativní okno Tauri nyní žádá DWM o zaoblené rohy (`DWMWA_WINDOW_CORNER_PREFERENCE = DWMWCP_ROUND`) a `.glass-shell` má přesně 8px poloměr, který odpovídá systémovému zaoblení; za rohy už neprosvítá čtvercová acrylic/backdrop vrstva.
-- **RAM Guard – 3D orámování místo plochého barevného okraje:** vnější barevný accent rim byl nahrazen neutrálním vícevrstvým 3D bevel rámem (gradientní světlý okraj nahoře/vlevo, tmavý stín dole/vpravo, vrstvené vnitřní highlighty a jemný akcentní odlesk). Karty dostaly stejný 3D bevel (světlý horní highlight, tmavý spodní stín) místo plochého barevného okraje; oddělovač sidebaru je neutrální.
-- **Ověřeno:** `cargo build --release` UI, vizuální kontrola rohů proti světlému pozadí (8px DWM clip bez čtvercového acrylic rohu), `verify-fast -Area All`, `build-current.ps1` a `publish-current.ps1`.
