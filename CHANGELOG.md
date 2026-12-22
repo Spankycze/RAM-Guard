@@ -2,6 +2,12 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.176 (2026-12-22)
+- **RAM Guard – propojení optimalizace s doplňky:** varování guardu doplňků (`extension_guard_warning`) už neznamená klidový stav — AI plánovač nabídne uvolnění i při nízkém celkovém zatížení RAM, důkaz ukáže proces doplňku, PID a velikost a doporučení přidá PID.
+- **Priorita při automatickém čištění:** proces označený guardem doplňků má dvojnásobnou prioritu v dávce a je zahrnut i tehdy, když by ho filtr fokusovaného prohlížeče přeskočil (stále platí CPU idle limit a práh uvolnění); při přetížení se uvolní dřív než běžné taby.
+- **Doporučení pro velký počet doplňků:** AI upozorní při ≥20 zapnutých doplňcích napříč prohlížeči na vypnutí nepoužívaných.
+- **Ověřeno:** `cargo test` 95/95, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`.
+
 ## v14.5.175 (2026-12-22)
 - **RAM Guard – zpětná vazba ručního čištění:** výsledek ruční optimalizace se nyní zapisuje i do živého stavu (`manual_result`), takže se hned zobrazí v UI pod tlačítkem (dříve jen v registru a tray notifikaci); počítají se skutečně uvolněné procesy.
 - **RAM Guard – leak při nízkém zatížení:** ruční optimalizace už neodmítne kliknutí, pokud Leak Radar hlásí rostoucí proces i při nízkém celkovém zatížení RAM (srovnáno s plánovačem, který plán nabízel).
@@ -50,6 +56,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
 ## v14.5.167 (2026-12-20)
 - **Kick Flow – doladěné Liquid Glass vzhledy:** upravené výchozí hodnoty surface/panel/card/blur/sat, vrstevnaté radiální backdropy motivů, samostatný `subBtn` styl pro subscribe tlačítka (`data-testid=sub-button`, `aria-label subscribe|odebírat`) a tónovaný VerifiedBadge.
-
-## v14.5.166 (2026-12-20)
-- **Kick Flow – GPU Saver cílí přesněji:** místo plošného vypínání pozadí `.rg-panel` nyní styluje `.rg-hud` (`background:#0b1116!important`) a `.rgpf`.
