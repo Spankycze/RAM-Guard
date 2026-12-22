@@ -2,6 +2,13 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.175 (2026-12-22)
+- **RAM Guard – zpětná vazba ručního čištění:** výsledek ruční optimalizace se nyní zapisuje i do živého stavu (`manual_result`), takže se hned zobrazí v UI pod tlačítkem (dříve jen v registru a tray notifikaci); počítají se skutečně uvolněné procesy.
+- **RAM Guard – leak při nízkém zatížení:** ruční optimalizace už neodmítne kliknutí, pokud Leak Radar hlásí rostoucí proces i při nízkém celkovém zatížení RAM (srovnáno s plánovačem, který plán nabízel).
+- **AI Plánovač – průhlednější důkaz:** místo obecného největšího procesu ukazuje nečinné procesy po prohlížečích (Chrome / Firefox) a jejich uvolnitelnou paměť.
+- **Demo režim:** doplněna ukázková data AI plánovače a samooptimalizace, takže i samostatné UI ukazuje reálné hodnoty místo výchozích.
+- **Ověřeno:** `cargo test` 94/94, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`.
+
 ## v14.5.174 (2026-12-22)
 - **RAM Guard – chytřejší AI plánovač a samooptimalizace:** studený start už neblokuje automatiku (efektivní důvěra 72–74 % při silném tlaku), odhad úspory se učí z `benefit EMA`, penalizuje refault a neúspěšné série; skóre zdraví zohledňuje refault a neefektivitu, doporučení přidávají rostoucí trend/predikci a vypnutou automatiku.
 - **RAM Guard – důkladnější čištění RAM:** ruční optimalizace uvolní až 8 největších nečinných procesů prohlížečů (dříve 3), práh 16 MB místo 24 MB, plán lze aplikovat už od 32 % zatížení (srovnáno s plánovačem), rozšířený seznam bezpečných aplikací na pozadí (Vivaldi, Telegram, WhatsApp, Signal) a počítají se jen skutečně uvolněné procesy.
@@ -46,6 +53,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
 ## v14.5.166 (2026-12-20)
 - **Kick Flow – GPU Saver cílí přesněji:** místo plošného vypínání pozadí `.rg-panel` nyní styluje `.rg-hud` (`background:#0b1116!important`) a `.rgpf`.
-
-## v14.5.165 (2026-12-20)
-- **Kick Flow – úklid motivů:** odebrány skiny Metro 2039 a Cyberpunk (včetně `web_accessible_resources` `assets/metro2039-bg.webp`, backdrops a metro CSS), zrušena vynucená pozadí dialogů/menu a GPU Saver už neforceuje pozadí `.rg-panel`.
