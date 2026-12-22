@@ -2,6 +2,13 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.174 (2026-12-22)
+- **RAM Guard – chytřejší AI plánovač a samooptimalizace:** studený start už neblokuje automatiku (efektivní důvěra 72–74 % při silném tlaku), odhad úspory se učí z `benefit EMA`, penalizuje refault a neúspěšné série; skóre zdraví zohledňuje refault a neefektivitu, doporučení přidávají rostoucí trend/predikci a vypnutou automatiku.
+- **RAM Guard – důkladnější čištění RAM:** ruční optimalizace uvolní až 8 největších nečinných procesů prohlížečů (dříve 3), práh 16 MB místo 24 MB, plán lze aplikovat už od 32 % zatížení (srovnáno s plánovačem), rozšířený seznam bezpečných aplikací na pozadí (Vivaldi, Telegram, WhatsApp, Signal) a počítají se jen skutečně uvolněné procesy.
+- **RAM Guard – automatická údržba:** při zaměřeném prohlížeči se automatika nově stará o nečinné taby druhého prohlížeče na pozadí (fokusovaný prohlížeč nechá být, dokud není tlak urgentní: ≥ 90 %, predikce ≥ 94 %, ≤ 2 GB volné nebo low-memory signál), dávka až 10 procesů (dříve 6) a při silném tlaku automaticky uklidí až 6 bezpečných aplikací na pozadí s 15minutovým cooldownem.
+- **AI hledač hostů:** parser zvládá vedle `|` i čárky, středníky, taby, ` - ` a tabulkové/adblock tvary (`||host^`), prompt zdůrazňuje méně známé trackery a telemetrii; fallback beze změny.
+- **Ověřeno:** `cargo test` 94/94, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`.
+
 ## v14.5.173 (2026-12-22)
 - **RAM Guard – doladění 3D detailů a odstranění posledních barevných rámečků:** neutrální bevel dostaly posture dlaždice na Ochraně, karta „Doplňky jsou v pořádku“, Leak Radar s varováním, nebezpečná karta v Nastavení, badge růstu procesu i tlačítko Smazat v Doplňcích; varovné/stavové stavy nesou barvu výplně a vnitřního glow, ne obrysu.
 - **Adblock statistiky bez ořezávání:** dlaždice „V seznamu / Kategorie / Výjimky / Verze seznamu“ mají upravené odsazení a velikost písma, takže se plně vejde i datum „22. 12. 2026“.
@@ -42,6 +49,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
 ## v14.5.165 (2026-12-20)
 - **Kick Flow – úklid motivů:** odebrány skiny Metro 2039 a Cyberpunk (včetně `web_accessible_resources` `assets/metro2039-bg.webp`, backdrops a metro CSS), zrušena vynucená pozadí dialogů/menu a GPU Saver už neforceuje pozadí `.rg-panel`.
-
-## v14.5.164 (2026-12-20)
-- **Kick Flow – rozšířené tokeny motivů:** přidány odvozené barvy (`SKIN_RAMP_LEVELS`, `asphaltBlackAlphaLight`, `coreAlphaDark/Light`, positive/critical/caution, media/glass/neutral/inverse, focusRing, progressBar, slider, toggle, tooltip, sectionHeading, voltGreen/icedOutCyan/bowelBrown, `--color-highlight-base`) a obnoveny palety skinů.
