@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.180 (2026-12-22)
+- **RAM Guard – bezpečnější automatické čištění aplikací na pozadí:** automatika nyní před uvolněním pozadí ověří dvousnímkové CPU vytížení (<3 %) a první neznámý vzorek přeskočí, takže nezasáhne stahování, hovory ani aktivní aplikace. Díky tomu se automatické čištění pozadí spouští dřív — už při zatížení ≥88 %, predikci ≥92 %, ≤2 GB volné nebo low-memory signálu. Ruční optimalizace zůstává bez čekání na vzorek (výslovný klik).
+- **Ověřeno:** `cargo test` 95/95, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`.
+
 ## v14.5.179 (2026-12-22)
 - **RAM Guard – AI měří i neúspěšné pokusy po prohlížečích:** pokud byl Chrome/Firefox zkusmo uvolněn, ale nic neuvolnil, započítá se to jako výsledek s nízkým přínosem (dříve se takový prohlížeč nepočítal vůbec a nemohl být utlumen). Per-browser přínos kombinuje skutečně uvolněné MB (70 %) a udržení nižšího zatížení (30 %).
 - **Ruční optimalizace učí AI:** ruční čištění nyní předává výsledek do stejného 90s vyhodnocení jako automatika (`ai_pending_reclaim`), takže i kliknutí „Uvolnit paměť“ / „Provést navržený plán“ zlepšuje budoucí odhady a priority.
@@ -55,11 +59,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 - **RAM Guard – zaoblené rohy okna na Windows 11:** nativní okno Tauri nyní žádá DWM o zaoblené rohy (`DWMWA_WINDOW_CORNER_PREFERENCE = DWMWCP_ROUND`) a `.glass-shell` má přesně 8px poloměr, který odpovídá systémovému zaoblení; za rohy už neprosvítá čtvercová acrylic/backdrop vrstva.
 - **RAM Guard – 3D orámování místo plochého barevného okraje:** vnější barevný accent rim byl nahrazen neutrálním vícevrstvým 3D bevel rámem (gradientní světlý okraj nahoře/vlevo, tmavý stín dole/vpravo, vrstvené vnitřní highlighty a jemný akcentní odlesk). Karty dostaly stejný 3D bevel (světlý horní highlight, tmavý spodní stín) místo plochého barevného okraje; oddělovač sidebaru je neutrální.
 - **Ověřeno:** `cargo build --release` UI, vizuální kontrola rohů proti světlému pozadí (8px DWM clip bez čtvercového acrylic rohu), `verify-fast -Area All`, `build-current.ps1` a `publish-current.ps1`.
-
-## v14.5.170 (2026-12-22)
-- **Kick Flow – čistší chat input:** odebrán focus glow na `[data-testid='chat-input']:focus` z verze 14.5.169; chat input tak zůstává bez vynuceného zvýraznění.
-- **RAM Guard – rozšířený version gate:** `Assert-ReleaseVersion.ps1` nově kontroluje i `rust-runtime/Cargo.toml`, `ui-tauri/src-tauri/Cargo.toml`, root balíčky v obou `Cargo.lock`, `tauri.conf.json`, aktuální heading v `CHANGELOG.md` a v samostatné fázi `Publish` také SHA-256 pin instalátoru v `install-run-latest.ps1`. Stejná kontrola běží v GitHub Actions (`addon-checks.yml`).
-- **RAM Guard – HOSTS blokování rozšířeno na 380 domén:** do seznamu bylo přidáno 21 ověřených hostů (Windows/Visual Studio telemetrie a reklamní/trackingové sítě), `LIST_VERSION` je `Spanky HOSTS 2026-12-22`. Záložní AI seznam `FALLBACK` byl přepsán na 22 nových ověřených hostů (New Relic, Adobe, AdRoll, FullStory, Heap, Optimizely, Crazy Egg, Mouseflow, Lucky Orange, IAS, DoubleVerify, Mixpanel, Segment, MGID, Revcontent, Snapchat, Reddit Ads, Pinterest, LinkedIn Ads).
-- **RAM Guard – UI zátěž při otevřeném okně:** nekonečná animace `chart-end-pulse` uvnitř filtrovaného SVG grafu nutila WebView2 GPU proces překreslovat graf každým snímkem; odstraněny i nekonečné animace náhledů motivů, rAF animace procent RAM, tween grafu/sparkline při každém pollu a CSS přechody u telemetrických hodnot (gauge, pruhy, marker). Živě aktualizované UI nyní spotřebuje ~1 % jednoho jádra (měřeno na měnícím se stavu; dříve 30–60 %), polling zůstává 2500 ms.
-- **RAM Guard – frameworky a nástroje aktualizovány:** Tauri 2.13.1, tauri-build 2.8.1, window-vibrancy 0.8.1 (sjednoceno s Tauri), aktualizované Cargo závislosti; npm `@biomejs/biome` 2.6.11 (migrovaná konfigurace), `jsdom` 31.3.0, `lucide-static` 1.95.0, `motion` 15.0.3 (oprava neplatné 14.5.1), `playwright` 1.66.1, `three` 0.188.0; `verify-fast.ps1` sjednocen na `py -3.15` (odpovídá `build-current.ps1`).
-- **Ověřeno:** cargo check, cargo test, biome lint, verify-fast -Area All, build-current.ps1 a publish-current.ps1.
