@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.186 (2026-12-22)
+- **RAM Guard – UI polish:** liché seznamy přepínačů (Tweaky, Aplikace a notifikace v Nastavení) vyplní posledním řádkem celou šířku, takže v mřížce nezůstává prázdné místo; selecty mají hover zvýraznění a jejich rozevírací nabídka používá barvy motivu místo pevné modré.
+- **Ověřeno:** `cargo test` 98/98, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`, Playwright vizuální audit 10 stran + i18n audit (CS/EN/DE/SK).
+
 ## v14.5.185 (2026-12-22)
 - **RAM Guard – UI polish:** dlaždice „Volná paměť“ už neláme jednotku na druhý řádek (18,20 GB na jednom řádku); zakázaná tlačítka jsou zřetelně ztlumená a bez hover efektu; sjednocen hover přepínačů v segmentových přepínačích a jemné nadzvednutí karet motivů; opraveny drobné ořezané popisky v adblock hlavičce pro němčinu a slovenštinu.
 - **Ověřeno:** `cargo test` 98/98, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`, vizuální Playwright audit všech 10 stran a i18n audit (CS/EN/DE/SK).
@@ -40,10 +44,4 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 ## v14.5.177 (2026-12-22)
 - **RAM Guard – AI se učí efektivitu po prohlížečích:** výsledky uvolnění se nově evidují zvlášť pro Chrome a Firefox (počty výsledků + benefit EMA v registru). Odhad uvolnění v plánovači násobí nečinnou paměť každého prohlížeče jeho vlastní úspěšností, takže opakovaně málo výnosné čištění jednoho prohlížeče sníží odhad a AI se zaměří na to, co reálně pomáhá.
 - **Přesnější učení:** globální refault penalizace, neefektivní série a celkový benefit EMA zůstávají; zásahy jen do aplikací na pozadí se do statistik prohlížečů nepočítají.
-- **Ověřeno:** `cargo test` 95/95, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`.
-
-## v14.5.176 (2026-12-22)
-- **RAM Guard – propojení optimalizace s doplňky:** varování guardu doplňků (`extension_guard_warning`) už neznamená klidový stav — AI plánovač nabídne uvolnění i při nízkém celkovém zatížení RAM, důkaz ukáže proces doplňku, PID a velikost a doporučení přidá PID.
-- **Priorita při automatickém čištění:** proces označený guardem doplňků má dvojnásobnou prioritu v dávce a je zahrnut i tehdy, když by ho filtr fokusovaného prohlížeče přeskočil (stále platí CPU idle limit a práh uvolnění); při přetížení se uvolní dřív než běžné taby.
-- **Doporučení pro velký počet doplňků:** AI upozorní při ≥20 zapnutých doplňcích napříč prohlížeči na vypnutí nepoužívaných.
 - **Ověřeno:** `cargo test` 95/95, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`.
