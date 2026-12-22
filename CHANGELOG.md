@@ -2,6 +2,12 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.178 (2026-12-22)
+- **RAM Guard – AI samooptimalizace řídí automatické čištění:** per-browser benefit EMA nyní ovlivňuje pořadí kandidátů (váha pracovního setu dle úspěšnosti prohlížeče) a při ≥3 výsledcích s benefitem <25 % se daný prohlížeč v automatice přestane čistit, dokud není urgentní tlak (≥95 % RAM, predikce ≥98 %, ≤1 GB volné nebo low-memory signál).
+- **Leak Radar a guard doplňků v prioritě:** procesy hlášené Leak Radarem mají nyní stejnou 2× prioritu jako proces označený guardem doplňků.
+- **UI AI přehled:** opraveno zobrazení průměrného přínosu EMA (0,74 se nyní zobrazí jako 74 %, dříve chybně 0,7 %); přidány řádky „Účinnost uvolnění – Chrome / Firefox“ s překlady do EN/DE/SK a demo hodnotami.
+- **Ověřeno:** `cargo test` 95/95, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`.
+
 ## v14.5.177 (2026-12-22)
 - **RAM Guard – AI se učí efektivitu po prohlížečích:** výsledky uvolnění se nově evidují zvlášť pro Chrome a Firefox (počty výsledků + benefit EMA v registru). Odhad uvolnění v plánovači násobí nečinnou paměť každého prohlížeče jeho vlastní úspěšností, takže opakovaně málo výnosné čištění jednoho prohlížeče sníží odhad a AI se zaměří na to, co reálně pomáhá.
 - **Přesnější učení:** globální refault penalizace, neefektivní série a celkový benefit EMA zůstávají; zásahy jen do aplikací na pozadí se do statistik prohlížečů nepočítají.
@@ -55,6 +61,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
 ## v14.5.169 (2026-12-20)
 - **Kick Flow – výkon a méně DOM práce:** Kick Flow Plus neparsuje zprávy ani neskenuje odkazy, když jsou příslušné featury vypnuté; znovu používá chat observer, dokud je připojený, a resetuje ho na SPA route. Kick More sloučil dva MutationObservery do jednoho `rgKickExtrasObserver`. Kick Settings místo drahého `div:has(>input[type=search])` styluje `input[type=search]` přímo, `*` scrollbar pravidla omezil na kontejner a v cookie banerech odebral široké `span, div` a `*` selektory; řádkové zpracování čte message/author/emotes jen pro zapnuté featury. Přidán focus glow na `[data-testid='chat-input']:focus`.
-
-## v14.5.168 (2026-12-20)
-- **Kick Flow – rychlejší přepínání motivů:** zachováno explicitní `off`, přeskočeny duplicitní inline zápisy tokenů, když je `#rg-kick-skin` načtený; `appliedSkinId` se drží v `skinCurrent` a odebrána redundantní border/shadow pravidla dialogů.
