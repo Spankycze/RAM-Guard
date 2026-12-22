@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.188 (2026-12-22)
+- **RAM Guard – UI polish:** malé dlaždice (Volná paměť / Uvolněno / Predikce, inventář doplňků, statistiky adblocku) mají stejný jemný hover efekt jako ostatní karty; výběr textu používá barvu aktuálního motivu.
+- **Ověřeno:** `cargo test` 98/98, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`, Playwright vizuální audit 10 stran + i18n audit (CS/EN/DE/SK).
+
 ## v14.5.187 (2026-12-22)
 - **RAM Guard – UI polish:** toast a tooltip grafu nyní používají barvy aktuálního motivu (žádný pevný modrý podklad) a toast se zobrazuje vždy nad modály; aktivní karta motivu má zvýrazněný rámeček barevného vzorníku, takže je výběr motivu jasně vidět.
 - **Ověřeno:** `cargo test` 98/98, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`, Playwright vizuální audit 10 stran + i18n audit (CS/EN/DE/SK).
@@ -37,10 +41,4 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 ## v14.5.179 (2026-12-22)
 - **RAM Guard – AI měří i neúspěšné pokusy po prohlížečích:** pokud byl Chrome/Firefox zkusmo uvolněn, ale nic neuvolnil, započítá se to jako výsledek s nízkým přínosem (dříve se takový prohlížeč nepočítal vůbec a nemohl být utlumen). Per-browser přínos kombinuje skutečně uvolněné MB (70 %) a udržení nižšího zatížení (30 %).
 - **Ruční optimalizace učí AI:** ruční čištění nyní předává výsledek do stejného 90s vyhodnocení jako automatika (`ai_pending_reclaim`), takže i kliknutí „Uvolnit paměť“ / „Provést navržený plán“ zlepšuje budoucí odhady a priority.
-- **Ověřeno:** `cargo test` 95/95, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`.
-
-## v14.5.178 (2026-12-22)
-- **RAM Guard – AI samooptimalizace řídí automatické čištění:** per-browser benefit EMA nyní ovlivňuje pořadí kandidátů (váha pracovního setu dle úspěšnosti prohlížeče) a při ≥3 výsledcích s benefitem <25 % se daný prohlížeč v automatice přestane čistit, dokud není urgentní tlak (≥95 % RAM, predikce ≥98 %, ≤1 GB volné nebo low-memory signál).
-- **Leak Radar a guard doplňků v prioritě:** procesy hlášené Leak Radarem mají nyní stejnou 2× prioritu jako proces označený guardem doplňků.
-- **UI AI přehled:** opraveno zobrazení průměrného přínosu EMA (0,74 se nyní zobrazí jako 74 %, dříve chybně 0,7 %); přidány řádky „Účinnost uvolnění – Chrome / Firefox“ s překlady do EN/DE/SK a demo hodnotami.
 - **Ověřeno:** `cargo test` 95/95, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`.
