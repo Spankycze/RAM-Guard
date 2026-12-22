@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.184 (2026-12-22)
+- **RAM Guard – „Co je nového“ i ručně v Nastavení:** v Nastavení přibylo tlačítko „Co je nového“, které kdykoli otevře stejný popup s poznámkami k aktuální verzi (i po zavření jednorázového popupu). Text pod titulkem se přizpůsobí ručnímu zobrazení; v demu se tlačítko nezobrazuje. Řádek aktualizací se při třech tlačítkách zalomí přehledně na další řádek.
+- **Ověřeno:** `cargo test` 98/98, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`, Playwright scénář auto/manuál/Esc/demo.
+
 ## v14.5.183 (2026-12-22)
 - **RAM Guard – popup „Co je nového“ ve stylu aplikace:** karta popupu je nyní skutečné průsvitné tmavé sklo — backdrop blur podle glass režimu (liquid 22px), průsvitné gradientní pozadí s theme akcentem, 3D carved rim (světlý highlight nahoře/vlevo, tmavý stín dole/vpravo), jemný horní odlesk a skleněné dlaždice changelogu; overlay už aplikaci plošně neztmavuje, jen jemně.
 - **Ověřeno:** `cargo test` 98/98, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`, vizuální kontrola přes Playwright.
@@ -45,11 +49,4 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 - **RAM Guard – leak při nízkém zatížení:** ruční optimalizace už neodmítne kliknutí, pokud Leak Radar hlásí rostoucí proces i při nízkém celkovém zatížení RAM (srovnáno s plánovačem, který plán nabízel).
 - **AI Plánovač – průhlednější důkaz:** místo obecného největšího procesu ukazuje nečinné procesy po prohlížečích (Chrome / Firefox) a jejich uvolnitelnou paměť.
 - **Demo režim:** doplněna ukázková data AI plánovače a samooptimalizace, takže i samostatné UI ukazuje reálné hodnoty místo výchozích.
-- **Ověřeno:** `cargo test` 94/94, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`.
-
-## v14.5.174 (2026-12-22)
-- **RAM Guard – chytřejší AI plánovač a samooptimalizace:** studený start už neblokuje automatiku (efektivní důvěra 72–74 % při silném tlaku), odhad úspory se učí z `benefit EMA`, penalizuje refault a neúspěšné série; skóre zdraví zohledňuje refault a neefektivitu, doporučení přidávají rostoucí trend/predikci a vypnutou automatiku.
-- **RAM Guard – důkladnější čištění RAM:** ruční optimalizace uvolní až 8 největších nečinných procesů prohlížečů (dříve 3), práh 16 MB místo 24 MB, plán lze aplikovat už od 32 % zatížení (srovnáno s plánovačem), rozšířený seznam bezpečných aplikací na pozadí (Vivaldi, Telegram, WhatsApp, Signal) a počítají se jen skutečně uvolněné procesy.
-- **RAM Guard – automatická údržba:** při zaměřeném prohlížeči se automatika nově stará o nečinné taby druhého prohlížeče na pozadí (fokusovaný prohlížeč nechá být, dokud není tlak urgentní: ≥ 90 %, predikce ≥ 94 %, ≤ 2 GB volné nebo low-memory signál), dávka až 10 procesů (dříve 6) a při silném tlaku automaticky uklidí až 6 bezpečných aplikací na pozadí s 15minutovým cooldownem.
-- **AI hledač hostů:** parser zvládá vedle `|` i čárky, středníky, taby, ` - ` a tabulkové/adblock tvary (`||host^`), prompt zdůrazňuje méně známé trackery a telemetrii; fallback beze změny.
 - **Ověřeno:** `cargo test` 94/94, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`.
