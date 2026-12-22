@@ -2,6 +2,11 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.179 (2026-12-22)
+- **RAM Guard – AI měří i neúspěšné pokusy po prohlížečích:** pokud byl Chrome/Firefox zkusmo uvolněn, ale nic neuvolnil, započítá se to jako výsledek s nízkým přínosem (dříve se takový prohlížeč nepočítal vůbec a nemohl být utlumen). Per-browser přínos kombinuje skutečně uvolněné MB (70 %) a udržení nižšího zatížení (30 %).
+- **Ruční optimalizace učí AI:** ruční čištění nyní předává výsledek do stejného 90s vyhodnocení jako automatika (`ai_pending_reclaim`), takže i kliknutí „Uvolnit paměť“ / „Provést navržený plán“ zlepšuje budoucí odhady a priority.
+- **Ověřeno:** `cargo test` 95/95, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`.
+
 ## v14.5.178 (2026-12-22)
 - **RAM Guard – AI samooptimalizace řídí automatické čištění:** per-browser benefit EMA nyní ovlivňuje pořadí kandidátů (váha pracovního setu dle úspěšnosti prohlížeče) a při ≥3 výsledcích s benefitem <25 % se daný prohlížeč v automatice přestane čistit, dokud není urgentní tlak (≥95 % RAM, predikce ≥98 %, ≤1 GB volné nebo low-memory signál).
 - **Leak Radar a guard doplňků v prioritě:** procesy hlášené Leak Radarem mají nyní stejnou 2× prioritu jako proces označený guardem doplňků.
@@ -58,6 +63,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 - **RAM Guard – UI zátěž při otevřeném okně:** nekonečná animace `chart-end-pulse` uvnitř filtrovaného SVG grafu nutila WebView2 GPU proces překreslovat graf každým snímkem; odstraněny i nekonečné animace náhledů motivů, rAF animace procent RAM, tween grafu/sparkline při každém pollu a CSS přechody u telemetrických hodnot (gauge, pruhy, marker). Živě aktualizované UI nyní spotřebuje ~1 % jednoho jádra (měřeno na měnícím se stavu; dříve 30–60 %), polling zůstává 2500 ms.
 - **RAM Guard – frameworky a nástroje aktualizovány:** Tauri 2.13.1, tauri-build 2.8.1, window-vibrancy 0.8.1 (sjednoceno s Tauri), aktualizované Cargo závislosti; npm `@biomejs/biome` 2.6.11 (migrovaná konfigurace), `jsdom` 31.3.0, `lucide-static` 1.95.0, `motion` 15.0.3 (oprava neplatné 14.5.1), `playwright` 1.66.1, `three` 0.188.0; `verify-fast.ps1` sjednocen na `py -3.15` (odpovídá `build-current.ps1`).
 - **Ověřeno:** cargo check, cargo test, biome lint, verify-fast -Area All, build-current.ps1 a publish-current.ps1.
-
-## v14.5.169 (2026-12-20)
-- **Kick Flow – výkon a méně DOM práce:** Kick Flow Plus neparsuje zprávy ani neskenuje odkazy, když jsou příslušné featury vypnuté; znovu používá chat observer, dokud je připojený, a resetuje ho na SPA route. Kick More sloučil dva MutationObservery do jednoho `rgKickExtrasObserver`. Kick Settings místo drahého `div:has(>input[type=search])` styluje `input[type=search]` přímo, `*` scrollbar pravidla omezil na kontejner a v cookie banerech odebral široké `span, div` a `*` selektory; řádkové zpracování čte message/author/emotes jen pro zapnuté featury. Přidán focus glow na `[data-testid='chat-input']:focus`.
