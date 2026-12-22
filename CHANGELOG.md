@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.185 (2026-12-22)
+- **RAM Guard – UI polish:** dlaždice „Volná paměť“ už neláme jednotku na druhý řádek (18,20 GB na jednom řádku); zakázaná tlačítka jsou zřetelně ztlumená a bez hover efektu; sjednocen hover přepínačů v segmentových přepínačích a jemné nadzvednutí karet motivů; opraveny drobné ořezané popisky v adblock hlavičce pro němčinu a slovenštinu.
+- **Ověřeno:** `cargo test` 98/98, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`, vizuální Playwright audit všech 10 stran a i18n audit (CS/EN/DE/SK).
+
 ## v14.5.184 (2026-12-22)
 - **RAM Guard – „Co je nového“ i ručně v Nastavení:** v Nastavení přibylo tlačítko „Co je nového“, které kdykoli otevře stejný popup s poznámkami k aktuální verzi (i po zavření jednorázového popupu). Text pod titulkem se přizpůsobí ručnímu zobrazení; v demu se tlačítko nezobrazuje. Řádek aktualizací se při třech tlačítkách zalomí přehledně na další řádek.
 - **Ověřeno:** `cargo test` 98/98, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`, Playwright scénář auto/manuál/Esc/demo.
@@ -43,10 +47,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 - **Priorita při automatickém čištění:** proces označený guardem doplňků má dvojnásobnou prioritu v dávce a je zahrnut i tehdy, když by ho filtr fokusovaného prohlížeče přeskočil (stále platí CPU idle limit a práh uvolnění); při přetížení se uvolní dřív než běžné taby.
 - **Doporučení pro velký počet doplňků:** AI upozorní při ≥20 zapnutých doplňcích napříč prohlížeči na vypnutí nepoužívaných.
 - **Ověřeno:** `cargo test` 95/95, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`.
-
-## v14.5.175 (2026-12-22)
-- **RAM Guard – zpětná vazba ručního čištění:** výsledek ruční optimalizace se nyní zapisuje i do živého stavu (`manual_result`), takže se hned zobrazí v UI pod tlačítkem (dříve jen v registru a tray notifikaci); počítají se skutečně uvolněné procesy.
-- **RAM Guard – leak při nízkém zatížení:** ruční optimalizace už neodmítne kliknutí, pokud Leak Radar hlásí rostoucí proces i při nízkém celkovém zatížení RAM (srovnáno s plánovačem, který plán nabízel).
-- **AI Plánovač – průhlednější důkaz:** místo obecného největšího procesu ukazuje nečinné procesy po prohlížečích (Chrome / Firefox) a jejich uvolnitelnou paměť.
-- **Demo režim:** doplněna ukázková data AI plánovače a samooptimalizace, takže i samostatné UI ukazuje reálné hodnoty místo výchozích.
-- **Ověřeno:** `cargo test` 94/94, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`.
