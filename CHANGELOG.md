@@ -2,6 +2,12 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.173 (2026-12-22)
+- **RAM Guard – doladění 3D detailů a odstranění posledních barevných rámečků:** neutrální bevel dostaly posture dlaždice na Ochraně, karta „Doplňky jsou v pořádku“, Leak Radar s varováním, nebezpečná karta v Nastavení, badge růstu procesu i tlačítko Smazat v Doplňcích; varovné/stavové stavy nesou barvu výplně a vnitřního glow, ne obrysu.
+- **Adblock statistiky bez ořezávání:** dlaždice „V seznamu / Kategorie / Výjimky / Verze seznamu“ mají upravené odsazení a velikost písma, takže se plně vejde i datum „22. 12. 2026“.
+- **3D progress prvky:** alokační ribbon, pressure bar s lesklým markerem, CPU/proces/inventář tracks a adblock statistiky mají zapuštěné drážky a highlighty.
+- **Ověřeno:** `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`, Playwright audit všech 10 stránek (0 přetečených textů, 0 barevných rámečků kromě stavových indikátorů), vizuální kontrola.
+
 ## v14.5.172 (2026-12-22)
 - **RAM Guard – 3D bevel polish celého UI:** sjednocený neutrální 3D systém (světlý highlight nahoře/vlevo, tmavý stín dole/vpravo, jemný odlesk) pro karty, dlaždice, řádky přepínačů, tlačítka, segmentované ovladače, přepínače, odznaky, inputy, scrollbar, toast a aktualizační lištu.
 - **Pryč s plochými barevnými rámečky:** aktivní navigační pilulka, stavový štítek, theme karty, badge a tlačítka už nemají barevný obrys; barvu nese výplň/glow a okraj je neutrální se 3D bevel efektem. Karty na hover mají neutrální zvýraznění místo accent rámečku.
@@ -39,6 +45,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
 ## v14.5.164 (2026-12-20)
 - **Kick Flow – rozšířené tokeny motivů:** přidány odvozené barvy (`SKIN_RAMP_LEVELS`, `asphaltBlackAlphaLight`, `coreAlphaDark/Light`, positive/critical/caution, media/glass/neutral/inverse, focusRing, progressBar, slider, toggle, tooltip, sectionHeading, voltGreen/icedOutCyan/bowelBrown, `--color-highlight-base`) a obnoveny palety skinů.
-
-## v14.5.163 (2026-12-20)
-- **Kick Flow – interní build 14.5.163:** aktualizován manifest a připravena verzovací řada pro následné úpravy motivů a výkonu.
