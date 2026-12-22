@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.182 (2026-12-22)
+- **RAM Guard – popup „Co je nového“ po aktualizaci:** po instalaci nové verze se při prvním otevření UI zobrazí krátký popup ve stylu aplikace s changelogem aktuální verze (vestavěný `CHANGELOG.md` v runtime, max 6 bodů). Zavře se tlačítkem Rozumím, křížkem, kliknutím mimo nebo Esc; verze se uloží do localStorage, takže se popup zobrazí jen jednou po každé aktualizaci.
+- **Ověřeno:** `cargo test` 98/98, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`.
+
 ## v14.5.181 (2026-12-22)
 - **RAM Guard – bezpečnost čištění aplikací na pozadí:** ochrana nyní zahrnuje celý procesní strom fokusované a viditelné aplikace (renderery a WebView2 děti nemají vlastní okno), takže automatické ani ruční čištění pozadí nezasáhne aktivní Edge/Discord/Teams/WebView2 okno — pouze skutečně skryté/tray aplikace. Přidán test ochrany potomků.
 - **Ověřeno:** `cargo test` 96/96, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`.
@@ -51,10 +55,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 - **Adblock statistiky bez ořezávání:** dlaždice „V seznamu / Kategorie / Výjimky / Verze seznamu“ mají upravené odsazení a velikost písma, takže se plně vejde i datum „22. 12. 2026“.
 - **3D progress prvky:** alokační ribbon, pressure bar s lesklým markerem, CPU/proces/inventář tracks a adblock statistiky mají zapuštěné drážky a highlighty.
 - **Ověřeno:** `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`, Playwright audit všech 10 stránek (0 přetečených textů, 0 barevných rámečků kromě stavových indikátorů), vizuální kontrola.
-
-## v14.5.172 (2026-12-22)
-- **RAM Guard – 3D bevel polish celého UI:** sjednocený neutrální 3D systém (světlý highlight nahoře/vlevo, tmavý stín dole/vpravo, jemný odlesk) pro karty, dlaždice, řádky přepínačů, tlačítka, segmentované ovladače, přepínače, odznaky, inputy, scrollbar, toast a aktualizační lištu.
-- **Pryč s plochými barevnými rámečky:** aktivní navigační pilulka, stavový štítek, theme karty, badge a tlačítka už nemají barevný obrys; barvu nese výplň/glow a okraj je neutrální se 3D bevel efektem. Karty na hover mají neutrální zvýraznění místo accent rámečku.
-- **Opravena chybějící proměnná `--border`:** adblock panely, AI hledač a posture dlaždice nyní mají platný neutrální okraj; adblock statistiky, doménové skupiny, AI výsledky a tlačítka nalezení dostaly stejný 3D bevel.
-- **Detail:** značka RAM GUARD dostala jemný reliéfní stín, gauge track jemný 3D prstenec, přepínače lesklý 3D knoflík, inputy a graf zapuštěný vnitřní stín.
-- **Ověřeno:** `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`, vizuální kontrola přesunu okna proti světlému pozadí.
