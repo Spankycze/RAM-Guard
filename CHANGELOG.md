@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.190 (2026-12-23)
+- **RAM Guard – UI polish:** pryč s bílým rámováním okna — Windows 11 už kolem průhledného okna nekreslí světlý 1px DWM obrys a vnější skořápka má místo bílé linky dokola jen jemný odlesk vlevo nahoře a tmavou hloubku vpravo dole.
+- **Ověřeno:** `cargo test` 98/98, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`, vizuální kontrola okna (bez bílého rámu).
+
 ## v14.5.189 (2026-12-22)
 - **RAM Guard – UI polish:** stránka Optimalizace přeuspořádána pro lepší vyvážení — „Všichni strážci“ a „AI Plánovač uvolnění“ jsou nahoře vedle sebe a „Sebe-optimalizace AI“ je samostatná karta přes celou šířku ve dvousloupcové mřížce statistik; zmizel prázdný spodní prostor levé karty a přehled je kratší a čitelnější.
 - **Ověřeno:** `cargo test` 98/98, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`, Playwright vizuální audit 10 stran + i18n audit (CS/EN/DE/SK).
@@ -37,7 +41,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 ## v14.5.181 (2026-12-22)
 - **RAM Guard – bezpečnost čištění aplikací na pozadí:** ochrana nyní zahrnuje celý procesní strom fokusované a viditelné aplikace (renderery a WebView2 děti nemají vlastní okno), takže automatické ani ruční čištění pozadí nezasáhne aktivní Edge/Discord/Teams/WebView2 okno — pouze skutečně skryté/tray aplikace. Přidán test ochrany potomků.
 - **Ověřeno:** `cargo test` 96/96, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`.
-
-## v14.5.180 (2026-12-22)
-- **RAM Guard – bezpečnější automatické čištění aplikací na pozadí:** automatika nyní před uvolněním pozadí ověří dvousnímkové CPU vytížení (<3 %) a první neznámý vzorek přeskočí, takže nezasáhne stahování, hovory ani aktivní aplikace. Díky tomu se automatické čištění pozadí spouští dřív — už při zatížení ≥88 %, predikci ≥92 %, ≤2 GB volné nebo low-memory signálu. Ruční optimalizace zůstává bez čekání na vzorek (výslovný klik).
-- **Ověřeno:** `cargo test` 95/95, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`.
