@@ -2,6 +2,14 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.198 (2026-12-23)
+- **RAM Guard – úklid periodického Restart Manager skenu:** holder scan otevřených souborů relací prohlížečů (RmStartSession/RmRegisterResources/RmGetList, nejdražší periodická operace) už neběží každých 15 s, ale každých 60 s; okamžitý scan při novém untrusted/user-writable procesu zůstává. Nativní procesní snapshot přes NtQuerySystemInformation s jedním reuse bufferem 512 KiB (místo dvou velkých dotazů za tik) + bez alokací v session scanu.
+- **Ověřeno (A/B):** 3×20 s okna běžícího runtime po ustálení: klidová spotřeba CPU klesla z ~2,06 % jednoho jádra (14.5.194) na 0,16–0,94 % (průměr ~0,50 %, zhruba −75 %); pracovní sada zůstává ~18 MB, thready/handly bez růstu. cargo test 99/99, build-current.ps1, publish-current.ps1.
+
+## v14.5.197 (2026-12-23)
+- **RAM Guard – výkon guard smyček:** monitor a session/extension guard už na každém tiku (3 s / 1,5 s) nevolají `CreateToolhelp32Snapshot` + `OpenProcess`/`GetProcessTimes`/`GetProcessMemoryInfo` pro každý prohlížečový proces. Procesní data (název, parent, časy, working set, private bytes) čtou jedním `NtQuerySystemInformation(SystemProcessInformation)` a handle otevírají jen při prvním ověření cesty/role (cache); session guard navíc nealokuje `String` pro každý proces při každém scanu. Fallback na původní Toolhelp cestu zůstává, pokud nativní dotaz selže.
+- **Ověřeno:** A/B měření běžícího runtime před/po (viz handoff), cargo test 99/99, verify-fast -Area Kick, build-current.ps1, publish-current.ps1.
+
 ## v14.5.194 (2026-12-23)
 - **Kick Flow – sklo video popupu:** panel „Nastavení obrazu“ má stejné průhledné sklo jako Nastavení a Shazam (stejný gradient, backdrop blur 14 px, okraj a stín), takže přes panel prosvítá přehrávané video; zůstává plovoucí ukotvený panel bez tmavého modalu/backdropu a živé změny filtrů.
 - **Ověřeno:** Kick testy 81/81, build-current.ps1, publish-current.ps1.
@@ -34,11 +42,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 ## v14.5.187 (2026-12-22)
 - **RAM Guard – UI polish:** toast a tooltip grafu nyní používají barvy aktuálního motivu (žádný pevný modrý podklad) a toast se zobrazuje vždy nad modály; aktivní karta motivu má zvýrazněný rámeček barevného vzorníku, takže je výběr motivu jasně vidět.
 - **Ověřeno:** `cargo test` 98/98, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`, Playwright vizuální audit 10 stran + i18n audit (CS/EN/DE/SK).
-
-## v14.5.186 (2026-12-22)
-- **RAM Guard – UI polish:** liché seznamy přepínačů (Tweaky, Aplikace a notifikace v Nastavení) vyplní posledním řádkem celou šířku, takže v mřížce nezůstává prázdné místo; selecty mají hover zvýraznění a jejich rozevírací nabídka používá barvy motivu místo pevné modré.
-- **Ověřeno:** `cargo test` 98/98, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`, Playwright vizuální audit 10 stran + i18n audit (CS/EN/DE/SK).
-
-## v14.5.185 (2026-12-22)
-- **RAM Guard – UI polish:** dlaždice „Volná paměť“ už neláme jednotku na druhý řádek (18,20 GB na jednom řádku); zakázaná tlačítka jsou zřetelně ztlumená a bez hover efektu; sjednocen hover přepínačů v segmentových přepínačích a jemné nadzvednutí karet motivů; opraveny drobné ořezané popisky v adblock hlavičce pro němčinu a slovenštinu.
-- **Ověřeno:** `cargo test` 98/98, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`, vizuální Playwright audit všech 10 stran a i18n audit (CS/EN/DE/SK).
