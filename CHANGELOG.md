@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.199 (2026-12-23)
+- **Kick Flow – výkon chatu:** chatové moduly už neparsují stejnou zprávu každý zvlášť. Sdílený fast-path parse autora a textu zprávy (Kick Plus, Mo'Kick funkce i statistiky) běží jednou na řádek; sdílený MutationObserver průběžně invaliduje cache a sleduje epochy změn řádků, takže periodické scany přeskakují čtení nezměněných zpráv (s 30s watchdogem a plným rescanem po změně observeru). Statistiky a rychlé funkce navíc čtou přímo poslední řádky, pokud jsou přímými potomky kontejneru, místo průchodu všech vnořených uzlů; vnořené/sparse layouty dál používají původní fallback.
+- **Kick Flow – další úspory:** dotaz na roli (moderátor/VIP/odběratel) se dělá jen při zapnutých barvách rolí, statistiky používají rychlou cestu pro běžné Kick DOM (autor + tělo zprávy) a přeskakují zbytečné ancestor dotazy u přímých řádků. Ověřeno: Kick testy 81/81; deterministický CPU-time microbench: průchod 90 řádky statistik −91 %, 56 řádky rychlých funkcí −84 %, parseRow −59 %; browser chat harness potvrdil nižší časy scanChat/parseRow bez funkčních regresí.
+
 ## v14.5.198 (2026-12-23)
 - **RAM Guard – úklid periodického Restart Manager skenu:** holder scan otevřených souborů relací prohlížečů (RmStartSession/RmRegisterResources/RmGetList, nejdražší periodická operace) už neběží každých 15 s, ale každých 60 s; okamžitý scan při novém untrusted/user-writable procesu zůstává. Nativní procesní snapshot přes NtQuerySystemInformation s jedním reuse bufferem 512 KiB (místo dvou velkých dotazů za tik) + bez alokací v session scanu.
 - **Ověřeno (A/B):** 3×20 s okna běžícího runtime po ustálení: klidová spotřeba CPU klesla z ~2,06 % jednoho jádra (14.5.194) na 0,16–0,94 % (průměr ~0,50 %, zhruba −75 %); pracovní sada zůstává ~18 MB, thready/handly bez růstu. cargo test 99/99, build-current.ps1, publish-current.ps1.
