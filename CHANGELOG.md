@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.193 (2026-12-23)
+- **Kick Flow – živý video popup „Nastavení obrazu“:** panel už není modal s tmavým rozmazaným pozadím, ale plovoucí skleněná lišta ukotvená nad tlačítkem **Obraz** přímo nad videem — video zůstává vidět a změny jasu, kontrastu, sytosti, odstínu, ostrosti i převrácení jsou vidět okamžitě na přehrávaném obraze. Přibylo obnovení jednotlivého filtru (↺ u každého slideru) i „Obnovit vše“, kompaktnější řazení podle Mo'Kick; Escape, kliknutí mimo i druhé kliknutí na Obraz panel zavře.
+- **Ověřeno:** Kick testy 81/81, živý test na kick.com (nemodální panel ukotvený nad videem, živý filtr na videu, reset jednoho filtru, reset všeho, zavření kliknutím mimo/Escape/tlačítkem, bez chyb), build-current.ps1, publish-current.ps1.
+
 ## v14.5.192 (2026-12-23)
 - **Kick Flow – nastavení obrazu:** nové skleněné okno „Nastavení obrazu“ otevírané tlačítkem **Obraz** vedle Shazamu v liště pod videem — slidery pro jas, kontrast, sytost, odstín a ostrost (SVG doostření), plus převrácení vodorovně/svisle, obnovení výchozích hodnot a ukládání jen lokálně; změny platí živě na videu.
 - **Kick Flow – opravy a přehlednost:** Shazam popup už neztrácí průhlednost při zapnuté Úspoře GPU (stejné sklo jako nastavení); nastavení má přehlednější kategorie s ikonami, jasnější popisky a štítek automatického ukládání.
@@ -38,7 +42,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 ## v14.5.184 (2026-12-22)
 - **RAM Guard – „Co je nového“ i ručně v Nastavení:** v Nastavení přibylo tlačítko „Co je nového“, které kdykoli otevře stejný popup s poznámkami k aktuální verzi (i po zavření jednorázového popupu). Text pod titulkem se přizpůsobí ručnímu zobrazení; v demu se tlačítko nezobrazuje. Řádek aktualizací se při třech tlačítkách zalomí přehledně na další řádek.
 - **Ověřeno:** `cargo test` 98/98, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`, Playwright scénář auto/manuál/Esc/demo.
-
-## v14.5.183 (2026-12-22)
-- **RAM Guard – popup „Co je nového“ ve stylu aplikace:** karta popupu je nyní skutečné průsvitné tmavé sklo — backdrop blur podle glass režimu (liquid 22px), průsvitné gradientní pozadí s theme akcentem, 3D carved rim (světlý highlight nahoře/vlevo, tmavý stín dole/vpravo), jemný horní odlesk a skleněné dlaždice changelogu; overlay už aplikaci plošně neztmavuje, jen jemně.
-- **Ověřeno:** `cargo test` 98/98, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`, vizuální kontrola přes Playwright.
