@@ -2,6 +2,11 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.192 (2026-12-23)
+- **Kick Flow – nastavení obrazu:** nové skleněné okno „Nastavení obrazu“ otevírané tlačítkem **Obraz** vedle Shazamu v liště pod videem — slidery pro jas, kontrast, sytost, odstín a ostrost (SVG doostření), plus převrácení vodorovně/svisle, obnovení výchozích hodnot a ukládání jen lokálně; změny platí živě na videu.
+- **Kick Flow – opravy a přehlednost:** Shazam popup už neztrácí průhlednost při zapnuté Úspoře GPU (stejné sklo jako nastavení); nastavení má přehlednější kategorie s ikonami, jasnější popisky a štítek automatického ukládání.
+- **Ověřeno:** Kick testy 81/81, smoke test všech přepínačů, checkboxů a sliderů v nastavení (bez chyb), build-current.ps1, publish-current.ps1.
+
 ## v14.5.191 (2026-12-23)
 - **Kick Flow – UI fix:** moderační lišta (1 min / 10 min / Ban) se už neukazuje při najetí kamkoli na zprávu, ale jen při najetí na jméno autora; při odpovídání (reply) tak nepřekrývá nativní akční/reply ikony Kicku.
 - **Ověřeno:** `cargo test` 98/98, UI testy 2/2, verify-fast -Area All, build-current.ps1, publish-current.ps1.
@@ -37,7 +42,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 ## v14.5.183 (2026-12-22)
 - **RAM Guard – popup „Co je nového“ ve stylu aplikace:** karta popupu je nyní skutečné průsvitné tmavé sklo — backdrop blur podle glass režimu (liquid 22px), průsvitné gradientní pozadí s theme akcentem, 3D carved rim (světlý highlight nahoře/vlevo, tmavý stín dole/vpravo), jemný horní odlesk a skleněné dlaždice changelogu; overlay už aplikaci plošně neztmavuje, jen jemně.
 - **Ověřeno:** `cargo test` 98/98, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`, vizuální kontrola přes Playwright.
-
-## v14.5.182 (2026-12-22)
-- **RAM Guard – popup „Co je nového“ po aktualizaci:** po instalaci nové verze se při prvním otevření UI zobrazí krátký popup ve stylu aplikace s changelogem aktuální verze (vestavěný `CHANGELOG.md` v runtime, max 6 bodů). Zavře se tlačítkem Rozumím, křížkem, kliknutím mimo nebo Esc; verze se uloží do localStorage, takže se popup zobrazí jen jednou po každé aktualizaci.
-- **Ověřeno:** `cargo test` 98/98, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`.
