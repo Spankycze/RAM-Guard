@@ -2,8 +2,6 @@
 
 **🇨🇿 Čeština** · [🇬🇧 English](README.en.md)
 
-<img src="docs/images/ram-guard-overview.png" alt="RAM Guard — Přehled" width="100%" />
-
 # RAM Guard &amp; Kick Flow
 
 **Chytrá ochrana paměti prohlížečů pro Windows**  
@@ -12,12 +10,19 @@ Nativní Rust runtime · Tauri Dark Glass UI · Kick Flow Full HD &amp; Liquid G
 <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows 10/11" />
 <img src="https://img.shields.io/badge/Rust-native-B7410E?style=for-the-badge&logo=rust&logoColor=white" alt="Rust" />
 <img src="https://img.shields.io/badge/Tauri-Dark%20Glass-24C8DB?style=for-the-badge&logo=tauri&logoColor=white" alt="Tauri" />
+<img src="https://img.shields.io/badge/Lok%C3%A1ln%C3%AD-100%25-22C55E?style=for-the-badge&logo=shield&logoColor=white" alt="100 % lokálně" />
 
 <br /><br />
 
 [<img src="https://img.shields.io/badge/St%C3%A1hnout-RAM%20Guard-22C55E?style=for-the-badge&logo=github&logoColor=white" alt="Stáhnout RAM Guard" />](https://github.com/Spankycze/RAM-Guard/releases/latest)
 [<img src="https://img.shields.io/badge/Chrome%20Web%20Store-Kick%20Flow-34A853?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Kick Flow v Chrome Web Store" />](https://chromewebstore.google.com/detail/modakjonpcmicbboecohlhbdifikgfgh)
 [<img src="https://img.shields.io/badge/Mozilla%20Add--ons-Kick%20Flow-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white" alt="Kick Flow na Mozilla Add-ons" />](https://addons.mozilla.org/cs/firefox/addon/kick-flow-kick/)
+
+<br /><br />
+
+<img src="https://img.shields.io/github/downloads/Spankycze/RAM-Guard/total?style=for-the-badge&label=Sta%C5%BEen%C3%AD%20celkem&logo=github&logoColor=white&color=2563EB" alt="Celkem stažení" />
+<img src="https://img.shields.io/github/downloads/Spankycze/RAM-Guard/latest/total?style=for-the-badge&label=Posledn%C3%AD%20vyd%C3%A1n%C3%AD&logo=github&logoColor=white&color=0EA5E9" alt="Stažení posledního vydání" />
+<img src="https://img.shields.io/github/v/release/Spankycze/RAM-Guard?style=for-the-badge&label=Verze&logo=github&logoColor=white&color=22C55E" alt="Nejnovější verze" />
 
 </div>
 
@@ -29,8 +34,19 @@ Nativní Rust runtime · Tauri Dark Glass UI · Kick Flow Full HD &amp; Liquid G
 
 > **Klidný výkon bez kompromisů.** Žádná telemetrie, žádné zásahy do profilů prohlížečů — jen lokální správa paměti a přehledné tmavé UI.
 
+<table>
+  <tr>
+    <td align="center" width="33%">🛡️<br /><strong>Ochrana paměti</strong><br /><sub>Hlídá prohlížeče bez uspání streamu či formulářů</sub></td>
+    <td align="center" width="33%">⚡<br /><strong>Nativní Rust + Tauri</strong><br /><sub>Rychlý runtime a tmavé sklo bez zbytečné režie</sub></td>
+    <td align="center" width="33%">🔒<br /><strong>100 % lokálně</strong><br /><sub>Žádná telemetrie ani zásahy do profilů</sub></td>
+  </tr>
+</table>
+
 ## 🖼️ Ukázka rozhraní
 
+<p align="center">
+  <img src="docs/images/ram-guard-overview.png" alt="RAM Guard — Přehled" width="100%" />
+</p>
 <p align="center">
   <img src="docs/images/ram-guard-tweaks.png" alt="RAM Guard — Tweaky prohlížečů" width="49%" />
   <img src="docs/images/ram-guard-adblock.png" alt="RAM Guard — Blokování reklam" width="49%" />
