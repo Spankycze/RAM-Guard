@@ -2,6 +2,11 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.204 (2026-12-23)
+- **RAM Guard UI – průhlednější sklo (méně mléčného zákalu):** v režimu Sklo (liquid) snížena DWM acrylic tint alpha 138 → 92 (fallback blur 160 → 112) a zesvětleny tmavé vrstvy motivů: shell 0.22 → 0.10, sidebar 0.24 → 0.12, karty 0.42 → 0.22, hover 0.56 → 0.32; jemnější horní gradient a blur karet 16 → 12 px. Motivy (Crimson/Aurora/Emerald/Violet) tak nechávají víc prosvítat obsah za oknem; Mat/Obsidian/Tmavé beze změny.
+- **RAM Guard UI – nativní průběh aktualizace:** během stahování/instalace už frontend nepolluje `/api/updater` každých 200 ms přes JS `invoke`; nový Rust `rg-updater-pump` tlačí průběh přes Tauri event `rg-updater` (200 ms, jen dokud je sledování zapnuté). JS sledování zapíná/vypíná podle fáze updateru a viditelnosti okna (`set_updater_watch`), při skrytí se pumpa uspí; fallback 200ms polling zůstává jen mimo Tauri. Vzhled a chování beze změny.
+- **Ověřeno:** `RAM_GUARD_UI_EVENT_SOURCE_PASS` (3 eventy rg-state, rg-state-error, rg-updater), `cargo test` UI 2/2, `node --check`; build-current/publish PASS.
+
 ## v14.5.203 (2026-12-23)
 - **RAM Guard UI – Tauri v2 naplno (bez změny vzhledu):** stav z daemonu teď tlačí nativní Rust pump přes Tauri eventy (`rg-state`, `rg-state-error`) místo JS pollingu; sledování se zapíná/vypíná podle viditelnosti okna (`set_state_watch`), takže minimalizované UI zůstává na 0 % CPU. JS polling zůstává jen jako fallback mimo Tauri.
 - **Nativní okno:** `tauri-plugin-window-state` pamatuje velikost, pozici a maximalizaci okna (ukládá se při `close_ui` i zavření okna); `tauri-plugin-single-instance` při druhém spuštění předá fokus existujícímu oknu místo dalšího WebView2 procesu. Okno 1180×760, sidebar 220 a Halo Dark zůstávají beze změny.
