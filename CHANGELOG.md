@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.200 (2026-12-23)
+- **Kick Flow – lišta aktivity zpět uprostřed řádku kanálu:** detekce volného místa v řádku s informacemi kanálu a tlačítky Follow/Odebírat teď počítá i s vyšším řádkem aktuálního Kick layoutu (limit 84 → 140 px). Lišta s diváky, FPS, latencí, tlačítky Obraz a Shazam se tak znovu vycentruje doprostřed lišty vedle Odebírat, místo aby spadla pod video doprava. Na úzkých oknech zůstává původní fallback pod přehrávačem.
+- **Ověřeno:** Kick testy 81/81 PASS; živý test Kick stránky s rozšířením (2560×1440): `data-rg-placement="channel"` a vycentrovaná lišta mezi informacemi kanálu a tlačítky Follow/Odebírat; na 1920×1080 fallback beze změny.
+
 ## v14.5.199 (2026-12-23)
 - **Kick Flow – výkon chatu:** chatové moduly už neparsují stejnou zprávu každý zvlášť. Sdílený fast-path parse autora a textu zprávy (Kick Plus, Mo'Kick funkce i statistiky) běží jednou na řádek; sdílený MutationObserver průběžně invaliduje cache a sleduje epochy změn řádků, takže periodické scany přeskakují čtení nezměněných zpráv (s 30s watchdogem a plným rescanem po změně observeru). Statistiky a rychlé funkce navíc čtou přímo poslední řádky, pokud jsou přímými potomky kontejneru, místo průchodu všech vnořených uzlů; vnořené/sparse layouty dál používají původní fallback.
 - **Kick Flow – další úspory:** dotaz na roli (moderátor/VIP/odběratel) se dělá jen při zapnutých barvách rolí, statistiky používají rychlou cestu pro běžné Kick DOM (autor + tělo zprávy) a přeskakují zbytečné ancestor dotazy u přímých řádků. Ověřeno: Kick testy 81/81; deterministický CPU-time microbench: průchod 90 řádky statistik −91 %, 56 řádky rychlých funkcí −84 %, parseRow −59 %; browser chat harness potvrdil nižší časy scanChat/parseRow bez funkčních regresí.
