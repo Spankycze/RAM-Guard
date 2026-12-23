@@ -2,6 +2,11 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.203 (2026-12-23)
+- **RAM Guard UI – Tauri v2 naplno (bez změny vzhledu):** stav z daemonu teď tlačí nativní Rust pump přes Tauri eventy (`rg-state`, `rg-state-error`) místo JS pollingu; sledování se zapíná/vypíná podle viditelnosti okna (`set_state_watch`), takže minimalizované UI zůstává na 0 % CPU. JS polling zůstává jen jako fallback mimo Tauri.
+- **Nativní okno:** `tauri-plugin-window-state` pamatuje velikost, pozici a maximalizaci okna (ukládá se při `close_ui` i zavření okna); `tauri-plugin-single-instance` při druhém spuštění předá fokus existujícímu oknu místo dalšího WebView2 procesu. Okno 1180×760, sidebar 220 a Halo Dark zůstávají beze změny.
+- **Ověřeno:** UI verify-fast PASS, cargo test 2/2, node syntax; build-current.ps1 PASS → publish-current.ps1 PASS.
+
 ## v14.5.202 (2026-12-23)
 - **Kick Flow – lišta aktivity skutečně doprostřed řádku:** místo centrovaní mezi nejdelší text (dlouhý název streamu) a tlačítka se lišta nejdřív zkusí vycentrovat na střed celého řádku kanálu; překážky se měří jen v horním pruhu řádku (jméno/hodnost na stejném řádku), takže dlouhý titulek pod lištou už ji nevytlačuje doprava. Když se plná lišta na střed nevejde, zkusí se kompaktní režim na středu, poté původní mezera a nakonec fallback pod přehrávač.
 - **Ověřeno:** Kick testy 81/81 PASS; živý test s rozšířením 2560×1440: lišta vycentrovaná na střed řádku (střed lišty = střed řádku, bez kolize s hodností i tlačítky), 2320×1200 a 2250×1200 kompaktní režim vycentrovaný na střed řádku.
