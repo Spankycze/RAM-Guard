@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.194 (2026-12-23)
+- **Kick Flow – sklo video popupu:** panel „Nastavení obrazu“ má stejné průhledné sklo jako Nastavení a Shazam (stejný gradient, backdrop blur 14 px, okraj a stín), takže přes panel prosvítá přehrávané video; zůstává plovoucí ukotvený panel bez tmavého modalu/backdropu a živé změny filtrů.
+- **Ověřeno:** Kick testy 81/81, build-current.ps1, publish-current.ps1.
+
 ## v14.5.193 (2026-12-23)
 - **Kick Flow – živý video popup „Nastavení obrazu“:** panel už není modal s tmavým rozmazaným pozadím, ale plovoucí skleněná lišta ukotvená nad tlačítkem **Obraz** přímo nad videem — video zůstává vidět a změny jasu, kontrastu, sytosti, odstínu, ostrosti i převrácení jsou vidět okamžitě na přehrávaném obraze. Přibylo obnovení jednotlivého filtru (↺ u každého slideru) i „Obnovit vše“, kompaktnější řazení podle Mo'Kick; Escape, kliknutí mimo i druhé kliknutí na Obraz panel zavře.
 - **Ověřeno:** Kick testy 81/81, živý test na kick.com (nemodální panel ukotvený nad videem, živý filtr na videu, reset jednoho filtru, reset všeho, zavření kliknutím mimo/Escape/tlačítkem, bez chyb), build-current.ps1, publish-current.ps1.
@@ -38,7 +42,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 ## v14.5.185 (2026-12-22)
 - **RAM Guard – UI polish:** dlaždice „Volná paměť“ už neláme jednotku na druhý řádek (18,20 GB na jednom řádku); zakázaná tlačítka jsou zřetelně ztlumená a bez hover efektu; sjednocen hover přepínačů v segmentových přepínačích a jemné nadzvednutí karet motivů; opraveny drobné ořezané popisky v adblock hlavičce pro němčinu a slovenštinu.
 - **Ověřeno:** `cargo test` 98/98, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`, vizuální Playwright audit všech 10 stran a i18n audit (CS/EN/DE/SK).
-
-## v14.5.184 (2026-12-22)
-- **RAM Guard – „Co je nového“ i ručně v Nastavení:** v Nastavení přibylo tlačítko „Co je nového“, které kdykoli otevře stejný popup s poznámkami k aktuální verzi (i po zavření jednorázového popupu). Text pod titulkem se přizpůsobí ručnímu zobrazení; v demu se tlačítko nezobrazuje. Řádek aktualizací se při třech tlačítkách zalomí přehledně na další řádek.
-- **Ověřeno:** `cargo test` 98/98, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`, Playwright scénář auto/manuál/Esc/demo.
