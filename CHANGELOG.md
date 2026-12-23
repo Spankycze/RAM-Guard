@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.191 (2026-12-23)
+- **Kick Flow – UI fix:** moderační lišta (1 min / 10 min / Ban) se už neukazuje při najetí kamkoli na zprávu, ale jen při najetí na jméno autora; při odpovídání (reply) tak nepřekrývá nativní akční/reply ikony Kicku.
+- **Ověřeno:** `cargo test` 98/98, UI testy 2/2, verify-fast -Area All, build-current.ps1, publish-current.ps1.
+
 ## v14.5.190 (2026-12-23)
 - **RAM Guard – UI polish:** pryč s bílým rámováním okna — Windows 11 už kolem průhledného okna nekreslí světlý 1px DWM obrys a vnější skořápka má místo bílé linky dokola jen jemný odlesk vlevo nahoře a tmavou hloubku vpravo dole.
 - **Ověřeno:** `cargo test` 98/98, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`, vizuální kontrola okna (bez bílého rámu).
@@ -37,7 +41,3 @@ Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 ## v14.5.182 (2026-12-22)
 - **RAM Guard – popup „Co je nového“ po aktualizaci:** po instalaci nové verze se při prvním otevření UI zobrazí krátký popup ve stylu aplikace s changelogem aktuální verze (vestavěný `CHANGELOG.md` v runtime, max 6 bodů). Zavře se tlačítkem Rozumím, křížkem, kliknutím mimo nebo Esc; verze se uloží do localStorage, takže se popup zobrazí jen jednou po každé aktualizaci.
 - **Ověřeno:** `cargo test` 98/98, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`.
-
-## v14.5.181 (2026-12-22)
-- **RAM Guard – bezpečnost čištění aplikací na pozadí:** ochrana nyní zahrnuje celý procesní strom fokusované a viditelné aplikace (renderery a WebView2 děti nemají vlastní okno), takže automatické ani ruční čištění pozadí nezasáhne aktivní Edge/Discord/Teams/WebView2 okno — pouze skutečně skryté/tray aplikace. Přidán test ochrany potomků.
-- **Ověřeno:** `cargo test` 96/96, `verify-fast -Area All`, `build-current.ps1`, `publish-current.ps1`.
