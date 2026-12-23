@@ -1,57 +1,70 @@
-<p align="center">
-  <a href="README.en.md"><strong>🇬🇧 English</strong></a>
-</p>
+<div align="center">
 
-<p align="center">
-  <a href="docs/images/ram-guard-overview.png"><img src="docs/images/ram-guard-overview.png" alt="RAM Guard — Přehled" width="100%" /></a>
-</p>
+**🇨🇿 Čeština** · [🇬🇧 English](README.en.md)
 
-<h1 align="center">RAM Guard &amp; Kick Flow</h1>
+<img src="docs/images/ram-guard-overview.png" alt="RAM Guard — Přehled" width="100%" />
 
-<p align="center">
-  <strong>Chytrá ochrana paměti prohlížečů pro Windows · Kick Flow Full HD &amp; Liquid Glass HUD</strong>
-</p>
+# RAM Guard &amp; Kick Flow
 
-## Odkazy
+**Chytrá ochrana paměti prohlížečů pro Windows**  
+Nativní Rust runtime · Tauri Dark Glass UI · Kick Flow Full HD &amp; Liquid Glass HUD
 
-| Co | Kde |
-| :--- | :--- |
-| **Kick Flow pro Chrome / Edge / Brave** | [Chrome Web Store](https://chromewebstore.google.com/detail/modakjonpcmicbboecohlhbdifikgfgh) |
-| **Kick Flow pro Firefox** | [Mozilla Add-ons](https://addons.mozilla.org/cs/firefox/addon/kick-flow-kick/) |
-| **RAM Guard Desktop (Windows)** | [GitHub Releases](https://github.com/Spankycze/RAM-Guard/releases/latest) |
-| **Historie změn** | [CHANGELOG.md](CHANGELOG.md) |
-| **Zásady ochrany osobních údajů** | [PRIVACY.md](PRIVACY.md) |
+<img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows 10/11" />
+<img src="https://img.shields.io/badge/Rust-native-B7410E?style=for-the-badge&logo=rust&logoColor=white" alt="Rust" />
+<img src="https://img.shields.io/badge/Tauri-Dark%20Glass-24C8DB?style=for-the-badge&logo=tauri&logoColor=white" alt="Tauri" />
 
-## Přehled
+<br /><br />
 
-**RAM Guard** hlídá spotřebu paměti prohlížečů na Windows, aniž by uspal běžící stream nebo rozpracovaný formulář. Samostatný doplněk **Kick Flow** pro Kick.com je k dispozici v obchodech prohlížečů.
+[<img src="https://img.shields.io/badge/St%C3%A1hnout-RAM%20Guard-22C55E?style=for-the-badge&logo=github&logoColor=white" alt="Stáhnout RAM Guard" />](https://github.com/Spankycze/RAM-Guard/releases/latest)
+[<img src="https://img.shields.io/badge/Chrome%20Web%20Store-Kick%20Flow-34A853?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Kick Flow v Chrome Web Store" />](https://chromewebstore.google.com/detail/modakjonpcmicbboecohlhbdifikgfgh)
+[<img src="https://img.shields.io/badge/Mozilla%20Add--ons-Kick%20Flow-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white" alt="Kick Flow na Mozilla Add-ons" />](https://addons.mozilla.org/cs/firefox/addon/kick-flow-kick/)
 
-## Ukázka rozhraní
+</div>
 
-### RAM Guard Desktop
+---
+
+## ✨ Přehled
+
+**RAM Guard** hlídá spotřebu paměti prohlížečů na Windows, aniž by uspal běžící stream nebo rozpracovaný formulář. Samostatný doplněk **Kick Flow** pro Kick.com je dostupný v obchodech prohlížečů.
+
+> **Klidný výkon bez kompromisů.** Žádná telemetrie, žádné zásahy do profilů prohlížečů — jen lokální správa paměti a přehledné tmavé UI.
+
+## 🖼️ Ukázka rozhraní
 
 <p align="center">
   <img src="docs/images/ram-guard-tweaks.png" alt="RAM Guard — Tweaky prohlížečů" width="49%" />
   <img src="docs/images/ram-guard-adblock.png" alt="RAM Guard — Blokování reklam" width="49%" />
 </p>
 <p align="center">
-  <img src="docs/images/ram-guard-settings.png" alt="RAM Guard — Nastavení" width="49%" />
   <img src="docs/images/ram-guard-browsers.png" alt="RAM Guard — Prohlížeče" width="49%" />
+  <img src="docs/images/ram-guard-settings.png" alt="RAM Guard — Nastavení" width="49%" />
 </p>
 
-## Hlavní funkce
+## 🚀 Hlavní funkce
 
-| Modul | Co umí |
-| :--- | :--- |
-| **RAM Guard Desktop** | Nativní Rust runtime + Tauri Dark Glass UI (4 motivy: Karmín, Aurora, Smaragd, Fialová), bezpečná správa paměti prohlížečů, ochranné štíty, tweaky prohlížečů a volitelné blokování reklam přes Windows HOSTS (380 domén + AI návrhy). |
-| **Kick Flow — Liquid Glass lišta** | Průsvitná lišta pod přehrávačem (`FULL HD · diváci · aktivita chatu · FPS · latence`) sladěná s motivem RAM Guard; jednotlivé metriky lze vypnout. |
-| **Kick Flow — GPU Optimalizace & motivy** | GPU Saver jedním klikem vypne náročné efekty (ambient canvasy, rozostření, marquee animace i dekorativní záři motivů). Motivy: Karmín, Aurora, Smaragd, Fialová, iOS 27 Liquid Glass, GTA 6 / Vice City, AMOLED black a další. |
-| **Kick Flow — Odměny & Level** | Automatické vyzvedávání denních odměn a Kick Drops, přehled streaku, beden a sběratelských karet, odpočet resetu a odhad času do dalšího levelu. |
-| **Kick Flow — Přehrávač** | Zámek 1080p60 / MAX kvality, obnova zamrzlého videa, skok na živě (`Shift + L`), režim pouze zvuku, paměť hlasitosti kanálů a úklid přehrávače. |
-| **Kick Flow — Chat & komunita** | Kompaktní režim, úklid starého chatu, ochrana animovaných emotů, moderátorské akce, @ zmínky, copypasty, GIF picker (Tenor / Giphy), volitelné náhledy obrázků, ankety, predikce, klipy a oblíbené kanály. |
-| **Kick Flow — Zvuk & Shazam** | Zesílení zvuku 100–300 %, ekvalizér a rozpoznání právě hrající skladby přímo z lišty — přes Shazam bez API tokenu, volitelně i přes AudD s vlastním tokenem. |
+| | Modul | Co umí |
+| :---: | :--- | :--- |
+| 🛡️ | **RAM Guard Desktop** | Nativní Rust runtime + Tauri Dark Glass UI (4 motivy: Karmín, Aurora, Smaragd, Fialová), bezpečná správa paměti prohlížečů, ochranné štíty, tweaky prohlížečů a volitelné blokování reklam přes Windows HOSTS (380 domén + AI návrhy). |
+| 📊 | **Kick Flow — Liquid Glass lišta** | Průsvitná lišta pod přehrávačem (`FULL HD · diváci · aktivita chatu · FPS · latence`) sladěná s motivem RAM Guard; jednotlivé metriky lze vypnout. |
+| ⚡ | **Kick Flow — GPU Optimalizace & motivy** | GPU Saver jedním klikem vypne náročné efekty (ambient canvasy, rozostření, marquee animace i dekorativní záři motivů). Motivy: Karmín, Aurora, Smaragd, Fialová, iOS 27 Liquid Glass, GTA 6 / Vice City, AMOLED black a další. |
+| 🎁 | **Kick Flow — Odměny & Level** | Automatické vyzvedávání denních odměn a Kick Drops, přehled streaku, beden a sběratelských karet, odpočet resetu a odhad času do dalšího levelu. |
+| 🎬 | **Kick Flow — Přehrávač** | Zámek 1080p60 / MAX kvality, obnova zamrzlého videa, skok na živě (`Shift + L`), režim pouze zvuku, paměť hlasitosti kanálů a úklid přehrávače. |
+| 💬 | **Kick Flow — Chat & komunita** | Kompaktní režim, úklid starého chatu, ochrana animovaných emotů, moderátorské akce, @ zmínky, copypasty, GIF picker (Tenor / Giphy), volitelné náhledy obrázků, ankety, predikce, klipy a oblíbené kanály. |
+| 🎵 | **Kick Flow — Zvuk & Shazam** | Zesílení zvuku 100–300 %, ekvalizér a rozpoznání právě hrající skladby přímo z lišty — přes Shazam bez API tokenu, volitelně i přes AudD s vlastním tokenem. |
 
-## Soukromí a výkon
+## 🔒 Soukromí a výkon
 
-- **100 % lokální běh:** žádná telemetrie, žádný sběr tokenů ani tiché úpravy profilů prohlížečů. Podrobnosti jsou v zásadách ochrany osobních údajů.
-- **Nízká režie:** blokující IPC bez polling smyček, DOM cache a GPU-kompozitované animace respektující `prefers-reduced-motion`.
+- **100 % lokální běh** — žádná telemetrie, žádný sběr tokenů ani tiché úpravy profilů prohlížečů.
+- **Nízká režie** — blokující IPC bez polling smyček, DOM cache a GPU-kompozitované animace respektující `prefers-reduced-motion`.
+
+---
+
+<div align="center">
+
+### 📚 Dokumentace
+
+[Historie změn](CHANGELOG.md) · [Zásady ochrany osobních údajů](PRIVACY.md)
+
+<sub>RAM Guard &amp; Kick Flow · Windows · Rust + Tauri</sub>
+
+</div>
