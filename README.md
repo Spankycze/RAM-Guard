@@ -21,7 +21,6 @@ Nativní Rust runtime · Tauri Dark Glass UI · Kick Flow Full HD &amp; Liquid G
 <br /><br />
 
 <img src="https://img.shields.io/github/downloads/Spankycze/RAM-Guard/total?style=for-the-badge&label=Sta%C5%BEen%C3%AD%20celkem&logo=github&logoColor=white&color=2563EB" alt="Celkem stažení" />
-<img src="https://img.shields.io/github/downloads/Spankycze/RAM-Guard/latest/total?style=for-the-badge&label=Posledn%C3%AD%20vyd%C3%A1n%C3%AD&logo=github&logoColor=white&color=0EA5E9" alt="Stažení posledního vydání" />
 <img src="https://img.shields.io/github/v/release/Spankycze/RAM-Guard?style=for-the-badge&label=Verze&logo=github&logoColor=white&color=22C55E" alt="Nejnovější verze" />
 
 </div>
