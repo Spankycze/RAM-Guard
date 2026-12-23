@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.202 (2026-12-23)
+- **Kick Flow – lišta aktivity skutečně doprostřed řádku:** místo centrovaní mezi nejdelší text (dlouhý název streamu) a tlačítka se lišta nejdřív zkusí vycentrovat na střed celého řádku kanálu; překážky se měří jen v horním pruhu řádku (jméno/hodnost na stejném řádku), takže dlouhý titulek pod lištou už ji nevytlačuje doprava. Když se plná lišta na střed nevejde, zkusí se kompaktní režim na středu, poté původní mezera a nakonec fallback pod přehrávač.
+- **Ověřeno:** Kick testy 81/81 PASS; živý test s rozšířením 2560×1440: lišta vycentrovaná na střed řádku (střed lišty = střed řádku, bez kolize s hodností i tlačítky), 2320×1200 a 2250×1200 kompaktní režim vycentrovaný na střed řádku.
+
 ## v14.5.201 (2026-12-23)
 - **Kick Flow – lišta aktivity se opravdu vejde doprostřed řádku kanálu:** kompaktní režim lišty (menší písmo/ikony/mezery a užší tlačítka Obraz/Shazam), který se aktivuje, jen když se plná lišta nevejde do volného místa mezi informacemi kanálu a tlačítky Follow/Odebírat. Měření volného místa nově počítá skutečný pravý okraj vykresleného textu (Range), ne šířku celého blokového elementu. Tím se lišta vycentruje i na širokém logged-in layoutu s tlačítky zvonku/srdce/Dárkové sudy/Odebírat; na úzkých oknech zůstává fallback pod přehrávačem.
 - **Ověřeno:** Kick testy 81/81 PASS; živý test s rozšířením při 2560×1440 (plná lišta v řádku), 2320×1200 a 2250×1200 (kompaktní lišta 551 px vycentrovaná ve volném místě řádku).
