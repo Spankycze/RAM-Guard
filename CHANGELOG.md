@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.205 (2026-12-23)
+- **RAM Guard UI – skutečně čiré sklo bez šedého zákalu:** režim Sklo (liquid) na Windows 11 už nepoužívá systémový DWM acrylic (`DWMSBT_TRANSIENTWINDOW` ignoruje vlastní tint a kreslí šedý/mléčný zákal); okno zůstává průhledné a přes tmavé tónované vrstvy je vidět skutečná plocha a barvy za oknem. Vrstvy vráceny na čitelné hodnoty (shell 0.28, sidebar 0.36, karty 0.46, hover 0.58), topbar a okenní tlačítka mají vlastní tmavý tint pro čitelnost na světlé tapetě, texty sidebaru jemný stín. Mat (frosted), Černé sklo (obsidian) a Tmavé (solid) beze změny.
+- **Ověřeno:** živý snímek z release EXE – sklo je výrazně průhledné, tapeta prosvítá, text zůstává čitelný; verify-fast -Area UI PASS, cargo test UI 2/2, node --check PASS.
+
 ## v14.5.204 (2026-12-23)
 - **RAM Guard UI – průhlednější sklo (méně mléčného zákalu):** v režimu Sklo (liquid) snížena DWM acrylic tint alpha 138 → 92 (fallback blur 160 → 112) a zesvětleny tmavé vrstvy motivů: shell 0.22 → 0.10, sidebar 0.24 → 0.12, karty 0.42 → 0.22, hover 0.56 → 0.32; jemnější horní gradient a blur karet 16 → 12 px. Motivy (Crimson/Aurora/Emerald/Violet) tak nechávají víc prosvítat obsah za oknem; Mat/Obsidian/Tmavé beze změny.
 - **RAM Guard UI – nativní průběh aktualizace:** během stahování/instalace už frontend nepolluje `/api/updater` každých 200 ms přes JS `invoke`; nový Rust `rg-updater-pump` tlačí průběh přes Tauri event `rg-updater` (200 ms, jen dokud je sledování zapnuté). JS sledování zapíná/vypíná podle fáze updateru a viditelnosti okna (`set_updater_watch`), při skrytí se pumpa uspí; fallback 200ms polling zůstává jen mimo Tauri. Vzhled a chování beze změny.
