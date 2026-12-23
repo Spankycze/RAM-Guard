@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.201 (2026-12-23)
+- **Kick Flow – lišta aktivity se opravdu vejde doprostřed řádku kanálu:** kompaktní režim lišty (menší písmo/ikony/mezery a užší tlačítka Obraz/Shazam), který se aktivuje, jen když se plná lišta nevejde do volného místa mezi informacemi kanálu a tlačítky Follow/Odebírat. Měření volného místa nově počítá skutečný pravý okraj vykresleného textu (Range), ne šířku celého blokového elementu. Tím se lišta vycentruje i na širokém logged-in layoutu s tlačítky zvonku/srdce/Dárkové sudy/Odebírat; na úzkých oknech zůstává fallback pod přehrávačem.
+- **Ověřeno:** Kick testy 81/81 PASS; živý test s rozšířením při 2560×1440 (plná lišta v řádku), 2320×1200 a 2250×1200 (kompaktní lišta 551 px vycentrovaná ve volném místě řádku).
+
 ## v14.5.200 (2026-12-23)
 - **Kick Flow – lišta aktivity zpět uprostřed řádku kanálu:** detekce volného místa v řádku s informacemi kanálu a tlačítky Follow/Odebírat teď počítá i s vyšším řádkem aktuálního Kick layoutu (limit 84 → 140 px). Lišta s diváky, FPS, latencí, tlačítky Obraz a Shazam se tak znovu vycentruje doprostřed lišty vedle Odebírat, místo aby spadla pod video doprava. Na úzkých oknech zůstává původní fallback pod přehrávačem.
 - **Ověřeno:** Kick testy 81/81 PASS; živý test Kick stránky s rozšířením (2560×1440): `data-rg-placement="channel"` a vycentrovaná lišta mezi informacemi kanálu a tlačítky Follow/Odebírat; na 1920×1080 fallback beze změny.
