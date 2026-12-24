@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.207 (2026-12-24)
+- **Kick Flow – výkon na slabších PC (hlavně Chrome):** (1) Při zapnuté Úspoře GPU se přestal otáčet GPU indikátor v hlavičce a v inline liště jsou vypnuté přechody i animace GPU tlačítka; v izolovaném živém testu to srazilo layout z ~21/s na 1 layout za 4 s. (2) Chat se neskenuje kvůli aktivitě panelu, když je panel zavřený; statistiky čtou chat jen 1×/15 s při skrytém panelu/HUD (a vůbec ne, když je vypnutý průměr aktivity) a klidná observer cesta nečte geometrii. Kick Plus observer omezuje dávky na posledních 80 řádků (pending max 160) a nepozoruje chat, pokud nejsou zapnuté řádkové funkce. (3) Výběr hlavního videa nečte getBoundingClientRect/getComputedStyle (používá videoWidth/videoHeight + hidden/inert); placeActivity revaliduje umístění max 1×/30 s, extraMainVideo je bez getClientRects a media_probe currentState nečte geometrii videa na Kicku. (4) Moderační WebSocket filtruje před JSON.parse jen řídicí zprávy `pusher:` a `UserBannedEvent`, takže neparsuje každou chat zprávu.
+- **Ověřeno:** Kick testy 81/81 PASS, `node --check`, parity fragmentů; izolované render testy (KF panel/průhlednost, témata) PASS; build/publish PASS.
+
 ## v14.5.206 (2026-12-24)
 - **Kick Flow – KF panel v Chrome je čirý jako ve Firefoxu:** z hlavního panelu (`.rg-panel`), dialogu nastavení (`.rg-settings-dialog`), jeho backdropu a karty Kick Flow Plus (`.rgpf`) zmizel `backdrop-filter: blur(...)`; Chromium už přes sklo nekreslí mléčný šedý zákal, ale nechá prosvítat stránku skrz tmavý tint. Okraj a čitelnost zůstávají, vzhled je v Chrome i Firefoxu stejně průhledný.
 - **Kick Flow – emote menu a 7TV menu nejsou v tématech průhledné:** skinstyles v tématech nově drží nativní Kick emote picker (`#chat-emotes-picker-panel > [data-expanded]`) i 7TV emote menu (`.seventv-emote-menu`) na plném povrchu barvy motivu (`rgb(--edge-color-surface-bg-default)`) a bez backdrop blur, takže přes ně neprosvítá video ani chat. Mimo témata zůstává původní chování.
