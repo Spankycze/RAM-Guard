@@ -2,6 +2,9 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.210 (2026-12-24)
+- **Kick Flow – motivy už nepřebarvují pozadí Kicku:** Motivy ve Vzhledu Kicku dál mění akcent, tlačítka, panely, texty a efekty, ale nativní barvu pozadí stránky Kicku nechávají beze změny. Z přebarvení jsou vyňaté nativní tokeny pozadí (`--background-color`, `--edge-color-surface-bg-lowest`, `--edge-color-kick-asphaltBlack-950`) v obou rendererech (`kick_quality.js` i `kick_settings.js`) a odstraněny celoplošné `body`/`html` backdrop gradienty; přepnutí motivu tak barvu pozadí nezmění.
+- **Ověřeno:** Kick testy 81/81 PASS, `verify-fast.ps1 -Area Kick` PASS, `node --check`, parity fragmentů; živý Chromium test všech 11 motivů (`body` background-color i background-image shodné s vypnutými motivy, nativní tokeny `#090b0f`, akcenty se mění); build/publish PASS.
 ## v14.5.209 (2026-12-24)
 - **Kick Flow – oprava panelu odměn a animací ikon:** (1) Po otevření Kick Flow panelu se spolehlivě načte obnovené sklo, styl odměn a přehled odměn (týdenní/sezónní karty) – opravena vazba mezi panelem a sekcí odměn, takže velký obrázek odměny už nepřetéká přes panel a karty mají správné rozměry (ikona 40×40). (2) Vráceny animace malých ikon pod streamem (oko, chat, FPS, hodiny, obrazovka, ozubené kolo) i při zapnuté Úspoře GPU; vypnuté zůstávají jen přechody a statický GPU indikátor, takže odlehčení zůstává.
 - **Ověřeno:** Kick testy 81/81 PASS, `verify-fast.ps1 -Area Kick` PASS, `node --check`, parity fragmentů; izolovaný render test panelu s odměnami (styl přítomen, obrázek 40×40, žádné přetečení) v Chromiu; syntetický test animací (11 SVG animací běží, 0 layoutů / ~9 ms Task za 3 s při 4× CPU throttlingu); build/publish PASS.
