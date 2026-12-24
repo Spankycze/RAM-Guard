@@ -2,6 +2,11 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.206 (2026-12-24)
+- **Kick Flow – KF panel v Chrome je čirý jako ve Firefoxu:** z hlavního panelu (`.rg-panel`), dialogu nastavení (`.rg-settings-dialog`), jeho backdropu a karty Kick Flow Plus (`.rgpf`) zmizel `backdrop-filter: blur(...)`; Chromium už přes sklo nekreslí mléčný šedý zákal, ale nechá prosvítat stránku skrz tmavý tint. Okraj a čitelnost zůstávají, vzhled je v Chrome i Firefoxu stejně průhledný.
+- **Kick Flow – emote menu a 7TV menu nejsou v tématech průhledné:** skinstyles v tématech nově drží nativní Kick emote picker (`#chat-emotes-picker-panel > [data-expanded]`) i 7TV emote menu (`.seventv-emote-menu`) na plném povrchu barvy motivu (`rgb(--edge-color-surface-bg-default)`) a bez backdrop blur, takže přes ně neprosvítá video ani chat. Mimo témata zůstává původní chování.
+- **Ověřeno:** izolované render testy v Chromiu i Firefoxu (panel: `backdrop-filter: none`, průhledný tint; témata: oba pickery plné `rgb(...)` bez blur), `verify-fast.ps1 -Area Kick` PASS, `node --check` a parity fragmentů; build/publish PASS.
+
 ## v14.5.205 (2026-12-23)
 - **RAM Guard UI – skutečně čiré sklo bez šedého zákalu:** režim Sklo (liquid) na Windows 11 už nepoužívá systémový DWM acrylic (`DWMSBT_TRANSIENTWINDOW` ignoruje vlastní tint a kreslí šedý/mléčný zákal); okno zůstává průhledné a přes tmavé tónované vrstvy je vidět skutečná plocha a barvy za oknem. Vrstvy vráceny na čitelné hodnoty (shell 0.28, sidebar 0.36, karty 0.46, hover 0.58), topbar a okenní tlačítka mají vlastní tmavý tint pro čitelnost na světlé tapetě, texty sidebaru jemný stín. Mat (frosted), Černé sklo (obsidian) a Tmavé (solid) beze změny.
 - **Ověřeno:** živý snímek z release EXE – sklo je výrazně průhledné, tapeta prosvítá, text zůstává čitelný; verify-fast -Area UI PASS, cargo test UI 2/2, node --check PASS.
