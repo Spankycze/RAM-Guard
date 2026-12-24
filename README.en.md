@@ -61,10 +61,10 @@ Native Rust runtime · Tauri Dark Glass UI · Kick Flow Full HD &amp; Liquid Gla
 | :---: | :--- | :--- |
 | 🛡️ | **RAM Guard Desktop** | Native Rust runtime + Tauri Dark Glass UI (4 themes: Crimson, Aurora, Emerald, Violet), safe browser memory management, protection shields, browser tweaks and optional ad blocking via Windows HOSTS (380 domains + AI suggestions). |
 | 📊 | **Kick Flow — Liquid Glass bar** | Translucent bar below the player (`FULL HD · viewers · chat activity · FPS · latency`) matched to the RAM Guard theme; individual metrics can be turned off. |
-| ⚡ | **Kick Flow — GPU Saver & themes** | GPU Saver switches off demanding effects in one click (ambient canvases, blur, marquee animations and theme glow). Themes: Crimson, Aurora, Emerald, Violet, iOS 27 Liquid Glass, GTA 6 / Vice City, AMOLED black and more. |
+| ⚡ | **Kick Flow — GPU Saver** | GPU Saver switches off demanding effects in one click (decorative canvas animations, blur, marquee animations). Kick Flow keeps the default Kick appearance. |
 | 🎁 | **Kick Flow — Rewards & Level** | Automatic claiming of daily rewards and Kick Drops, streak/chest/collectible card overview, reset countdown and time-to-next-level estimate. |
 | 🎬 | **Kick Flow — Player** | 1080p60 / MAX quality lock, frozen video recovery, jump to live (`Shift + L`), audio-only mode, per-channel volume memory and player cleanup. |
-| 💬 | **Kick Flow — Chat & community** | Compact mode, old chat cleanup, animated emote protection, mod actions, @ mentions, copypastas, GIF picker (Tenor / Giphy), optional image previews, polls, predictions, clips and favourite channels. |
+| 💬 | **Kick Flow — Chat & community** | Compact mode, old chat cleanup, animated emote protection, mod actions, @ mentions, copypastas, optional image previews, polls, predictions, clips and favourite channels. |
 | 🎵 | **Kick Flow — Audio & Shazam** | Volume boost 100–300 %, equalizer and now-playing song recognition right from the bar — Shazam without an API token, optionally AudD with your own token. |
 
 ## 🔒 Privacy and performance
