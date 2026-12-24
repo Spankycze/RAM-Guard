@@ -5,11 +5,11 @@
 # RAM Guard &amp; Kick Flow
 
 **Smart browser memory protection for Windows**  
-Native Rust runtime · Tauri Dark Glass UI · Kick Flow Full HD &amp; Liquid Glass HUD
+Native Rust runtime · Rune Dark Glass UI · Kick Flow Full HD &amp; Liquid Glass HUD
 
 <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows 10/11" />
 <img src="https://img.shields.io/badge/Rust-native-B7410E?style=for-the-badge&logo=rust&logoColor=white" alt="Rust" />
-<img src="https://img.shields.io/badge/Tauri-Dark%20Glass-24C8DB?style=for-the-badge&logo=tauri&logoColor=white" alt="Tauri" />
+<img src="https://img.shields.io/badge/Rune-Dark%20Glass-FF4D6D?style=for-the-badge&logo=rust&logoColor=white" alt="Rune" />
 <img src="https://img.shields.io/badge/Local-100%25-22C55E?style=for-the-badge&logo=shield&logoColor=white" alt="100% local" />
 
 <br /><br />
@@ -36,7 +36,7 @@ Native Rust runtime · Tauri Dark Glass UI · Kick Flow Full HD &amp; Liquid Gla
 <table>
   <tr>
     <td align="center" width="33%">🛡️<br /><strong>Memory protection</strong><br /><sub>Watches browsers without sleeping streams or forms</sub></td>
-    <td align="center" width="33%">⚡<br /><strong>Native Rust + Tauri</strong><br /><sub>Fast runtime and dark glass with minimal overhead</sub></td>
+    <td align="center" width="33%">⚡<br /><strong>Native Rust + Rune</strong><br /><sub>Fast runtime and dark glass with minimal overhead</sub></td>
     <td align="center" width="33%">🔒<br /><strong>100% local</strong><br /><sub>No telemetry and no browser profile changes</sub></td>
   </tr>
 </table>
@@ -59,7 +59,7 @@ Native Rust runtime · Tauri Dark Glass UI · Kick Flow Full HD &amp; Liquid Gla
 
 | | Module | What it does |
 | :---: | :--- | :--- |
-| 🛡️ | **RAM Guard Desktop** | Native Rust runtime + Tauri Dark Glass UI (4 themes: Crimson, Aurora, Emerald, Violet), safe browser memory management, protection shields, browser tweaks and optional ad blocking via Windows HOSTS (380 domains + AI suggestions). |
+| 🛡️ | **RAM Guard Desktop** | Native Rust runtime + Rune Dark Glass UI (4 themes: Crimson, Aurora, Emerald, Violet), safe browser memory management, protection shields, browser tweaks and optional ad blocking via Windows HOSTS (380 domains + AI suggestions). |
 | 📊 | **Kick Flow — Liquid Glass bar** | Translucent bar below the player (`FULL HD · viewers · chat activity · FPS · latency`) matched to the RAM Guard theme; individual metrics can be turned off. |
 | ⚡ | **Kick Flow — GPU Saver** | GPU Saver switches off demanding effects in one click (decorative canvas animations, blur, marquee animations). Kick Flow keeps the default Kick appearance. |
 | 🎁 | **Kick Flow — Rewards & Level** | Automatic claiming of daily rewards and Kick Drops, streak/chest/collectible card overview, reset countdown and time-to-next-level estimate. |
@@ -80,6 +80,6 @@ Native Rust runtime · Tauri Dark Glass UI · Kick Flow Full HD &amp; Liquid Gla
 
 [Changelog](CHANGELOG.md) · [Privacy policy](PRIVACY.md)
 
-<sub>RAM Guard &amp; Kick Flow · Windows · Rust + Tauri</sub>
+<sub>RAM Guard &amp; Kick Flow · Windows · Rust + Rune</sub>
 
 </div>
