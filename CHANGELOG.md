@@ -2,6 +2,9 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.211 (2026-12-24)
+- **Kick Flow – pouze výchozí motiv Kicku:** Z Vzhledu Kicku jsou odstraněny všechny přebarvovací motivy, volba intenzity motivu, ambientní efekty i zaoblení prvků – včetně celého kódu v `kick_quality.js` i `kick_settings.js` (a fragmentů `kick_settings/part-*.js`) pro Chrome i Firefox. Zůstává jen výchozí vzhled Kicku; staré hodnoty motivů v localStorage se ignorují. GPU Saver zůstává v kategorii Vzhled.
+- **Ověřeno:** Kick testy 79/79 PASS, `verify-fast.ps1 -Area Kick` PASS, `node --check`, parity fragmentů; izolovaný test Chromium + Firefox se starými klíči motivů v localStorage (žádný skin styl/vrstvy, žádné odstraněné volby, GPU Saver ve Vzhledu funkční); build/publish PASS.
 ## v14.5.210 (2026-12-24)
 - **Kick Flow – motivy už nepřebarvují pozadí Kicku:** Motivy ve Vzhledu Kicku dál mění akcent, tlačítka, panely, texty a efekty, ale nativní barvu pozadí stránky Kicku nechávají beze změny. Z přebarvení jsou vyňaté nativní tokeny pozadí (`--background-color`, `--edge-color-surface-bg-lowest`, `--edge-color-kick-asphaltBlack-950`) v obou rendererech (`kick_quality.js` i `kick_settings.js`) a odstraněny celoplošné `body`/`html` backdrop gradienty; přepnutí motivu tak barvu pozadí nezmění.
 - **Ověřeno:** Kick testy 81/81 PASS, `verify-fast.ps1 -Area Kick` PASS, `node --check`, parity fragmentů; živý Chromium test všech 11 motivů (`body` background-color i background-image shodné s vypnutými motivy, nativní tokeny `#090b0f`, akcenty se mění); build/publish PASS.
