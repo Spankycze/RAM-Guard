@@ -2,6 +2,10 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.212 (2026-12-24)
+- **Kick Flow – odstraněn GIF picker (Tenor/Giphy) a mrtvý kód:** Z `kick_flow_plus.js` zmizel celý GIF picker (modal, hledání, přepínač Tenor/Giphy, CSS i stav), z `sidekick.js` celá GIF služba (Tenor/Giphy fetch, cache, zpráva `RG_KICK_SIDEKICK_GIF_1940`) – zůstává jen Shazam. Z manifestů `payload/Kick/Chrome.json` a `Firefox.json` odebrána host oprávnění `tenor.com`, `tenor.googleapis.com` a `giphy.com`; chatové náhledy už nepodporují Giphy/Tenor hosty a emote guard cílí jen na `.gif`. README a README.en aktualizovány (včetně odstranění zmínek o přebarvovacích motivech).
+- **Mrtvý kód:** Biome `correctness/noUnusedVariables` na všech 10 vestavěných JS souborech Kick addonu hlásí 0 varování. Odstraněny nepoužívané proměnné/funkce v `kick_flow_plus.js`, `kick_more.js`, `kick_stats.js`, `kick_settings.js` a `media_probe`, dále mrtvé CSS selektory (`.rg-settings-label`, `.rg-brand-icon`, `.rg-card-hint`, `.rgpf-vip`) a nepoužité `const` obaly v `plus.js`/`sidekick.js`.
+- **Ověřeno:** Kick testy 81/81 PASS, `verify-fast.ps1 -Area Kick` PASS, `node --check`, parity fragmentů, Biome `noUnusedVariables` 0 nálezů; build/publish PASS.
 ## v14.5.211 (2026-12-24)
 - **Kick Flow – pouze výchozí motiv Kicku:** Z Vzhledu Kicku jsou odstraněny všechny přebarvovací motivy, volba intenzity motivu, ambientní efekty i zaoblení prvků – včetně celého kódu v `kick_quality.js` i `kick_settings.js` (a fragmentů `kick_settings/part-*.js`) pro Chrome i Firefox. Zůstává jen výchozí vzhled Kicku; staré hodnoty motivů v localStorage se ignorují. GPU Saver zůstává v kategorii Vzhled.
 - **Ověřeno:** Kick testy 79/79 PASS, `verify-fast.ps1 -Area Kick` PASS, `node --check`, parity fragmentů; izolovaný test Chromium + Firefox se starými klíči motivů v localStorage (žádný skin styl/vrstvy, žádné odstraněné volby, GPU Saver ve Vzhledu funkční); build/publish PASS.
