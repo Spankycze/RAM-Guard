@@ -5,11 +5,11 @@
 # RAM Guard &amp; Kick Flow
 
 **Chytrá ochrana paměti prohlížečů pro Windows**  
-Nativní Rust runtime · Tauri Dark Glass UI · Kick Flow Full HD &amp; Liquid Glass HUD
+Nativní Rust runtime · Rune Dark Glass UI · Kick Flow Full HD &amp; Liquid Glass HUD
 
 <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows 10/11" />
 <img src="https://img.shields.io/badge/Rust-native-B7410E?style=for-the-badge&logo=rust&logoColor=white" alt="Rust" />
-<img src="https://img.shields.io/badge/Tauri-Dark%20Glass-24C8DB?style=for-the-badge&logo=tauri&logoColor=white" alt="Tauri" />
+<img src="https://img.shields.io/badge/Rune-Dark%20Glass-FF4D6D?style=for-the-badge&logo=rust&logoColor=white" alt="Rune" />
 <img src="https://img.shields.io/badge/Lok%C3%A1ln%C3%AD-100%25-22C55E?style=for-the-badge&logo=shield&logoColor=white" alt="100 % lokálně" />
 
 <br /><br />
@@ -36,7 +36,7 @@ Nativní Rust runtime · Tauri Dark Glass UI · Kick Flow Full HD &amp; Liquid G
 <table>
   <tr>
     <td align="center" width="33%">🛡️<br /><strong>Ochrana paměti</strong><br /><sub>Hlídá prohlížeče bez uspání streamu či formulářů</sub></td>
-    <td align="center" width="33%">⚡<br /><strong>Nativní Rust + Tauri</strong><br /><sub>Rychlý runtime a tmavé sklo bez zbytečné režie</sub></td>
+    <td align="center" width="33%">⚡<br /><strong>Nativní Rust + Rune</strong><br /><sub>Rychlý runtime a tmavé sklo bez zbytečné režie</sub></td>
     <td align="center" width="33%">🔒<br /><strong>100 % lokálně</strong><br /><sub>Žádná telemetrie ani zásahy do profilů</sub></td>
   </tr>
 </table>
@@ -59,7 +59,7 @@ Nativní Rust runtime · Tauri Dark Glass UI · Kick Flow Full HD &amp; Liquid G
 
 | | Modul | Co umí |
 | :---: | :--- | :--- |
-| 🛡️ | **RAM Guard Desktop** | Nativní Rust runtime + Tauri Dark Glass UI (4 motivy: Karmín, Aurora, Smaragd, Fialová), bezpečná správa paměti prohlížečů, ochranné štíty, tweaky prohlížečů a volitelné blokování reklam přes Windows HOSTS (380 domén + AI návrhy). |
+| 🛡️ | **RAM Guard Desktop** | Nativní Rust runtime + Rune Dark Glass UI (4 motivy: Karmín, Aurora, Smaragd, Fialová), bezpečná správa paměti prohlížečů, ochranné štíty, tweaky prohlížečů a volitelné blokování reklam přes Windows HOSTS (380 domén + AI návrhy). |
 | 📊 | **Kick Flow — Liquid Glass lišta** | Průsvitná lišta pod přehrávačem (`FULL HD · diváci · aktivita chatu · FPS · latence`) sladěná s motivem RAM Guard; jednotlivé metriky lze vypnout. |
 | ⚡ | **Kick Flow — GPU Optimalizace** | GPU Saver jedním klikem vypne náročné efekty (dekorativní canvas animace, rozostření, marquee animace). Kick Flow ponechává výchozí vzhled Kicku. |
 | 🎁 | **Kick Flow — Odměny & Level** | Automatické vyzvedávání denních odměn a Kick Drops, přehled streaku, beden a sběratelských karet, odpočet resetu a odhad času do dalšího levelu. |
@@ -80,6 +80,6 @@ Nativní Rust runtime · Tauri Dark Glass UI · Kick Flow Full HD &amp; Liquid G
 
 [Historie změn](CHANGELOG.md) · [Zásady ochrany osobních údajů](PRIVACY.md)
 
-<sub>RAM Guard &amp; Kick Flow · Windows · Rust + Tauri</sub>
+<sub>RAM Guard &amp; Kick Flow · Windows · Rust + Rune</sub>
 
 </div>
