@@ -2,6 +2,9 @@
 
 Zobrazuje se 10 nejnovějších vydání (starší historie je v Git commitech).
 
+## v14.5.214 (2026-12-24)
+- **Kick Flow – automatické Full HD znovu funguje:** Automatická MAX kvalita zase nejdřív zkusí nativní CTA „Zkus 1080p“ / „Try 1080p“ a když na streamu není, přejde do nabídky kvality přehrávače a vybere 1080p/Source (řádky „Vyžadováno přihlášení“ zůstávají vyloučené a menu backoffy omezené). V `media_probe` bylo v 14.5.208 automatické volání `kickTryQuality(true,false)` nahrazeno jen CTA cestou, takže na streamech bez nativního CTA se automatická MAX kvalita neděla – vráceno zpět.
+- **Ověřeno:** Kick testy 83/83 PASS, `verify-fast.ps1 -Area Kick` PASS, `node --check`, složený `media_probe` syntax; nový test hlídá automatické volání `kickTryQuality`, pořadí CTA-first i vyloučení gated řádků; build/publish PASS.
 ## v14.5.213 (2026-12-24)
 - **Kick Flow – blur a průhlednost panelu i nastavení i při reduced-transparency v Chrome:** Odstraněny `@media(prefers-reduced-transparency:reduce)` override v `kick_settings.js` (panel i dialog), které při tomto systému/Chrome nastavení překlápěly `.rg-panel` a `.rg-settings-dialog` na plnou barvu `#0b0e13` bez backdrop-filter. Panel (blur 12 px, tint .54/.66) i dialog (blur 16 px + backdrop 3 px) tak zůstávají průhledné se skleněným blurem stejně jako ve Firefox addonu.
 - **Ověřeno:** emulace `prefers-reduced-transparency:reduce` v Chromiu → computed `backdrop-filter` blur(12px)/blur(16px) + průhledné gradienty; Kick testy 81/81 PASS, `verify-fast.ps1 -Area Kick` PASS, `node --check`, parity; build/publish PASS.
