@@ -61,10 +61,10 @@ Nativní Rust runtime · Tauri Dark Glass UI · Kick Flow Full HD &amp; Liquid G
 | :---: | :--- | :--- |
 | 🛡️ | **RAM Guard Desktop** | Nativní Rust runtime + Tauri Dark Glass UI (4 motivy: Karmín, Aurora, Smaragd, Fialová), bezpečná správa paměti prohlížečů, ochranné štíty, tweaky prohlížečů a volitelné blokování reklam přes Windows HOSTS (380 domén + AI návrhy). |
 | 📊 | **Kick Flow — Liquid Glass lišta** | Průsvitná lišta pod přehrávačem (`FULL HD · diváci · aktivita chatu · FPS · latence`) sladěná s motivem RAM Guard; jednotlivé metriky lze vypnout. |
-| ⚡ | **Kick Flow — GPU Optimalizace & motivy** | GPU Saver jedním klikem vypne náročné efekty (ambient canvasy, rozostření, marquee animace i dekorativní záři motivů). Motivy: Karmín, Aurora, Smaragd, Fialová, iOS 27 Liquid Glass, GTA 6 / Vice City, AMOLED black a další. |
+| ⚡ | **Kick Flow — GPU Optimalizace** | GPU Saver jedním klikem vypne náročné efekty (dekorativní canvas animace, rozostření, marquee animace). Kick Flow ponechává výchozí vzhled Kicku. |
 | 🎁 | **Kick Flow — Odměny & Level** | Automatické vyzvedávání denních odměn a Kick Drops, přehled streaku, beden a sběratelských karet, odpočet resetu a odhad času do dalšího levelu. |
 | 🎬 | **Kick Flow — Přehrávač** | Zámek 1080p60 / MAX kvality, obnova zamrzlého videa, skok na živě (`Shift + L`), režim pouze zvuku, paměť hlasitosti kanálů a úklid přehrávače. |
-| 💬 | **Kick Flow — Chat & komunita** | Kompaktní režim, úklid starého chatu, ochrana animovaných emotů, moderátorské akce, @ zmínky, copypasty, GIF picker (Tenor / Giphy), volitelné náhledy obrázků, ankety, predikce, klipy a oblíbené kanály. |
+| 💬 | **Kick Flow — Chat & komunita** | Kompaktní režim, úklid starého chatu, ochrana animovaných emotů, moderátorské akce, @ zmínky, copypasty, volitelné náhledy obrázků, ankety, predikce, klipy a oblíbené kanály. |
 | 🎵 | **Kick Flow — Zvuk & Shazam** | Zesílení zvuku 100–300 %, ekvalizér a rozpoznání právě hrající skladby přímo z lišty — přes Shazam bez API tokenu, volitelně i přes AudD s vlastním tokenem. |
 
 ## 🔒 Soukromí a výkon
