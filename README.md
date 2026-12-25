@@ -29,7 +29,7 @@ Nativní Rust runtime · Rune Dark Glass UI · Kick Flow Full HD &amp; Liquid Gl
 
 ## ✨ Přehled
 
-**RAM Guard** hlídá spotřebu paměti prohlížečů na Windows, aniž by uspal běžící stream nebo rozpracovaný formulář. Samostatný doplněk **Kick Flow** pro Kick.com je dostupný v obchodech prohlížečů.
+**RAM Guard** hlídá spotřebu paměti prohlížečů na Windows, aniž by uspal běžící stream nebo rozpracovaný formulář. Samostatný doplněk **RAM Guard — ChatGPT** přidává panel, Automatické pokračování a Chat Booster přímo do ChatGPT a **Kick Flow** pro Kick.com je dostupný v obchodech prohlížečů.
 
 > **Klidný výkon bez kompromisů.** Žádná telemetrie, žádné zásahy do profilů prohlížečů — jen lokální správa paměti a přehledné tmavé UI.
 
@@ -60,8 +60,9 @@ Nativní Rust runtime · Rune Dark Glass UI · Kick Flow Full HD &amp; Liquid Gl
 | | Modul | Co umí |
 | :---: | :--- | :--- |
 | 🛡️ | **RAM Guard Desktop** | Nativní Rust runtime + Rune Dark Glass UI (4 motivy: Karmín, Aurora, Smaragd, Fialová), bezpečná správa paměti prohlížečů, ochranné štíty, tweaky prohlížečů a volitelné blokování reklam přes Windows HOSTS (380 domén + AI návrhy). |
-| 📊 | **Kick Flow — Liquid Glass lišta** | Průsvitná lišta pod přehrávačem (`FULL HD · diváci · aktivita chatu · FPS · latence`) sladěná s motivem RAM Guard; jednotlivé metriky lze vypnout. |
-| ⚡ | **Kick Flow — GPU Optimalizace** | GPU Saver jedním klikem vypne náročné efekty (dekorativní canvas animace, rozostření, marquee animace). Kick Flow ponechává výchozí vzhled Kicku. |
+| 🤖 | **RAM Guard — ChatGPT** | Doplněk pro ChatGPT: rychlý panel, Automatické pokračování, Chat Booster a optimalizace výkonu chatu. |
+| 📊 | **Kick Flow — Liquid Glass lišta** | Průsvitná lišta pod přehrávačem (`FULL HD · diváci · aktivita chatu · FPS · latence`); jednotlivé metriky lze vypnout. |
+| ⚡ | **Kick Flow — GPU Optimalizace (GPU Saver)** | GPU Saver jedním klikem vypne náročné efekty (dekorativní canvas animace, rozostření, marquee animace). Kick Flow ponechává výchozí vzhled Kicku. |
 | 🎁 | **Kick Flow — Odměny & Level** | Automatické vyzvedávání denních odměn a Kick Drops, přehled streaku, beden a sběratelských karet, odpočet resetu a odhad času do dalšího levelu. |
 | 🎬 | **Kick Flow — Přehrávač** | Zámek 1080p60 / MAX kvality, obnova zamrzlého videa, skok na živě (`Shift + L`), režim pouze zvuku, paměť hlasitosti kanálů a úklid přehrávače. |
 | 💬 | **Kick Flow — Chat & komunita** | Kompaktní režim, úklid starého chatu, ochrana animovaných emotů, moderátorské akce, @ zmínky, copypasty, volitelné náhledy obrázků, ankety, predikce, klipy a oblíbené kanály. |
