@@ -31,7 +31,7 @@ Nativní Rust runtime · Rune Liquid Glass UI · Kick Flow Full HD &amp; Liquid 
 
 **RAM Guard** hlídá spotřebu paměti prohlížečů na Windows, aniž by uspal běžící stream nebo rozpracovaný formulář. Samostatný doplněk **RAM Guard - ChatGPT** přidává panel, Automatické pokračování a Chat Booster přímo do ChatGPT a **Kick Flow** pro Kick.com je dostupný v obchodech prohlížečů.
 
-Od verze **14.5.236** má RAM Guard zcela předělané **Rune Liquid Glass UI** ve stylu **Smooth**: plovoucí skleněný sidebar (220 px), pill navigaci, stavové chipy, spodní status dock a mléčné karty. Okno je skutečně průhledné se zaoblenými rohy (30 px) a na Windows 11 rozostřuje skutečný obsah za sklem; k dispozici je **10 obrazovek**, **5 motivů** (Karmín, Aurora, Smaragd, Fialová, Světlá), **4 režimy skla** (Sklo, Černé sklo, Mat, Tmavé) a **4 jazyky** (CS / EN / DE / SK).
+Od verze **14.5.237** má RAM Guard zcela předělané **Rune Liquid Glass UI** ve stylu **Smooth**: plovoucí skleněný sidebar (220 px), pill navigaci, stavové chipy, spodní status dock a mléčné karty. Okno je skutečně průhledné se zaoblenými rohy (30 px) a na Windows 11 rozostřuje skutečný obsah za sklem; k dispozici je **10 obrazovek**, **6 motivů** (Karmín, Aurora, Smaragd, Fialová, Světlá, Automatický), **4 režimy skla** (Sklo, Černé sklo, Mat, Tmavé) a **4 jazyky** (CS / EN / DE / SK).
 
 > **Klidný výkon bez kompromisů.** Žádná telemetrie, žádné zásahy do profilů prohlížečů – jen lokální správa paměti a přehledné tmavé sklo.
 
@@ -72,8 +72,8 @@ Od verze **14.5.236** má RAM Guard zcela předělané **Rune Liquid Glass UI** 
 - **Skutečně průhledné sklo:** průhledné okno se zaoblenými rohy (30 px) bez vnějšího DWM rámečku; Sklo, Černé sklo i Mat používají Windows 11 HostBackdropBrush rozostření bez tmavého WinUI tónování, Mat/Tmavé aurora pozadí používá barvy aktivního motivu.
 - **Polish podle GlassKit &amp; Motion:** vícevrstvé spéculární rámečky, jemný horní odlesk karet, pružinový pohyb přepínačů a čitelnější podložení karet, sidebaru a chipů.
 - **Světlý motiv a pohodlnější okna:** nový 5. motiv Světlá, minimální velikost okna 1180×760 a scrollovatelné stránky při menší výšce.
-- **Sjednocení verzí:** UI, runtime, instalátor, shared doplňky i Kick Flow jsou na **14.5.236**.
-- **Kick Flow 14.5.236:** stejné funkce jako 14.5.235 (viz níže), verze sjednocena. volitelné BTTV/FFZ emotikony, Chat Watchdog, kontrola a náhled odkazů, překlad zpráv, Player Toolkit, VOD a klipy, rychlý panel v popupu a další optimalizace a opravy.
+- **Sjednocení verzí:** UI, runtime, instalátor, shared doplňky i Kick Flow jsou na **14.5.237**.
+- **Kick Flow 14.5.237:** stejné funkce jako 14.5.236 (viz níže), verze sjednocena. volitelné BTTV/FFZ emotikony, Chat Watchdog, kontrola a náhled odkazů, překlad zpráv, Player Toolkit, VOD a klipy, rychlý panel v popupu a další optimalizace a opravy.
 
 ## Soukromí a výkon
 
