@@ -1,6 +1,6 @@
 # Kick Flow – zásady ochrany osobních údajů / Privacy Policy
 
-**Platí pro:** doplněk **Kick Flow - Kick** (Kick Flow pro Chrome / Edge / Brave a Firefox), verze **14.5.235** a novější.  
+**Platí pro:** doplněk **Kick Flow - Kick** (Kick Flow pro Chrome / Edge / Brave a Firefox), verze **14.5.236** a novější.  
 **Poslední aktualizace:** 28. 12. 2026  
 **Kontakt:** vývojář Spankycze – [GitHub Issues](https://github.com/Spankycze/RAM-Guard/issues)
 
