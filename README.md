@@ -5,12 +5,12 @@
 # RAM Guard &amp; Kick Flow
 
 **Chytrá ochrana paměti prohlížečů pro Windows**  
-Nativní Rust runtime · Rune Dark Glass UI · Kick Flow Full HD &amp; Liquid Glass HUD
+Nativní Rust runtime · Rune Liquid Glass UI · Kick Flow Full HD &amp; Liquid Glass HUD
 
 <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows 10/11" />
 <img src="https://img.shields.io/badge/Rust-native-B7410E?style=for-the-badge&logo=rust&logoColor=white" alt="Rust" />
-<img src="https://img.shields.io/badge/Rune-Dark%20Glass-FF4D6D?style=for-the-badge&logo=rust&logoColor=white" alt="Rune" />
-<img src="https://img.shields.io/badge/Lok%C3%A1ln%C3%AD-100%25-22C55E?style=for-the-badge&logo=shield&logoColor=white" alt="100 % lokálně" />
+<img src="https://img.shields.io/badge/Rune-Liquid%20Glass-8D7CF7?style=for-the-badge&logo=rust&logoColor=white" alt="Rune" />
+<img src="https://img.shields.io/badge/Lok%C3%A1ln%C3%AD-100%25-22C55E?style=for-the-badge&logo=shield&logoColor=white" alt="100 % lokální" />
 
 <br /><br />
 
@@ -27,59 +27,72 @@ Nativní Rust runtime · Rune Dark Glass UI · Kick Flow Full HD &amp; Liquid Gl
 
 ---
 
-## ✨ Přehled
+## Přehled
 
-**RAM Guard** hlídá spotřebu paměti prohlížečů na Windows, aniž by uspal běžící stream nebo rozpracovaný formulář. Samostatný doplněk **RAM Guard — ChatGPT** přidává panel, Automatické pokračování a Chat Booster přímo do ChatGPT a **Kick Flow** pro Kick.com je dostupný v obchodech prohlížečů.
+**RAM Guard** hlídá spotřebu paměti prohlížečů na Windows, aniž by uspal běžící stream nebo rozpracovaný formulář. Samostatný doplněk **RAM Guard - ChatGPT** přidává panel, Automatické pokračování a Chat Booster přímo do ChatGPT a **Kick Flow** pro Kick.com je dostupný v obchodech prohlížečů.
 
-> **Klidný výkon bez kompromisů.** Žádná telemetrie, žádné zásahy do profilů prohlížečů — jen lokální správa paměti a přehledné tmavé UI.
+Od verze **14.5.235** má RAM Guard zcela předělané **Rune Liquid Glass UI** ve stylu **Smooth**: plovoucí skleněný sidebar (220 px), pill navigaci, stavové chipy, spodní status dock a mléčné karty. Okno je skutečně průhledné se zaoblenými rohy (30 px) a na Windows 11 rozostřuje skutečný obsah za sklem; k dispozici jsou **4 motivy** (Karmín, Aurora, Smaragd, Fialová), **4 režimy skla** (Sklo, Černé sklo, Mat, Tmavé) a **4 jazyky** (CS / EN / DE / SK).
 
-<table>
-  <tr>
-    <td align="center" width="33%">🛡️<br /><strong>Ochrana paměti</strong><br /><sub>Hlídá prohlížeče bez uspání streamu či formulářů</sub></td>
-    <td align="center" width="33%">⚡<br /><strong>Nativní Rust + Rune</strong><br /><sub>Rychlý runtime a tmavé sklo bez zbytečné režie</sub></td>
-    <td align="center" width="33%">🔒<br /><strong>100 % lokálně</strong><br /><sub>Žádná telemetrie ani zásahy do profilů</sub></td>
-  </tr>
-</table>
+> **Klidný výkon bez kompromisů.** Žádná telemetrie, žádné zásahy do profilů prohlížečů – jen lokální správa paměti a přehledné tmavé sklo.
 
-## 🖼️ Ukázka rozhraní
+## Ukázka rozhraní
 
 <p align="center">
-  <img src="docs/images/ram-guard-overview.png" alt="RAM Guard — Přehled" width="100%" />
+  <img src="docs/images/ram-guard-overview.png" alt="RAM Guard – Přehled" width="100%" />
 </p>
 <p align="center">
-  <img src="docs/images/ram-guard-tweaks.png" alt="RAM Guard — Tweaky prohlížečů" width="49%" />
-  <img src="docs/images/ram-guard-adblock.png" alt="RAM Guard — Blokování reklam" width="49%" />
+  <img src="docs/images/ram-guard-settings.png" alt="RAM Guard – Nastavení" width="49%" />
+  <img src="docs/images/ram-guard-optimize.png" alt="RAM Guard – Optimalizace" width="49%" />
 </p>
 <p align="center">
-  <img src="docs/images/ram-guard-browsers.png" alt="RAM Guard — Prohlížeče" width="49%" />
-  <img src="docs/images/ram-guard-settings.png" alt="RAM Guard — Nastavení" width="49%" />
+  <img src="docs/images/ram-guard-browsers.png" alt="RAM Guard – Prohlížeče" width="49%" />
+  <img src="docs/images/ram-guard-tweaks.png" alt="RAM Guard – Tweaky" width="49%" />
+</p>
+<p align="center">
+  <img src="docs/images/ram-guard-protection.png" alt="RAM Guard – Ochrana" width="100%" />
 </p>
 
-## 🚀 Hlavní funkce
+## Hlavní funkce
 
-| | Modul | Co umí |
-| :---: | :--- | :--- |
-| 🛡️ | **RAM Guard Desktop** | Nativní Rust runtime + Rune Dark Glass UI (4 motivy: Karmín, Aurora, Smaragd, Fialová), bezpečná správa paměti prohlížečů, ochranné štíty, tweaky prohlížečů a volitelné blokování reklam přes Windows HOSTS (380 domén + AI návrhy). |
-| 🤖 | **RAM Guard — ChatGPT** | Doplněk pro ChatGPT: rychlý panel, Automatické pokračování, Chat Booster a optimalizace výkonu chatu. |
-| 📊 | **Kick Flow — Liquid Glass lišta** | Průsvitná lišta pod přehrávačem (`FULL HD · diváci · aktivita chatu · FPS · latence`); jednotlivé metriky lze vypnout. |
-| ⚡ | **Kick Flow — GPU Optimalizace (GPU Saver)** | GPU Saver jedním klikem vypne náročné efekty (dekorativní canvas animace, rozostření, marquee animace). Kick Flow ponechává výchozí vzhled Kicku. |
-| 🎁 | **Kick Flow — Odměny & Level** | Automatické vyzvedávání denních odměn a Kick Drops, přehled streaku, beden a sběratelských karet, odpočet resetu a odhad času do dalšího levelu. |
-| 🎬 | **Kick Flow — Přehrávač** | Zámek 1080p60 / MAX kvality, obnova zamrzlého videa, skok na živě (`Shift + L`), režim pouze zvuku, paměť hlasitosti kanálů a úklid přehrávače. |
-| 💬 | **Kick Flow — Chat & komunita** | Kompaktní režim, úklid starého chatu, ochrana animovaných emotů, moderátorské akce, @ zmínky, copypasty, volitelné náhledy obrázků, ankety, predikce, klipy a oblíbené kanály. |
-| 🎵 | **Kick Flow — Zvuk & Shazam** | Zesílení zvuku 100–300 %, ekvalizér a rozpoznání právě hrající skladby přímo z lišty — přes Shazam bez API tokenu, volitelně i přes AudD s vlastním tokenem. |
+| Modul | Co umí |
+| :--- | :--- |
+| **RAM Guard Desktop** | Nativní Rust runtime + Rune Liquid Glass UI s průhledným sklem, 4 motivy, 4 režimy skla a 4 jazyky. Bezpečná správa paměti prohlížečů, ochranné štíty, tweaky prohlížečů, přehled paměti, procesů, doplňků a optimalizace. |
+| **RAM Guard - ChatGPT** | Doplněk pro ChatGPT: rychlý panel, Automatické pokračování, Chat Booster a optimalizace výkonu chatu. |
+| **Kick Flow - Liquid Glass lišta** | Průsvitná lišta pod přehrávačem (FULL HD · diváci · aktivita chatu · FPS · latence); jednotlivé metriky lze vypnout. |
+| **Kick Flow - GPU Optimalizace (GPU Saver)** | GPU Saver jedním klikem vypne náročné efekty (dekorativní animace, rozostření, marquee). Kick Flow ponechává výchozí vzhled Kicku. |
+| **Kick Flow - Odměny &amp; Level** | Automatické vyzvedávání denních odměn a Kick Drops, přehled streaku, beden a sběratelských karet, odpočet resetu a odhad času do dalšího levelu. |
+| **Kick Flow - Přehled a rychlý panel** | Rychlý panel v popupu, přehled statistik, VOD a klipů, správce funkcí a nastavení přímo z lišty. |
+| **Kick Flow - Player Toolkit &amp; přehrávač** | Zámek 1080p60 / MAX kvality, obnova zamrzlého videa, skok na živé (Shift + L), režim pouze zvuku, paměť hlasitosti kanálů a úklid přehrávače. |
+| **Kick Flow - Chat &amp; komunita** | Kompaktní režim, úklid starého chatu, ochrana animovaných emotů, moderátorské akce, @ zmínky, copypasty, volitelné náhledy obrázků a odkazů, ankety, predikce, klipy, oblíbené kanály, volitelné BTTV/FFZ emotikony, Chat Watchdog a překlad zpráv. |
+| **Kick Flow - Zvuk &amp; Shazam** | Zesílení zvuku 100–300 %, ekvalizér a rozpoznání právě hrající skladby přímo z lišty – přes Shazam bez API tokenu, volitelně i přes AudD s vlastním tokenem. |
 
-## 🔒 Soukromí a výkon
+## Co je nového ve verzi 14.5.235
 
-- **100 % lokální běh** — žádná telemetrie, žádný sběr tokenů ani tiché úpravy profilů prohlížečů.
-- **Nízká režie** — blokující IPC bez polling smyček, DOM cache a GPU-kompozitované animace respektující `prefers-reduced-motion`.
+- **Smooth redesign Rune UI:** plovoucí skleněný sidebar, pill navigace, horní lišta se stavovými chipy, spodní status dock, mléčné karty s jemným odleskem a přepracované obrazovky Přehled, Nastavení a Optimalizace.
+- **Skutečně průhledné sklo:** průhledné okno se zaoblenými rohy (30 px) bez vnějšího DWM rámečku; Sklo, Černé sklo i Mat používají Windows 11 HostBackdropBrush rozostření bez tmavého WinUI tónování, Mat/Tmavé aurora pozadí používá barvy aktivního motivu.
+- **Polish podle GlassKit &amp; Motion:** vícevrstvé spéculární rámečky, jemný horní odlesk karet, pružinový pohyb přepínačů a čitelnější podložení karet, sidebaru a chipů.
+- **Sjednocení verzí:** UI, runtime, instalátor, shared doplňky i Kick Flow jsou na **14.5.235**.
+- **Kick Flow 14.5.235:** volitelné BTTV/FFZ emotikony, Chat Watchdog, kontrola a náhled odkazů, překlad zpráv, Player Toolkit, VOD a klipy, rychlý panel v popupu a další optimalizace a opravy.
+
+## Soukromí a výkon
+
+- **100 % lokální běh** – žádná telemetrie, žádné sbírání tokenů ani tiché úpravy profilů prohlížečů.
+- **Nízká režie** – nativní Rust runtime, blokující IPC bez polling smyček, DOM cache a GPU-kompozitované animace respektující omezený pohyb.
+- **Bez automatických zásahů** – doplňky se do prohlížečů neinstalují samy; stahují se z oficiálních obchodů nebo z přiložených balíčků.
+
+## Instalace
+
+1. Stáhni **`RAM_Guard_Setup.exe`** z [nejnovějšího vydání](https://github.com/Spankycze/RAM-Guard/releases/latest).
+2. Spusť instalátor a postupuj podle průvodce. Instalace nezasahuje do profilů prohlížečů.
+3. Kick Flow nainstaluj z [Chrome Web Store](https://chromewebstore.google.com/detail/modakjonpcmicbboecohlhbdifikgfgh) nebo [Mozilla Add-ons](https://addons.mozilla.org/cs/firefox/addon/kick-flow-kick/).
 
 ---
 
 <div align="center">
 
-### 📚 Dokumentace
+### Dokumentace
 
-[Historie změn](CHANGELOG.md) · [Zásady ochrany osobních údajů](PRIVACY.md)
+[Historie změn](CHANGELOG.md) · [Zásady ochrany osobních údajů](PRIVACY.md) · [GitHub Releases](https://github.com/Spankycze/RAM-Guard/releases)
 
 <sub>RAM Guard &amp; Kick Flow · Windows · Rust + Rune</sub>
 
