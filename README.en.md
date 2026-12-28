@@ -5,11 +5,11 @@
 # RAM Guard &amp; Kick Flow
 
 **Smart browser memory protection for Windows**  
-Native Rust runtime · Rune Dark Glass UI · Kick Flow Full HD &amp; Liquid Glass HUD
+Native Rust runtime · Rune Liquid Glass UI · Kick Flow Full HD &amp; Liquid Glass HUD
 
 <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows 10/11" />
 <img src="https://img.shields.io/badge/Rust-native-B7410E?style=for-the-badge&logo=rust&logoColor=white" alt="Rust" />
-<img src="https://img.shields.io/badge/Rune-Dark%20Glass-FF4D6D?style=for-the-badge&logo=rust&logoColor=white" alt="Rune" />
+<img src="https://img.shields.io/badge/Rune-Liquid%20Glass-8D7CF7?style=for-the-badge&logo=rust&logoColor=white" alt="Rune" />
 <img src="https://img.shields.io/badge/Local-100%25-22C55E?style=for-the-badge&logo=shield&logoColor=white" alt="100% local" />
 
 <br /><br />
@@ -27,59 +27,72 @@ Native Rust runtime · Rune Dark Glass UI · Kick Flow Full HD &amp; Liquid Glas
 
 ---
 
-## ✨ Overview
+## Overview
 
-**RAM Guard** monitors browser memory usage on Windows without putting an active stream or an unfinished form to sleep. The separate **RAM Guard — ChatGPT** add-on brings a panel, Automatic continuation and Chat Booster right into ChatGPT, and **Kick Flow** for Kick.com is available in the browser stores.
+**RAM Guard** monitors browser memory usage on Windows without putting an active stream or an unfinished form to sleep. The separate **RAM Guard - ChatGPT** add-on brings a panel, Automatic continuation and Chat Booster right into ChatGPT, and **Kick Flow** for Kick.com is available in the browser stores.
 
-> **Calm performance, zero compromises.** No telemetry, no browser profile changes — just local memory management and a clean dark UI.
+Since version **14.5.235**, RAM Guard ships a completely redesigned **Rune Liquid Glass UI** in the **Smooth** style: a floating glass sidebar (220 px), pill navigation, status chips, a bottom status dock and milky cards. The window is genuinely transparent with rounded corners (30 px) and blurs the real content behind the glass on Windows 11; it includes **4 themes** (Crimson, Aurora, Emerald, Violet), **4 glass modes** (Glass, Black glass, Matte, Dark) and **4 languages** (CS / EN / DE / SK).
 
-<table>
-  <tr>
-    <td align="center" width="33%">🛡️<br /><strong>Memory protection</strong><br /><sub>Watches browsers without sleeping streams or forms</sub></td>
-    <td align="center" width="33%">⚡<br /><strong>Native Rust + Rune</strong><br /><sub>Fast runtime and dark glass with minimal overhead</sub></td>
-    <td align="center" width="33%">🔒<br /><strong>100% local</strong><br /><sub>No telemetry and no browser profile changes</sub></td>
-  </tr>
-</table>
+> **Calm performance, zero compromises.** No telemetry, no browser profile changes – just local memory management and a clean dark glass UI.
 
-## 🖼️ Interface preview
+## Interface preview
 
 <p align="center">
-  <img src="docs/images/ram-guard-overview.png" alt="RAM Guard — Overview" width="100%" />
+  <img src="docs/images/ram-guard-overview.png" alt="RAM Guard – Overview" width="100%" />
 </p>
 <p align="center">
-  <img src="docs/images/ram-guard-tweaks.png" alt="RAM Guard — Browser tweaks" width="49%" />
-  <img src="docs/images/ram-guard-adblock.png" alt="RAM Guard — Ad blocking" width="49%" />
+  <img src="docs/images/ram-guard-settings.png" alt="RAM Guard – Settings" width="49%" />
+  <img src="docs/images/ram-guard-optimize.png" alt="RAM Guard – Optimization" width="49%" />
 </p>
 <p align="center">
-  <img src="docs/images/ram-guard-browsers.png" alt="RAM Guard — Browsers" width="49%" />
-  <img src="docs/images/ram-guard-settings.png" alt="RAM Guard — Settings" width="49%" />
+  <img src="docs/images/ram-guard-browsers.png" alt="RAM Guard – Browsers" width="49%" />
+  <img src="docs/images/ram-guard-tweaks.png" alt="RAM Guard – Browser tweaks" width="49%" />
+</p>
+<p align="center">
+  <img src="docs/images/ram-guard-protection.png" alt="RAM Guard – Protection" width="100%" />
 </p>
 
-## 🚀 Key features
+## Key features
 
-| | Module | What it does |
-| :---: | :--- | :--- |
-| 🛡️ | **RAM Guard Desktop** | Native Rust runtime + Rune Dark Glass UI (4 themes: Crimson, Aurora, Emerald, Violet), safe browser memory management, protection shields, browser tweaks and optional ad blocking via Windows HOSTS (380 domains + AI suggestions). |
-| 🤖 | **RAM Guard — ChatGPT** | ChatGPT add-on: quick panel, Automatic continuation, Chat Booster and chat performance optimizations. |
-| 📊 | **Kick Flow — Liquid Glass bar** | Translucent bar below the player (`FULL HD · viewers · chat activity · FPS · latency`); individual metrics can be turned off. |
-| ⚡ | **Kick Flow — GPU Optimizer (GPU Saver)** | GPU Saver switches off demanding effects in one click (decorative canvas animations, blur, marquee animations). Kick Flow keeps the default Kick appearance. |
-| 🎁 | **Kick Flow — Rewards & Level** | Automatic claiming of daily rewards and Kick Drops, streak/chest/collectible card overview, reset countdown and time-to-next-level estimate. |
-| 🎬 | **Kick Flow — Player** | 1080p60 / MAX quality lock, frozen video recovery, jump to live (`Shift + L`), audio-only mode, per-channel volume memory and player cleanup. |
-| 💬 | **Kick Flow — Chat & community** | Compact mode, old chat cleanup, animated emote protection, mod actions, @ mentions, copypastas, optional image previews, polls, predictions, clips and favourite channels. |
-| 🎵 | **Kick Flow — Audio & Shazam** | Volume boost 100–300 %, equalizer and now-playing song recognition right from the bar — Shazam without an API token, optionally AudD with your own token. |
+| Module | What it does |
+| :--- | :--- |
+| **RAM Guard Desktop** | Native Rust runtime + Rune Liquid Glass UI with transparent glass, 4 themes, 4 glass modes and 4 languages. Safe browser memory management, protection shields, browser tweaks, memory/process/extension overview and optimization. |
+| **RAM Guard - ChatGPT** | ChatGPT add-on: quick panel, Automatic continuation, Chat Booster and chat performance optimizations. |
+| **Kick Flow - Liquid Glass bar** | Translucent bar below the player (FULL HD · viewers · chat activity · FPS · latency); individual metrics can be turned off. |
+| **Kick Flow - GPU Optimizer (GPU Saver)** | GPU Saver switches off demanding effects in one click (decorative animations, blur, marquee). Kick Flow keeps the default Kick appearance. |
+| **Kick Flow - Rewards &amp; Level** | Automatic claiming of daily rewards and Kick Drops, streak/chest/collectible card overview, reset countdown and time-to-next-level estimate. |
+| **Kick Flow - Overview &amp; quick panel** | Quick popup panel, statistics overview, VODs and clips, feature manager and settings right from the bar. |
+| **Kick Flow - Player Toolkit &amp; player** | 1080p60 / MAX quality lock, frozen video recovery, jump to live (Shift + L), audio-only mode, per-channel volume memory and player cleanup. |
+| **Kick Flow - Chat &amp; community** | Compact mode, old chat cleanup, animated emote protection, mod actions, @ mentions, copypastas, optional image/link previews, polls, predictions, clips, favourite channels, optional BTTV/FFZ emotes, Chat Watchdog and message translation. |
+| **Kick Flow - Audio &amp; Shazam** | Volume boost 100–300 %, equalizer and now-playing song recognition right from the bar – Shazam without an API token, optionally AudD with your own token. |
 
-## 🔒 Privacy and performance
+## What's new in 14.5.235
 
-- **100 % local operation** — no telemetry, no token collection and no silent browser profile modifications.
-- **Low overhead** — blocking IPC without polling loops, DOM cache and GPU-composited animations respecting `prefers-reduced-motion`.
+- **Smooth Rune UI redesign:** floating glass sidebar, pill navigation, top bar with status chips, bottom status dock, milky cards with subtle glow and rebuilt Overview, Settings and Optimization screens.
+- **Truly transparent glass:** transparent window with rounded corners (30 px) and no outer DWM frame; Glass, Black glass and Matte use Windows 11 HostBackdropBrush blur without the dark WinUI tint, and Matte/Dark aurora backgrounds follow the active theme colours.
+- **GlassKit &amp; Motion polish:** layered specular rims, soft top card glow, spring switch knobs and more readable card/sidebar/chip backing.
+- **Unified versions:** UI, runtime, installer, shared add-ons and Kick Flow are all on **14.5.235**.
+- **Kick Flow 14.5.235:** optional BTTV/FFZ emotes, Chat Watchdog, link check and previews, message translation, Player Toolkit, VODs and clips, quick popup panel plus further optimizations and fixes.
+
+## Privacy and performance
+
+- **100 % local operation** – no telemetry, no token collection and no silent browser profile modifications.
+- **Low overhead** – native Rust runtime, blocking IPC without polling loops, DOM cache and GPU-composited animations respecting reduced motion.
+- **No automatic changes** – add-ons are never installed into browsers automatically; they come from official stores or bundled packages.
+
+## Installation
+
+1. Download **`RAM_Guard_Setup.exe`** from the [latest release](https://github.com/Spankycze/RAM-Guard/releases/latest).
+2. Run the installer and follow the wizard. Installation does not touch browser profiles.
+3. Install Kick Flow from [Chrome Web Store](https://chromewebstore.google.com/detail/modakjonpcmicbboecohlhbdifikgfgh) or [Mozilla Add-ons](https://addons.mozilla.org/cs/firefox/addon/kick-flow-kick/).
 
 ---
 
 <div align="center">
 
-### 📚 Documentation
+### Documentation
 
-[Changelog](CHANGELOG.md) · [Privacy policy](PRIVACY.md)
+[Changelog](CHANGELOG.md) · [Privacy policy](PRIVACY.md) · [GitHub Releases](https://github.com/Spankycze/RAM-Guard/releases)
 
 <sub>RAM Guard &amp; Kick Flow · Windows · Rust + Rune</sub>
 
