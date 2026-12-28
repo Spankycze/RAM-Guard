@@ -31,7 +31,7 @@ Native Rust runtime · Rune Liquid Glass UI · Kick Flow Full HD &amp; Liquid Gl
 
 **RAM Guard** monitors browser memory usage on Windows without putting an active stream or an unfinished form to sleep. The separate **RAM Guard - ChatGPT** add-on brings a panel, Automatic continuation and Chat Booster right into ChatGPT, and **Kick Flow** for Kick.com is available in the browser stores.
 
-Since version **14.5.236**, RAM Guard ships a completely redesigned **Rune Liquid Glass UI** in the **Smooth** style: a floating glass sidebar (220 px), pill navigation, status chips, a bottom status dock and milky cards. The window is genuinely transparent with rounded corners (30 px) and blurs the real content behind the glass on Windows 11; it includes **10 screens**, **5 themes** (Crimson, Aurora, Emerald, Violet, Light), **4 glass modes** (Glass, Black glass, Matte, Dark) and **4 languages** (CS / EN / DE / SK).
+Since version **14.5.237**, RAM Guard ships a completely redesigned **Rune Liquid Glass UI** in the **Smooth** style: a floating glass sidebar (220 px), pill navigation, status chips, a bottom status dock and milky cards. The window is genuinely transparent with rounded corners (30 px) and blurs the real content behind the glass on Windows 11; it includes **10 screens**, **6 themes** (Crimson, Aurora, Emerald, Violet, Light, Auto), **4 glass modes** (Glass, Black glass, Matte, Dark) and **4 languages** (CS / EN / DE / SK).
 
 > **Calm performance, zero compromises.** No telemetry, no browser profile changes – just local memory management and a clean dark glass UI.
 
@@ -72,8 +72,8 @@ Since version **14.5.236**, RAM Guard ships a completely redesigned **Rune Liqui
 - **Truly transparent glass:** transparent window with rounded corners (30 px) and no outer DWM frame; Glass, Black glass and Matte use Windows 11 HostBackdropBrush blur without the dark WinUI tint, and Matte/Dark aurora backgrounds follow the active theme colours.
 - **GlassKit &amp; Motion polish:** layered specular rims, soft top card glow, spring switch knobs and more readable card/sidebar/chip backing.
 - **Light theme &amp; roomier windows:** new 5th Light theme, minimum window size 1180×760 and scrollable pages at smaller heights.
-- **Unified versions:** UI, runtime, installer, shared add-ons and Kick Flow are all on **14.5.236**.
-- **Kick Flow 14.5.236:** same features as 14.5.235 (see below), version unified. optional BTTV/FFZ emotes, Chat Watchdog, link check and previews, message translation, Player Toolkit, VODs and clips, quick popup panel plus further optimizations and fixes.
+- **Unified versions:** UI, runtime, installer, shared add-ons and Kick Flow are all on **14.5.237**.
+- **Kick Flow 14.5.237:** same features as 14.5.236 (see below), version unified. optional BTTV/FFZ emotes, Chat Watchdog, link check and previews, message translation, Player Toolkit, VODs and clips, quick popup panel plus further optimizations and fixes.
 
 ## Privacy and performance
 
